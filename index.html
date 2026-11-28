@@ -414,8 +414,8 @@
       <div class="swap">
         <h2 class="title" aria-hidden="true"><span>What</span><span>we do</span></h2>
         <ul class="points" aria-label="What we do">
-          <li style="--i:0"><span class="plus" aria-hidden="true">+</span><a href="#search" data-target="search">Personalized job search</a></li>
-          <li style="--i:1"><span class="plus" aria-hidden="true">+</span><a href="#profile" data-target="profile">Profile optimization</a></li>
+          <li style="--i:0"><span class="plus" aria-hidden="true">+</span><a href="job-search.html" data-target="search">Personalized job search</a></li>
+          <li style="--i:1"><span class="plus" aria-hidden="true">+</span><a href="profile-optimization.html" data-target="profile">Profile optimization</a></li>
           <li style="--i:2"><span class="plus" aria-hidden="true">+</span><a href="#community" data-target="community">Community</a></li>
         </ul>
       </div>
@@ -569,7 +569,7 @@
     a.closest('li').addEventListener('pointerleave', off);
     a.addEventListener('focus', on); a.addEventListener('blur', off);
     a.addEventListener('click', e => {
-      if (matchMedia('(min-width:1025px)').matches) { e.preventDefault(); target.focus({preventScroll:true}); }
+      if (a.getAttribute('href').startsWith('#') && matchMedia('(min-width:1025px)').matches) { e.preventDefault(); target.focus({preventScroll:true}); }
     });
   });
 
