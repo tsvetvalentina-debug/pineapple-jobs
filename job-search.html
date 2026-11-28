@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalized Job Search · Pineapple Jobs</title>
+<meta name="description" content="Tired of having no reply? Hire the Pineapple team to find a perfect job match for you. Personal search, clear agreement and support until you start.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personalized Job Search · Pineapple Jobs">
+<meta property="og:description" content="Hire the Pineapple team to find a perfect job match for you.">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Pineapple Jobs brand: same system as the Profile Optimization page */
+  :root{
+    /* one type scale for the whole website (same on every page) */
+    --t-label:12px;                         /* small capitals labels, menu */
+    --t-chip:11px;                          /* step / tag pills */
+    --t-small:14px;                         /* small notes, step texts */
+    --t-body:15px;                          /* normal text in boxes */
+    --t-lead:clamp(17px,1.3vw,20px);        /* intro paragraphs */
+    --t-btn:14px;                           /* buttons */
+    --t-stat:clamp(18px,1.6vw,28px);        /* short words in stat boxes */
+    --t-box:clamp(24px,2.2vw,38px);         /* box titles */
+    --t-section:clamp(32px,4vw,72px);       /* section titles */
+    --t-hero:clamp(40px,5.4vw,100px);       /* page headline */
+    --bg:#F6F1E7; --gap-c:#FFFFFF; --ink:#12303A; --ink-2:#3C5258; --muted:#5E7176;
+    --yellow:#F2B84B; --teal:#2FA39A; --teal-text:#1E7F77; --light:#F4F1EA;
+    --head:"Inter Tight", system-ui, sans-serif; --sans:Jost, system-ui, sans-serif;
+    --gap:6px; --pad:clamp(20px,2.2vw,40px); --max:1720px;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--gap-c);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  h1,h2,h3,.stats b,.process b{text-wrap:balance}
+  p,li span{text-wrap:pretty}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
+  .tile{background:var(--bg);padding:var(--pad);position:relative;overflow:hidden;isolation:isolate}
+  .eyebrow{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  h1,h2,h3,.stats b,.process b{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.025em}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* hover fill rising from the bottom */
+  .fill::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,var(--yellow));
+    transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+  .fill:hover::before{transform:scaleY(1)}
+  .fill.dark{transition:color .3s ease .1s}
+  .fill.dark:hover,.fill.dark:hover span,.fill.dark:hover p{color:var(--light)}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:18px}
+  .brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+  .brand img{height:44px;width:auto;transition:transform .5s var(--ease)}
+  .top nav{margin-left:auto}
+  .home-link{display:inline-flex;align-items:center;gap:.5em;margin-left:auto;margin-right:18px;padding:.6em 1em;border:1.5px solid var(--ink);
+    font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap;
+    transition:background .25s,color .25s}
+  .home-link:hover{background:var(--ink);color:var(--light)}
+  .home-link[hidden]{display:none}
+  .top nav + .home-link{margin-left:0}
+  .brand .wordmark{display:block;font:700 18px/.9 var(--head);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+  .brand .eyebrow{display:block;margin-top:6px;color:var(--teal-text);white-space:nowrap}
+  .top nav{display:flex;gap:28px;margin-left:auto;margin-right:24px}
+  .top nav a{text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;
+    background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;padding-bottom:4px;transition:background-size .35s var(--ease),color .2s}
+  .top nav a:hover{color:var(--ink);background-size:100% 1px}
+  .icons{display:inline-flex;gap:6px;align-items:center}
+  .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink);transition:background .2s,transform .3s var(--ease)}
+  .ic:hover{background:var(--teal);transform:translateY(-2px)}
+  .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+
+  /* hero: the problem (left) + the offer (right) */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:var(--gap)}
+  .problem{display:flex;flex-direction:column;justify-content:flex-end;gap:28px;min-height:clamp(420px,46vw,680px)}
+  .problem h1{font-size:var(--t-hero);line-height:.92;margin:0}
+  .problem h1 em{font-style:normal;color:var(--teal-text)}
+  .problem .lead{font-size:var(--t-lead);color:var(--ink-2);max-width:44ch;margin:0}
+  .pains{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  .pains li{display:grid;grid-template-columns:22px 1fr;align-items:start;padding:14px 16px 14px 14px;background:#FFFCF6;font-size:15px;color:var(--ink-2);transition:transform .35s var(--ease)}
+  .pains li::before{content:"";width:10px;height:10px;margin-top:7px;background:var(--yellow);border:1.5px solid var(--ink);transform:rotate(45deg);transition:background .3s,transform .4s var(--ease)}
+  .pains li:hover{transform:translateX(4px)}
+  .pains li:hover::before{background:var(--teal);transform:rotate(225deg) scale(1.15)}
+  .pains strong{color:var(--ink);font-weight:500}
+
+  .offer-side{display:grid;grid-template-rows:1fr auto auto;gap:var(--gap)}
+  .offer{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+  .offer .mark{width:clamp(56px,5vw,84px);height:auto;transition:transform .6s var(--ease)}
+  .offer:hover .mark{transform:rotate(-10deg) scale(1.08)}
+  .offer h2{font-size:var(--t-section);line-height:.94;margin:0}
+  .offer h2 em{font-style:normal;color:var(--teal-text)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .stats div{padding:22px 14px;text-align:center}
+  .stats div:nth-child(1){--fill:var(--yellow)} .stats div:nth-child(2){--fill:var(--teal)} .stats div:nth-child(3){--fill:var(--ink)}
+  .stats b{display:block;font-size:var(--t-stat);line-height:1;white-space:nowrap;margin-bottom:8px}
+  .stats span{display:block;font-size:12px;line-height:1.35;color:var(--muted);text-wrap:balance}
+  .promise{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:var(--light)}
+  .promise p{margin:0;font:700 var(--t-box)/1.05 var(--head);text-transform:uppercase;letter-spacing:-.02em}
+  .promise p em{font-style:normal;color:var(--yellow)}
+  .promise .tile-icon{flex:none;width:46px;height:46px;border:2px solid var(--yellow);transform:rotate(45deg);display:grid;place-items:center;transition:transform .5s var(--ease)}
+  .promise .tile-icon i{width:14px;height:14px;background:var(--teal)}
+  .promise:hover .tile-icon{transform:rotate(225deg)}
+
+  /* section head */
+  section{display:flex;flex-direction:column;gap:var(--gap)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .sec-head h2{font-size:clamp(32px,4vw,72px);line-height:.92;margin:0}
+  .sec-head p{margin:0;color:var(--ink-2);max-width:44ch;font-size:15px;text-align:right}
+
+  /* how it works: five boxes */
+  .process{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+  .process div{min-height:240px;display:flex;flex-direction:column;justify-content:flex-start}
+  .process div:nth-child(1){--fill:var(--yellow)} .process div:nth-child(2){--fill:var(--teal)}
+  .process div:nth-child(3){--fill:var(--yellow)} .process div:nth-child(4){--fill:var(--teal)} .process div:nth-child(5){--fill:var(--ink)}
+  .process .step{font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--teal-text);margin-bottom:14px}
+  .process .dark:hover .step{color:var(--yellow)}
+  .process b{font-size:var(--t-box);line-height:.95;display:block;margin:0 0 10px}
+  .process p{margin:0;color:var(--ink-2);font-size:14px;max-width:32ch}
+
+  /* call to action */
+  .cta{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,3vw,56px);align-items:end;min-height:280px}
+  .cta h2{font-size:var(--t-section);line-height:.92;margin:0}
+  .cta h2 em{font-style:normal;color:var(--teal-text);transition:color .3s .1s}
+  /* same "swipe right -> it's a match!" moment as the slogan box on the main page */
+  .cta.fill{--fill:var(--yellow)}
+  .cta .hl{padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+    background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 92% / 0% 84%;transition:background-size .6s var(--ease) .15s,color .3s .15s}
+  .cta:hover .hl{background-size:100% 84%;color:var(--yellow)}
+  .cta:hover h2 em{color:var(--ink)}
+  .cta:hover .swipe{animation:swipeRight .7s var(--ease)}
+  @keyframes swipeRight{0%{transform:none}35%{transform:translateX(22px) rotate(1.5deg)}100%{transform:none}}
+  .cta > .match{
+    position:absolute;right:var(--pad);top:var(--pad);z-index:1;
+    display:flex;align-items:center;gap:.55rem;padding:.6rem .85rem .6rem .7rem;
+    background:var(--teal);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);
+    font:700 clamp(15px,1.2vw,20px)/.95 var(--head);text-transform:uppercase;letter-spacing:-.01em;
+    opacity:0;transform:scale(.3) rotate(22deg);transform-origin:80% 50%;
+    transition:opacity .2s ease, transform .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+  .cta:hover > .match{opacity:1;transform:rotate(6deg);transition-delay:.3s}
+  .match .tile-dot{width:1.1em;height:1.1em;flex:none;background:var(--yellow);border:2px solid var(--ink);transform:rotate(45deg)}
+  .cta:hover .match .tile-dot{animation:beat 1s ease-in-out .75s 2}
+  @keyframes beat{0%,100%{transform:rotate(45deg) scale(1)}20%{transform:rotate(45deg) scale(1.35)}40%{transform:rotate(45deg) scale(.95)}60%{transform:rotate(45deg) scale(1.2)}}
+  .cta:hover .btn:not(.ghost){background:#FFFCF6}
+  .cta:hover .btn:not(.ghost):hover{background:var(--teal)}
+  .cta-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .cta-actions p{margin:0 0 6px;color:var(--ink-2);max-width:36ch}
+  .btn{display:inline-flex;align-items:center;gap:.8em;padding:.95em 1.3em;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);
+    font:600 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 var(--ink);
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--teal)}
+  .btn.ghost{background:transparent}
+  .btn.ghost:hover{background:var(--teal)}
+  .btn .arrow{transition:transform .35s var(--ease)}
+  .btn:hover .arrow{transform:translateX(.3em)}
+
+  footer{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:13px;color:var(--ink-2)}
+  footer a{color:var(--ink)}
+
+  /* entrance */
+  .tile{transition:opacity .7s ease, translate .8s var(--ease)}
+  .js body:not(.loaded) .tile{opacity:0;translate:0 14px}
+
+  @media (min-width:1101px){ #how .sec-head p{white-space:nowrap;max-width:none} }
+  @media (max-width:1100px){
+    .top nav{display:none}
+    .top nav + .home-link{margin-left:auto}
+    .hero{grid-template-columns:1fr}
+    .problem{min-height:0;padding-top:clamp(72px,12vw,120px)}
+    .process{grid-template-columns:1fr 1fr}
+    .process div{min-height:0}
+    .process div:last-child{grid-column:1/-1}
+    .cta{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--pad) + 72px)}
+  }
+  @media (max-width:760px){
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .sec-head p{text-align:left}
+    footer{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:600px){
+    .top{flex-wrap:wrap;row-gap:12px}
+    .top .icons{order:5;margin-left:auto}
+    .top .home-link{order:3;margin:0 !important}
+    .top .lang{order:4}
+    .top .lang{margin-left:auto !important;margin-right:4px}
+    .top .lang ~ .icons{margin-left:0}
+  }
+  @media (max-width:480px){
+    .brand .eyebrow{letter-spacing:.1em}
+    .stats{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr}
+    .promise{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="tile top">
+    <div class="brand"><img src="logo.png" alt="Pineapple Jobs logo" width="348" height="480"><span><span class="wordmark">Pineapple Jobs</span><span class="eyebrow">Personalized job search</span></span></div>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#start">Get started</a><a href="profile-optimization.html">Profile optimization</a></nav>
+    <a class="home-link" href="index.html">← To main page</a>
+    <span class="icons">
+      <a class="ic" href="https://t.me/tsvet_valentina" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3Z"/><path d="m7.4 15 10-7.2-7.5 8.4"/></svg></a>
+      <a class="ic" href="https://wa.me/971585043060" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.3Z"/><path d="M9 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.4.5-2.2.2a9.5 9.5 0 0 1-5.4-5.4c-.3-.8-.1-1.6.2-2.2Z"/></svg></a>
+    </span>
+  </header>
+
+  <section class="hero" aria-label="Personalized job search">
+    <div class="tile problem">
+      <h1>Tired of having <em>no reply?</em></h1>
+      <p class="lead">You send CV after CV, fill in endless forms and wait. Most applications disappear without a word, and the few answers are rarely the job you wanted.</p>
+      <ul class="pains">
+        <li><span><strong>Silence after every application.</strong> Recruiters get hundreds of CVs and most are never read.</span></li>
+        <li><span><strong>Job boards full of the wrong jobs.</strong> Hours of scrolling through roles that never match your skills.</span></li>
+        <li><span><strong>Searching becomes a second job.</strong> Squeezed in between your shifts, your family and your life.</span></li>
+      </ul>
+    </div>
+
+    <div class="offer-side">
+      <div class="tile offer">
+        <img class="mark" src="logo.png" alt="" width="348" height="480">
+        <h2>Hire the Pineapple team to find a <em>perfect job match</em> for you</h2>
+      </div>
+      <div class="stats">
+        <div class="tile fill"><b>Contract</b><span>a clear agreement from day one</span></div>
+        <div class="tile fill"><b>Personal</b><span>a search made only for you</span></div>
+        <div class="tile fill dark"><b>Support</b><span>personal support from start to finish</span></div>
+      </div>
+      <div class="tile promise">
+        <p>We prepare the match.<br><em>You get on with your life.</em></p>
+        <span class="tile-icon" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="tile sec-head"><h2>How it works</h2><p>Five steps from the first chat to your new job.</p></div>
+    <div class="process">
+      <div class="tile fill"><span class="step">STEP 1</span><b>Talk</b><p>We get to know you: your experience, your strengths, and the place and team you’d love to work with.</p></div>
+      <div class="tile fill"><span class="step">STEP 2</span><b>Personalize</b><p>We shape the search around you: country, role, salary, schedule and the kind of venue or property that suits you.</p></div>
+      <div class="tile fill"><span class="step">STEP 3</span><b>Prepare</b><p>We handpick employers that truly fit you and tailor your CV to each one.</p></div>
+      <div class="tile fill"><span class="step">STEP 4</span><b>Interview</b><p>We arrange the interviews and help you get ready, so you walk in knowing what to expect.</p></div>
+      <div class="tile fill dark"><span class="step">STEP 5</span><b>Match</b><p>You choose the offer that feels right. We stay with you until your first day.</p></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="tile cta fill">
+      <div class="match" aria-hidden="true"><i class="tile-dot"></i><span>It’s a<br>match!</span></div>
+      <h2 class="swipe">Ready to <em>swipe right</em> on a job that <span class="hl">likes you back</span>?</h2>
+      <div class="cta-actions">
+        <p>Tell us about yourself and the job you’re dreaming of. We’ll take it from there.</p>
+        <a class="btn" href="https://wa.me/971585043060?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20the%20personalized%20job%20search." target="_blank" rel="noopener">Message us on WhatsApp <span class="arrow">→</span></a>
+        <a class="btn ghost" href="https://t.me/tsvet_valentina" target="_blank" rel="noopener">Write on Telegram <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="tile">
+    <span>© 2023–2026 Pineapple Jobs · Personalized job search</span>
+    <a href="index.html">← Back to Pineapple Jobs</a>
+  </footer>
+</div>
+<script>
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
+</script>
+</body>
+</html>

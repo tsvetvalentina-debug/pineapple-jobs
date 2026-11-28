@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pineapple Jobs · Swipe right on a job that likes you back</title>
+<meta name="description" content="Pineapple Jobs: personalized job search, profile optimization and a community for hospitality people. Swipe right on a job that likes you back.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pineapple Jobs · Swipe right on a job that likes you back">
+<meta property="og:description" content="Personalized job search, profile optimization and a community for hospitality people.">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* one type scale for the whole website (same on every page) */
+    --t-label:12px;                         /* small capitals labels, menu */
+    --t-chip:11px;                          /* step / tag pills */
+    --t-small:14px;                         /* small notes, step texts */
+    --t-body:15px;                          /* normal text in boxes */
+    --t-lead:clamp(17px,1.3vw,20px);        /* intro paragraphs */
+    --t-btn:14px;                           /* buttons */
+    --t-stat:clamp(18px,1.6vw,28px);        /* short words in stat boxes */
+    --t-box:clamp(24px,2.2vw,38px);         /* box titles */
+    --t-section:clamp(32px,4vw,72px);       /* section titles */
+    --t-hero:clamp(40px,5.4vw,100px);       /* page headline */
+    /* brand palette from logo A2 (brand\logo-v2) */
+    --bg:#F6F1E7;        /* cream */
+    --ink:#12303A;       /* deep navy - logo outline */
+    --muted:#55666B;
+    --line:#12303A;
+    --yellow:#F2B84B;    /* pineapple gold */
+    --teal:#2FA39A;      /* leaves + the matching tile */
+    --teal-text:#1E7F77; /* teal dark enough for text on cream */
+    --navy:#0C2229;
+    --light:#F4F1EA;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --head:"Inter Tight", system-ui, sans-serif;
+    --body:"Jost", system-ui, sans-serif;
+
+    /* layout */
+    --pad:clamp(1rem,1.6vw,1.9rem);
+    --col-a:17vw;                                 /* narrow left column: 03 slogan + 08 form */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:400;line-height:1.45}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* ---------- layout (desktop, from the notebook sketch) ----------
+     ┌──────┬─────────────────┬──────────────────┐
+     │      │                 │ 07 profile       │
+     │ 03   │     01 logo     ├──────────────────┤
+     │slogan│                 │ 06 job search    │
+     ├──────┼────────┬────────┼──────────────────┤
+     │08form│ 02 name│ 05 what│ 04 community     │
+     └──────┴────────┴────────┴──────────────────┘
+     columns 17 / 20 / 20 / 43 %, three equal rows
+     02 = 05   04 = 06 = 07                                              */
+  /* v2: 03 grows down (form 08 gets shorter), 01 grows into the right column */
+  .grid{
+    display:grid;gap:6px;padding:6px;background:#FFFFFF;
+    grid-template-columns:var(--col-a) minmax(0,23fr) minmax(0,23fr) minmax(0,37fr);
+    grid-template-rows:repeat(12,minmax(0,1fr));
+    grid-template-areas:
+      "slogan logo logo profile"
+      "slogan logo logo profile"
+      "slogan logo logo profile"
+      "slogan logo logo profile"
+      "slogan logo logo search"
+      "slogan logo logo search"
+      "slogan logo logo search"
+      "slogan logo logo search"
+      "slogan name what community"
+      "form   name what community"
+      "form   name what community"
+      "form   name what community";
+    height:100vh;height:100svh;min-height:600px;
+  }
+  .c1{grid-area:logo}.c2{grid-area:name}.c3{grid-area:slogan}.c4{grid-area:community}
+  .c5{grid-area:what}.c6{grid-area:search}.c7{grid-area:profile}.c8{grid-area:form}
+
+  .cell{
+    position:relative;overflow:hidden;isolation:isolate;background:var(--bg);
+    display:flex;flex-direction:column;justify-content:space-between;gap:1rem;
+    padding:var(--pad);min-height:0;text-decoration:none;
+  }
+
+  /* colour fill that rises on hover / focus */
+  .cell::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--fill,var(--yellow));
+    transform:scaleY(0);transform-origin:bottom;
+    transition:transform .55s var(--ease);
+  }
+  .cell:hover::before,.cell:focus-within::before,.cell.lit::before{transform:scaleY(1)}
+  .dark{transition:color .3s ease .1s}
+  .dark:hover,.dark:focus-within,.dark.lit{color:var(--light)}
+  .dark:hover .num,.dark:focus-within .num,.dark.lit .num{border-color:var(--light)}
+
+  .num{
+    align-self:flex-start;flex:none;
+    display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;
+    border:1px solid var(--line);font:500 .72rem/1 var(--body);letter-spacing:.04em;
+    transition:border-color .3s;
+  }
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+  .label{font:500 var(--t-label)/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+
+  h1,h2{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.025em;line-height:.95}
+  h2{font-size:var(--t-box)}
+  p.small{font-size:var(--t-body);max-width:30ch;color:inherit;text-wrap:pretty}
+
+  .arrow{display:inline-block;transition:transform .45s var(--ease)}
+  .cell:hover .arrow,.cell:focus-within .arrow{transform:translate(.25em,-.25em)}
+  .cell:hover .arrow.right,.cell:focus-within .arrow.right{transform:translateX(.35em)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.6em;align-self:flex-start;
+    padding:.8em 1.2em;border:1px solid var(--ink);background:transparent;color:inherit;
+    font:500 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+    text-decoration:none;transition:background .3s, color .3s, border-color .3s;white-space:nowrap;
+  }
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .cell:focus-visible{outline-offset:-6px}
+
+  /* ---------- 01 logo + zoom into the matching tile ----------
+     hover: the logo comes closer -> the magnifying glass (handle + rim) lifts away
+     -> we keep zooming into the teal middle tile until it fills the box        */
+  .c1{--fill:#FFFCF6;align-items:center;justify-content:center;cursor:zoom-in}
+  .c1 .top{position:absolute;inset:var(--pad) var(--pad) auto;z-index:2}
+  .logo-wrap{height:82%;aspect-ratio:82 / 114}
+  .logo-svg{width:100%;height:100%;display:block;overflow:visible}
+  /* the zoom itself is done in the script by shrinking the SVG viewBox, so the logo is
+     redrawn as sharp vectors on every frame (a CSS scale() gets rasterised and turns pixelated) */
+  .logo-svg g,.logo-svg circle,.logo-svg path{transform-box:view-box;transform-origin:60px 68px}
+  .lg-handle,.lg-rim{transition:transform .45s var(--ease), opacity .3s ease}
+  .lg-grid{transition:opacity .3s ease}
+  .c1:hover .lg-handle,.c1:focus-visible .lg-handle{transform:translate(28px,28px) rotate(8deg);opacity:0;transition-delay:.35s}
+  .c1:hover .lg-rim,.c1:focus-visible .lg-rim{transform:scale(1.3);opacity:0;transition-delay:.45s}
+  .c1:hover .lg-grid,.c1:focus-visible .lg-grid{opacity:0;transition:opacity .45s ease 1.35s}
+  .c1 > .zoom-cap{
+    position:absolute;left:50%;top:50%;z-index:2;translate:-50% -50%;
+    font:700 clamp(1.6rem,2.6vw,3rem)/.95 var(--head);text-transform:uppercase;letter-spacing:-.025em;text-align:center;
+    color:var(--ink);opacity:0;transform:translateY(12px);transition:opacity .2s ease, transform .3s var(--ease);
+    pointer-events:none;
+  }
+  .c1:hover .zoom-cap,.c1:focus-visible .zoom-cap{opacity:1;transform:none;transition:opacity .5s ease 2.1s, transform .6s var(--ease) 2.1s}
+
+  /* ---------- 02 name ---------- */
+  .c2{--fill:var(--navy);justify-content:center;align-items:flex-start}
+  .name{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:.86;
+        font-size:min(3.15vw,5.6vh)}
+  .name .w{display:block;white-space:nowrap}
+  .name .ch{display:inline-block;transition:transform .5s var(--ease), color .3s;transition-delay:calc(var(--i)*28ms)}
+  .c2:hover .ch{transform:translateY(-.12em)}
+  .c2:hover .w + .w .ch{color:var(--yellow)}
+
+  /* ---------- 03 slogan: one word per line, letters upright ---------- */
+  .c3{--fill:var(--yellow);justify-content:flex-end}
+  .slogan-stack{
+    --ss:min(calc((var(--col-a) - 2 * var(--pad)) / 3.25), calc((75svh - 2 * var(--pad) - 6rem) / 7.5));
+    font-size:var(--ss);line-height:.9;white-space:nowrap;
+  }
+  /* each highlighted word is its own block exactly one line tall, so the highlights never overlap */
+  .slogan-stack em{font-style:normal;color:var(--teal-text);transition:color .3s .1s}
+  .slogan-stack em span{
+    display:inline-block;line-height:.9;padding:.05em .06em 0;margin-inline:-.06em;
+    background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0 / 0% 100%;
+    transition:background-size .6s var(--ease);
+  }
+  .slogan-stack em span:nth-of-type(2){transition-delay:.08s}
+  .slogan-stack em span:nth-of-type(3){transition-delay:.16s}
+  .c3:hover .slogan-stack em,.c3:focus-within .slogan-stack em{color:var(--yellow)}
+  .c3:hover .slogan-stack em span,.c3:focus-within .slogan-stack em span{background-size:100% 100%}
+
+  /* swipe right -> it's a match! */
+  .swipe{align-self:flex-start}
+  .c3:hover .swipe,.c3:focus-visible .swipe{animation:swipeRight .7s var(--ease)}
+  @keyframes swipeRight{
+    0%{transform:none}
+    35%{transform:translateX(18px) rotate(3deg)}
+    100%{transform:none}
+  }
+  .c3 > .match{
+    position:absolute;left:var(--pad);top:var(--pad);z-index:1;
+    display:flex;align-items:center;gap:.55rem;
+    padding:.6rem .8rem .6rem .65rem;background:var(--teal);color:var(--ink);
+    border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);
+    font:700 clamp(.95rem,1.2vw,1.4rem)/.95 var(--head);text-transform:uppercase;letter-spacing:-.01em;
+    opacity:0;transform:scale(.3) rotate(-22deg);transform-origin:20% 50%;
+    transition:opacity .2s ease, transform .55s cubic-bezier(.34,1.56,.64,1);
+    pointer-events:none;
+  }
+  .c3:hover > .match,.c3:focus-visible > .match{opacity:1;transform:rotate(-8deg);transition-delay:.3s}
+  .match .tile{
+    width:1.15em;height:1.15em;flex:none;background:var(--yellow);border:2px solid var(--ink);
+    transform:rotate(45deg);
+  }
+  .c3:hover .match .tile,.c3:focus-visible .match .tile{animation:beat 1s ease-in-out .75s 2}
+  @keyframes beat{
+    0%,100%{transform:rotate(45deg) scale(1)}
+    20%{transform:rotate(45deg) scale(1.35)}
+    40%{transform:rotate(45deg) scale(.95)}
+    60%{transform:rotate(45deg) scale(1.2)}
+  }
+
+  /* ---------- 04 / 06 / 07 the three services ---------- */
+  .c4{--fill:var(--teal)}
+  .c6{--fill:var(--yellow)}
+  .c7{--fill:var(--teal)}
+  .c6 p.small,.c7 p.small{max-width:46ch}
+  .ticker{overflow:hidden;margin-inline:calc(-1 * var(--pad));border-block:1px solid var(--line);padding-block:.6rem}
+  .ticker-track{display:flex;width:max-content;gap:2rem;padding-left:2rem;
+    font:500 var(--t-label)/1 var(--body);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .ticker-track span::after{content:"✦";margin-left:2rem;font-size:.7em;vertical-align:.12em}
+  .c4-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+  .social{display:flex;gap:.6rem;flex:none}
+  .soc{display:grid;place-items:center;width:clamp(44px,3.4vw,56px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);
+       transition:background .25s, color .25s, transform .35s var(--ease)}
+  .soc svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+  .soc svg .dot{fill:currentColor;stroke:none}
+  .soc:hover,.soc:focus-visible{background:var(--ink);color:var(--yellow);transform:translateY(-3px) rotate(-6deg)}
+  .steps{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+  .steps li{font:500 var(--t-chip)/1 var(--body);letter-spacing:.12em;text-transform:uppercase;
+            border:1px solid currentColor;border-radius:99px;padding:.5em .85em;
+            opacity:0;transform:translateY(8px);transition:opacity .4s, transform .5s var(--ease);
+            transition-delay:calc(var(--i)*70ms)}
+  .cell:hover .steps li,.cell:focus-within .steps li,.cell.lit .steps li{opacity:1;transform:none}
+
+  /* ---------- 05 what we do: title, then the 3 points on hover ---------- */
+  .c5{--fill:var(--ink);justify-content:center}
+  .swap{position:relative;flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:0;text-align:left}
+  .swap .title{font-size:min(3.15vw,5.6vh);line-height:.86;letter-spacing:-.03em;
+               transition:opacity .35s ease, transform .55s var(--ease)}
+  .swap .title span{display:block}
+  .points{position:absolute;inset:0;list-style:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.7rem;text-align:left}
+  .points li{display:flex;align-items:baseline;justify-content:flex-start;gap:.55em;opacity:0;transform:translateY(14px);
+             transition:opacity .35s ease, transform .55s var(--ease);transition-delay:calc(var(--i)*60ms)}
+  .points .plus{font-family:var(--head);font-weight:600;width:.8em;flex:none;color:var(--yellow);
+                transition:transform .5s var(--ease)}
+  .points a{font-family:var(--head);font-weight:600;font-size:clamp(1.05rem,1.45vw,1.7rem);letter-spacing:-.015em;
+            line-height:1.1;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;
+            transition:background-size .4s var(--ease)}
+  .points li:hover a,.points a:focus-visible{background-size:100% 1px}
+  .c5 .points a{font-size:min(1.1vw,2.2vh);white-space:nowrap;text-transform:uppercase;letter-spacing:-.01em}
+  .c5 .points li{gap:.4em}
+  .points li:hover .plus,.points li:focus-within .plus{transform:rotate(90deg)}
+  .c5:hover .title,.c5:focus-within .title{opacity:0;transform:translateY(-30px)}
+  .c5:hover .points li,.c5:focus-within .points li{opacity:1;transform:none;transition-delay:calc(.12s + var(--i)*70ms)}
+  .c5 .points a:focus-visible{outline-color:var(--yellow)}
+
+  /* ---------- 08 form (tall) ---------- */
+  .c8{--fill:var(--ink);cursor:pointer}
+  .c8 h2{font-size:clamp(1.1rem,min(1.6vw,2.9vh),2rem);line-height:1}
+  .c8 h2 em{font-style:normal;color:var(--teal-text);transition:color .3s}
+  .c8:hover h2 em,.c8:focus-within h2 em{color:var(--yellow)}
+  .c8 .btn{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+    padding:.85em 1.1em;font-size:var(--t-btn);font-weight:600;letter-spacing:.1em;gap:.9em;
+    transition:background .3s, color .3s, border-color .3s, transform .25s var(--ease), box-shadow .25s var(--ease)}
+  .c8{gap:.6rem}
+  .c8:hover .btn{background:var(--teal);color:var(--ink);border-color:var(--yellow);box-shadow:4px 4px 0 var(--yellow)}
+  .c8 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow)}
+
+  /* short laptop windows (browser toolbars eat the height) */
+  @media (max-height:720px) and (min-width:1025px){
+    .cell{gap:.6rem}
+    h2{font-size:min(var(--t-box),3.6vh)}
+    .c6 p.small{margin-top:.45rem !important}
+  }
+  @media (max-height:640px) and (min-width:1025px){
+    .cell p.small{font-size:.82rem;line-height:1.35}
+    .cell{padding-block:.85rem}
+  }
+  @media (max-height:780px) and (min-width:1025px){
+    .cell{gap:.75rem}
+    h2{font-size:min(var(--t-box),3.6vh)}
+  }
+  @media (max-height:640px) and (min-width:1025px){
+    .slogan-stack{--ss:min(calc((var(--col-a) - 2 * var(--pad)) / 3.25), calc((75svh - 2 * var(--pad) - 4rem) / 8))}
+  }
+  @media (max-height:780px){
+    .steps li{font-size:.66rem;padding:.45em .7em}
+    .cell p.small{font-size:.9rem}
+  }
+
+  /* ---------- footer ---------- */
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;
+    padding:1.1rem var(--pad);font:400 13px/1.3 var(--body);letter-spacing:.06em;color:var(--muted)}
+  footer nav{display:flex;gap:1.5rem}
+  footer a{text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:var(--t-label);color:var(--ink)}
+  footer a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- form panel ---------- */
+  dialog.panel{
+    margin:0 0 0 auto;height:100%;max-height:none;width:min(100%,520px);border:0;border-left:1px solid var(--line);
+    background:var(--bg);color:var(--ink);padding:0;
+  }
+  dialog.panel::backdrop{background:rgba(18,26,29,.35);backdrop-filter:blur(2px)}
+  dialog.panel[open]{animation:slideIn .5s var(--ease)}
+  dialog.panel[open]::backdrop{animation:fade .4s ease}
+  dialog.panel.closing{animation:slideOut .35s cubic-bezier(.4,0,1,1) forwards}
+  dialog.panel.closing::backdrop{animation:fade .35s ease reverse forwards}
+  @keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+  @keyframes slideOut{to{transform:translateX(100%)}}
+  @keyframes fade{from{opacity:0}}
+  .panel-inner{display:flex;flex-direction:column;gap:1.6rem;padding:clamp(1.4rem,3vw,2.5rem);min-height:100%}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+  .panel h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+  .panel h2 em{font-style:normal;color:var(--teal-text)}
+  .close{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;
+         font-size:1.2rem;line-height:1;transition:transform .4s var(--ease), background .3s, color .3s;flex:none}
+  .close:hover{transform:rotate(90deg);background:var(--ink);color:var(--bg)}
+  form{display:flex;flex-direction:column;gap:1.3rem}
+  .field{display:flex;flex-direction:column;gap:.35rem}
+  .field label,fieldset legend{font:500 .72rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase}
+  .field input,.field textarea{
+    font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);
+    padding:.55rem 0;border-radius:0;outline:none;transition:border-color .3s, padding .3s;
+  }
+  .field textarea{resize:vertical;min-height:5.5rem}
+  .field input:focus,.field textarea:focus{border-bottom-width:2px;padding-bottom:calc(.55rem - 1px)}
+  .field input:focus-visible,.field textarea:focus-visible{outline:none}
+  fieldset{border:0;display:flex;flex-direction:column;gap:.6rem}
+  .choices{display:flex;flex-wrap:wrap;gap:.5rem}
+  .contact-field .choices{margin-top:.75rem}
+  .field label.choice{font:inherit;text-transform:none;letter-spacing:normal}
+  fieldset legend{margin-bottom:.6rem}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice span{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:.6em 1em;cursor:pointer;
+     font:500 .78rem/1 var(--body);letter-spacing:.06em;transition:background .25s, color .25s, transform .3s var(--ease)}
+  .choice span:hover{transform:translateY(-2px)}
+  .choice input:checked + span{background:var(--ink);color:var(--bg)}
+  .choice input:focus-visible + span{outline:2px solid var(--ink);outline-offset:3px}
+  .submit{align-self:flex-start;background:var(--ink);color:var(--bg)}
+  .submit:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+  .note{font-size:.85rem;color:var(--muted)}
+  .thanks{display:none;font-family:var(--head);font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
+  form.sent .thanks{display:block;animation:fade .5s ease}
+
+  /* ---------- entrance ---------- */
+  .cell > *{transition:opacity .7s ease, translate .8s var(--ease);transition-delay:var(--d,0s)}
+  .js body:not(.loaded) .cell > *{opacity:0;translate:0 14px}
+  body.settled .cell > *{transition-delay:0s}
+
+  /* ---------- narrow screens: simple stack (desktop is the focus for now) ---------- */
+  @media (max-width:1024px){
+    .grid{display:flex;flex-direction:column;height:auto;min-height:0}
+    .cell{min-height:0;gap:1.4rem;padding-block:1.6rem 1.8rem}
+    .c1{min-height:300px}
+    .c3{padding-top:4.6rem}
+    .slogan-stack{font-size:clamp(2.2rem,8vw,4rem)}
+    .name,.swap .title{font-size:clamp(2.4rem,8vw,4rem)}
+    .steps li{opacity:1;transform:none}
+    /* no hover on phones: show the three points under the title */
+    .swap{flex-direction:column;align-items:flex-start;gap:1.2rem}
+    .c5:hover .title,.c5:focus-within .title{opacity:1;transform:none}
+    .points{position:static}
+    .points li{opacity:1;transform:none}
+    .c5 .points a{font-size:clamp(1.05rem,4.6vw,1.4rem)}
+    .c8 h2{font-size:clamp(1.6rem,7vw,2.4rem)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;transition-delay:0s !important}
+  }
+</style>
+</head>
+<body>
+
+<main class="grid">
+
+  <!-- 03 slogan (tall, left) -->
+  <section class="cell c3" aria-label="Slogan" tabindex="0" style="--d:.05s">
+    <div class="match" aria-hidden="true"><i class="tile"></i><span>It’s a<br>match!</span></div>
+    <div class="swipe"><h1 class="slogan-stack">Swipe<br>right<br>on a<br>job<br>that<br><em><span>likes</span><br><span>you</span><br><span>back</span></em></h1></div>
+  </section>
+
+    <!-- 01 logo -->
+    <section class="cell c1" aria-label="Logo" tabindex="0" style="--d:.12s">
+      <div class="logo-wrap">
+        <svg class="logo-svg" viewBox="26 0 82 114" role="img" aria-label="Pineapple Jobs logo: a pineapple as a magnifying glass, with one teal tile that matches">
+          <g class="z-near"><g class="z-deep">
+            <g class="lg-leaves" fill="#2FA39A" stroke="#12303A" stroke-width="3" stroke-linejoin="round">
+              <path d="M60 40C52 28 54 15 60 6C66 15 68 28 60 40Z"/>
+              <path d="M57 40C45 34 37 24 34 13C45 17 53 27 57 40Z"/>
+              <path d="M63 40C75 34 83 24 86 13C75 17 67 27 63 40Z"/>
+            </g>
+            <g class="lg-handle">
+              <line x1="82" y1="88" x2="102" y2="108" stroke="#12303A" stroke-width="11" stroke-linecap="round"/>
+              <line x1="85" y1="91" x2="101" y2="107" stroke="#2FA39A" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <circle cx="60" cy="68" r="29" fill="#F2B84B" stroke="#12303A" stroke-width="2.2"/>
+            <path class="lg-tile" d="M60 60.25L67.75 68L60 75.75L52.25 68Z" fill="#2FA39A"/>
+            <path class="lg-grid" d="M44.70 44.55L36.55 52.70 M36.55 83.30L44.70 91.45 M64.40 40.35L32.35 72.40 M32.35 63.60L64.40 95.65 M75.54 44.71L36.71 83.54 M36.71 52.46L75.54 91.29 M83.29 52.46L44.46 91.29 M44.46 44.71L83.29 83.54 M87.65 63.60L55.60 95.65 M55.60 40.35L87.65 72.40 M83.45 83.30L75.30 91.45 M75.30 44.55L83.45 52.70" stroke="#12303A" stroke-width="2.2"/>
+            <circle class="lg-rim" cx="60" cy="68" r="29" fill="none" stroke="#12303A" stroke-width="5"/>
+          </g></g>
+        </svg>
+      </div>
+      <p class="zoom-cap" aria-hidden="true">Your perfect<br>job match</p>
+    </section>
+
+    <!-- 02 name -->
+    <section class="cell c2 dark" aria-label="Pineapple Jobs" tabindex="0" style="--d:.19s">
+      <p class="name" aria-label="Pineapple Jobs"><span class="w" data-split>Pineapple</span><span class="w" data-split>Jobs</span></p>
+    </section>
+
+    <!-- 05 what we do -->
+    <section class="cell c5 dark" aria-label="What we do" style="--d:.26s">
+      <div class="swap">
+        <h2 class="title" aria-hidden="true"><span>What</span><span>we do</span></h2>
+        <ul class="points" aria-label="What we do">
+          <li style="--i:0"><span class="plus" aria-hidden="true">+</span><a href="#search" data-target="search">Personalized job search</a></li>
+          <li style="--i:1"><span class="plus" aria-hidden="true">+</span><a href="#profile" data-target="profile">Profile optimization</a></li>
+          <li style="--i:2"><span class="plus" aria-hidden="true">+</span><a href="#community" data-target="community">Community</a></li>
+        </ul>
+      </div>
+    </section>
+    <!-- 04 community -->
+    <section class="cell c4" id="community" aria-label="Join the community" style="--d:.33s">
+      <div class="top"><span class="label">New jobs weekly</span></div>
+      <div class="c4-row">
+        <h2>Join the<br>community</h2>
+        <div class="social">
+          <a class="soc" href="https://www.instagram.com/pine_applejobs/" target="_blank" rel="noopener" aria-label="Pineapple Jobs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dot"/></svg>
+          </a>
+          <a class="soc" href="https://t.me/tsvet_valentina" target="_blank" rel="noopener" aria-label="Pineapple Jobs on Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3Z"/><path d="m7.4 15 10-7.2-7.5 8.4"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track">
+        <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Spa therapist</span><span>Housekeeping</span>
+        <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Spa therapist</span><span>Housekeeping</span>
+      </div></div>
+    </section>
+
+    <!-- 06 personalized job search -->
+    <a class="cell c6" id="search" href="job-search.html" aria-label="Personalized job search: how it works" style="--d:.40s">
+      <div class="top"><span class="label">How it works</span></div>
+      <div>
+        <h2>Personalized<br>job search</h2>
+      </div>
+      <ul class="steps" aria-label="How it works">
+        <li style="--i:0">Talk</li><li style="--i:1">Personalize</li><li style="--i:2">Prepare</li><li style="--i:3">Interview</li><li style="--i:4">Match</li>
+      </ul>
+    </a>
+
+    <!-- 07 profile optimization -->
+    <a class="cell c7" id="profile" href="profile-optimization.html" aria-label="Profile optimization: see before and after CV examples" style="--d:.47s">
+      <div class="top"><span class="label">Before / after</span></div>
+      <div>
+        <h2>Profile<br>optimization</h2>
+      </div>
+      <ul class="steps" aria-label="What is included">
+        <li style="--i:0">Talk</li><li style="--i:1">Personalize</li><li style="--i:2">Translate</li><li style="--i:3">Design</li>
+      </ul>
+    </a>
+  <!-- 08 form -->
+  <section class="cell c8 dark" aria-label="Contact form" id="form-cell" style="--d:.54s">
+    <div class="top"><button class="btn" type="button" id="open-form">Fill in <span class="arrow right">→</span></button></div>
+    <h2>Don’t hesitate<br>to fill in<br><em>the form!</em></h2>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2023–2026 Pineapple Jobs</span>
+  <nav aria-label="Social">
+    <a href="https://www.instagram.com/pine_applejobs/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/971585043060" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://t.me/tsvet_valentina" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+</footer>
+
+<dialog class="panel" id="panel" aria-labelledby="panel-title">
+  <div class="panel-inner">
+    <div class="panel-head">
+      <h2 id="panel-title">Tell us about<br><em>yourself</em></h2>
+      <button class="close" type="button" id="close-form" aria-label="Close form">✕</button>
+    </div>
+    <form id="lead" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field contact-field">
+        <label for="f-contact">How can we reach you?</label><input id="f-contact" name="contact" required placeholder="Email, WhatsApp number or Telegram username">
+        <div class="choices" role="radiogroup" aria-label="Preferred way to contact you">
+          <label class="choice"><input type="radio" name="via" value="email"><span>Email</span></label>
+          <label class="choice"><input type="radio" name="via" value="whatsapp"><span>WhatsApp</span></label>
+          <label class="choice"><input type="radio" name="via" value="telegram"><span>Telegram</span></label>
+        </div>
+      </div>
+      <fieldset>
+        <legend>I’m interested in</legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="need" value="search"><span>Personalized job search</span></label>
+          <label class="choice"><input type="checkbox" name="need" value="profile"><span>Profile optimization</span></label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="f-msg">What job would match you?</label><input id="f-msg" name="job" placeholder="Job title, e.g. Head Bartender"></div>
+      <button class="btn submit" type="submit">Send <span class="arrow right">→</span></button>
+      <p class="thanks" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // entrance
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.body.classList.add('loaded');
+    setTimeout(() => document.body.classList.add('settled'), 1500);
+  }));
+
+  // 02: split the name into letters for the staggered lift
+  let i = 0;
+  document.querySelectorAll('[data-split]').forEach(w => {
+    const t = w.textContent; w.textContent = '';
+    [...t].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; s.setAttribute('aria-hidden','true'); w.append(s); });
+  });
+
+  // 01: zoom into the teal tile by shrinking the viewBox around it (sharp vectors every frame)
+  const c1 = document.querySelector('.c1'), svg = document.querySelector('.logo-svg');
+  if (c1 && svg && !reduce) {
+    const CX = 60, CY = 68, B = {x: 26, y: 0, w: 82, h: 114}, T = 2.15;
+    const ease = x => 1 - Math.pow(1 - x, 3);
+    const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const clamp = x => Math.min(1, Math.max(0, x));
+    const scaleAt = t => (1 + .22 * ease(clamp(t / .45))) * Math.pow(26, inOut(clamp((t - .85) / 1.3)));
+    let t = 0, dir = 0, last = 0, raf = 0;
+    const draw = () => {
+      const s = scaleAt(t);
+      svg.setAttribute('viewBox', `${CX - (CX - B.x) / s} ${CY - (CY - B.y) / s} ${B.w / s} ${B.h / s}`);
+    };
+    const tick = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      t = Math.min(T, Math.max(0, t + dt * (dir > 0 ? 1 : -2.5)));
+      draw();
+      raf = (dir > 0 && t < T) || (dir < 0 && t > 0) ? requestAnimationFrame(tick) : 0;
+    };
+    const go = d => { dir = d; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    c1.addEventListener('pointerenter', () => go(1));
+    c1.addEventListener('pointerleave', () => go(-1));
+    c1.addEventListener('focus', () => go(1));
+    c1.addEventListener('blur', () => go(-1));
+  }
+
+  // 04: ticker runs slowly, speeds up on hover
+  const track = document.querySelector('.ticker-track');
+  if (!reduce && track.animate) {
+    const anim = track.animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}], {duration:38000, iterations:Infinity});
+    const c4 = document.querySelector('.c4');
+    const speed = r => anim.updatePlaybackRate ? anim.updatePlaybackRate(r) : (anim.playbackRate = r);
+    c4.addEventListener('pointerenter', () => speed(3.5));
+    c4.addEventListener('pointerleave', () => speed(1));
+  }
+
+  // 05: each point lights up its own box (04 / 06 / 07)
+  document.querySelectorAll('.points a').forEach(a => {
+    const target = document.getElementById(a.dataset.target);
+    const on = () => target.classList.add('lit'), off = () => target.classList.remove('lit');
+    a.closest('li').addEventListener('pointerenter', on);
+    a.closest('li').addEventListener('pointerleave', off);
+    a.addEventListener('focus', on); a.addEventListener('blur', off);
+    a.addEventListener('click', e => {
+      if (matchMedia('(min-width:1025px)').matches) { e.preventDefault(); target.focus({preventScroll:true}); }
+    });
+  });
+
+  // 08: form panel
+  const panel = document.getElementById('panel'), form = document.getElementById('lead');
+  const open = () => { panel.showModal(); };
+  let closing = 0;
+  const close = () => {
+    if (!panel.open || closing) return;
+    if (reduce) return panel.close();
+    panel.classList.add('closing');
+    // a timer, not animationend: the opening slide may still be running when Escape is pressed
+    closing = setTimeout(() => { panel.classList.remove('closing'); panel.close(); closing = 0; document.getElementById('open-form').focus(); }, 360);
+  };
+  document.getElementById('open-form').addEventListener('click', e => { e.stopPropagation(); open(); });
+  document.getElementById('form-cell').addEventListener('click', open);
+  document.getElementById('close-form').addEventListener('click', close);
+  panel.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  panel.addEventListener('click', e => { if (e.target === panel) close(); });
+
+  // the contact field hint follows the chosen channel
+  const HINTS = {email:'your@email.com', whatsapp:'WhatsApp number, e.g. +971 50 123 4567', telegram:'Telegram username, e.g. @yourname'};
+  form.querySelectorAll('input[name=via]').forEach(r => r.addEventListener('change', () => {
+    const c = form.elements['contact'];
+    c.placeholder = HINTS[r.value];
+    c.type = r.value === 'email' ? 'email' : (r.value === 'whatsapp' ? 'tel' : 'text');
+  }));
+
+  const WHATSAPP = '971585043060';   // number that receives the form answers (digits only)
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements, name = f['name'].value.trim(), contact = f['contact'].value.trim();
+    const via = form.querySelector('input[name=via]:checked');
+    const msg = form.querySelector('.thanks');
+    if (!name || !contact) {
+      msg.textContent = 'Please add your name and a way to reach you.';
+      (name ? f['contact'] : f['name']).focus();
+    } else if (!via) {
+      msg.textContent = 'Please choose how you prefer us to contact you: Email, WhatsApp or Telegram.';
+      form.querySelector('input[name=via]').focus();
+    } else {
+      // TEMPORARY delivery: answers open as a ready-made WhatsApp message (to be replaced later)
+      const VIA = {email: 'Email', whatsapp: 'WhatsApp', telegram: 'Telegram'};
+      const needs = [...form.querySelectorAll('input[name=need]:checked')].map(c => c.nextElementSibling.textContent);
+      const job = f['job'].value.trim();
+      const text = [
+        'Hi Pineapple Jobs! I filled in the form on your website.',
+        'Name: ' + name,
+        'Contact me via ' + VIA[via.value] + ': ' + contact,
+        needs.length ? 'Interested in: ' + needs.join(', ') : '',
+        job ? 'Job that would match me: ' + job : ''
+      ].filter(Boolean).join('\n');
+      const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      msg.innerHTML = '';
+      msg.append(`Thank you, ${name}! Just press Send in the window that opens. `);
+      if (!win) {
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Continue';
+        msg.append(a);
+      }
+    }
+    form.classList.add('sent');
+  });
+})();
+</script>
+</body>
+</html>
