@@ -284,10 +284,19 @@
   @media (max-height:640px) and (min-width:1025px){
     .slogan-stack{--ss:min(calc((var(--col-a) - 2 * var(--pad)) / 3.25), calc((75svh - 2 * var(--pad) - 4rem) / 8))}
   }
-  @media (max-height:780px){
+  @media (max-height:780px) and (min-width:1025px){
     .steps li{font-size:.66rem;padding:.45em .7em}
     .cell p.small{font-size:.9rem}
   }
+  /* phones: comfortable tap targets (about 44px) */
+  @media (max-width:600px){
+    .points a{display:inline-block;padding-block:.55em}
+    .points{gap:.15rem}
+    footer nav{gap:.4rem 1.2rem;flex-wrap:wrap}
+    footer a{display:inline-block;padding-block:.9em}
+    .soc{width:46px}
+  }
+
 
   /* ---------- footer ---------- */
   footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;
@@ -298,7 +307,7 @@
 
   /* ---------- form panel ---------- */
   dialog.panel{
-    margin:0 0 0 auto;height:100%;max-height:none;width:min(100%,520px);border:0;border-left:1px solid var(--line);
+    margin:0 0 0 auto;height:100%;max-height:none;max-width:100%;width:min(100%,520px);border:0;border-left:1px solid var(--line);
     background:var(--bg);color:var(--ink);padding:0;
   }
   dialog.panel::backdrop{background:rgba(18,26,29,.35);backdrop-filter:blur(2px)}
