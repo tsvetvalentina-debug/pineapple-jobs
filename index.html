@@ -374,6 +374,22 @@
     .c5 .points a{font-size:clamp(1.05rem,4.6vw,1.4rem)}
     .c8 h2{font-size:clamp(1.6rem,7vw,2.4rem)}
   }
+  /* tablets / narrow windows: a two-column puzzle instead of one long column */
+  @media (min-width:601px) and (max-width:1024px){
+    .grid{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;
+      grid-template-areas:
+        "logo logo"
+        "slogan name"
+        "slogan what"
+        "profile search"
+        "community community"
+        "form form"}
+    .c1{min-height:clamp(300px,42vw,420px)}
+    .c2,.c5{min-height:240px}
+    .c6,.c7{min-height:220px}
+    .slogan-stack,.name,.swap .title{font-size:clamp(2.2rem,6vw,3.6rem)}
+    .c5 .points a{font-size:clamp(.9rem,2.5vw,1.4rem)}
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;transition-delay:0s !important}
   }
