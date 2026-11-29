@@ -441,6 +441,7 @@
         <a class="cta-btn" href="https://wa.me/971585043060?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20profile%20optimization." target="_blank" rel="noopener"><span data-i18n="cW">Message us on WhatsApp</span> <span class="arrow">→</span></a>
         <!-- TELEGRAM: switched off until the channel is ready
         <a class="cta-btn ghost" href="https://t.me/tsvet_valentina" target="_blank" rel="noopener"><span data-i18n="cT">Write on Telegram</span> <span class="arrow">→</span></a> -->
+        <a class="cta-btn ghost" href="mailto:pineapplejobs.hr@gmail.com?subject=Profile%20optimization"><span data-i18n="cE">Email us</span> <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -456,7 +457,7 @@ const LINKS = {
   home:     "index.html",   // main Pineapple Jobs page
   telegram: "",   // switched off until the channel is ready; was https://t.me/tsvet_valentina
   whatsapp: "https://wa.me/971585043060",   // e.g. https://wa.me/971500000000 (digits only)
-  email:    ""    // e.g. mailto:you@example.com
+  email:    "mailto:pineapplejobs.hr@gmail.com"
 };
 document.querySelectorAll('[data-link]').forEach(a=>{
   const v=LINKS[a.dataset.link];
@@ -534,6 +535,7 @@ const RU = {
  "tagA": "После",
  "cH": "Готовы к резюме, <em>с которым вас</em> <span class=\"hl\">заметят</span>?",
  "cW": "Написать в WhatsApp",
+ "cE": "Написать на почту",
  "cT": "Написать в Telegram",
  "aName": "Антон",
  "rName": "Роман"
