@@ -152,6 +152,28 @@
   }
   .c1:hover .zoom-cap,.c1:focus-visible .zoom-cap{opacity:1;transform:none;transition:opacity .5s ease 2.1s, transform .6s var(--ease) 2.1s}
 
+  /* language switch: small pills in the top corner of the logo box (same style as the other pages) */
+  .c1 .top{justify-content:flex-end;pointer-events:none}
+  .lang{display:inline-flex;flex:none;border:1px solid var(--ink);border-radius:999px;padding:2px;background:var(--bg);pointer-events:auto;cursor:default}
+  .lang button{border:0;background:none;font:500 11px/1 var(--body);letter-spacing:.12em;color:#3C5258;padding:7px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--light)}
+  .lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  @media (max-width:600px){
+    .lang button{width:28px;height:28px;padding:0;font-size:9.5px;letter-spacing:.04em}
+  }
+  /* Russian slogan has longer words: a smaller size so the longest word fits the narrow box */
+  html[lang=ru] .slogan-stack{--ss:min(calc((var(--col-a) - 2 * var(--pad)) / 5.9), calc((75svh - 2 * var(--pad) - 6rem) / 6.2))}
+  @media (max-width:1024px){ html[lang=ru] .slogan-stack{font-size:clamp(1.6rem,5.2vw,2.8rem)} }
+  /* Russian step names are longer: slightly tighter pills so they stay on one line */
+  html[lang=ru] .steps li{letter-spacing:.06em;padding-inline:.65em}
+  @media (min-width:1025px){ html[lang=ru] .c5 .points a{font-size:min(.92vw,1.85vh)} }
+  @media (min-width:601px) and (max-width:1024px){ html[lang=ru] .c5 .points a{font-size:clamp(.8rem,2vw,1.2rem)} }
+  @media (max-width:600px){
+    html[lang=ru] .steps li{letter-spacing:0;padding-inline:.45em}
+    html[lang=ru] .c5 .points a{font-size:min(1.4rem,calc((100vw - 90px) / 19.5))}
+    html[lang=ru] .c4 .label{letter-spacing:.08em}
+  }
+
   /* ---------- 02 name ---------- */
   .c2{--fill:var(--navy);justify-content:center;align-items:flex-start}
   .name{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:.86;
@@ -435,12 +457,13 @@
 
   <!-- 03 slogan (tall, left) -->
   <section class="cell c3" aria-label="Slogan" tabindex="0" style="--d:.05s">
-    <div class="match" aria-hidden="true"><i class="tile"></i><span>It’s a<br>match!</span></div>
-    <div class="swipe"><h1 class="slogan-stack">Swipe<br>right<br>on a<br>job<br>that<br><em><span>likes</span><br><span>you</span><br><span>back</span></em></h1></div>
+    <div class="match" aria-hidden="true"><i class="tile"></i><span data-i18n="match">It’s a<br>match!</span></div>
+    <div class="swipe"><h1 class="slogan-stack" data-i18n="slogan">Swipe<br>right<br>on a<br>job<br>that<br><em><span>likes</span><br><span>you</span><br><span>back</span></em></h1></div>
   </section>
 
     <!-- 01 logo -->
     <section class="cell c1" aria-label="Logo" tabindex="0" style="--d:.12s">
+      <div class="top"><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></span></div>
       <div class="logo-wrap">
         <svg class="logo-svg" viewBox="26 0 82 114" role="img" aria-label="Pineapple Jobs logo: a pineapple as a magnifying glass, with one teal tile that matches">
           <g class="z-near"><g class="z-deep">
@@ -460,7 +483,7 @@
           </g></g>
         </svg>
       </div>
-      <p class="zoom-cap" aria-hidden="true">Your perfect<br>job match</p>
+      <p class="zoom-cap" aria-hidden="true" data-i18n="cap">Your perfect<br>job match</p>
     </section>
 
     <!-- 02 name -->
@@ -471,19 +494,19 @@
     <!-- 05 what we do -->
     <section class="cell c5 dark" aria-label="What we do" style="--d:.26s">
       <div class="swap">
-        <h2 class="title" aria-hidden="true"><span>What</span><span>we do</span></h2>
+        <h2 class="title" aria-hidden="true" data-i18n="whatH"><span>What</span><span>we do</span></h2>
         <ul class="points" aria-label="What we do">
-          <li style="--i:0"><span class="plus" aria-hidden="true">+</span><a href="job-search.html" data-target="search">Personalized job search</a></li>
-          <li style="--i:1"><span class="plus" aria-hidden="true">+</span><a href="profile-optimization.html" data-target="profile">Profile optimization</a></li>
-          <li style="--i:2"><span class="plus" aria-hidden="true">+</span><a href="#community" data-target="community">Community</a></li>
+          <li style="--i:0"><span class="plus" aria-hidden="true">+</span><a href="job-search.html" data-target="search" data-i18n="svc1">Personalized job search</a></li>
+          <li style="--i:1"><span class="plus" aria-hidden="true">+</span><a href="profile-optimization.html" data-target="profile" data-i18n="svc2">Profile optimization</a></li>
+          <li style="--i:2"><span class="plus" aria-hidden="true">+</span><a href="#community" data-target="community" data-i18n="svc3">Community</a></li>
         </ul>
       </div>
     </section>
     <!-- 04 community -->
     <section class="cell c4" id="community" aria-label="Join the community" style="--d:.33s">
-      <div class="top"><span class="label">New jobs weekly</span></div>
+      <div class="top"><span class="label" data-i18n="c4L">New jobs weekly</span></div>
       <div class="c4-row">
-        <h2>Join the<br>community</h2>
+        <h2 data-i18n="c4H">Join the<br>community</h2>
         <div class="social">
           <a class="soc" href="https://www.instagram.com/pine_applejobs/" target="_blank" rel="noopener" aria-label="Pineapple Jobs on Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dot"/></svg>
@@ -494,7 +517,7 @@
           </a> -->
         </div>
       </div>
-      <div class="ticker" aria-hidden="true"><div class="ticker-track">
+      <div class="ticker" aria-hidden="true"><div class="ticker-track" data-i18n="ticker">
         <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Spa therapist</span><span>Housekeeping</span>
         <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Spa therapist</span><span>Housekeeping</span>
       </div></div>
@@ -502,29 +525,29 @@
 
     <!-- 06 personalized job search -->
     <a class="cell c6" id="search" href="job-search.html" aria-label="Personalized job search: how it works" style="--d:.40s">
-      <div class="top"><span class="label">How it works</span></div>
+      <div class="top"><span class="label" data-i18n="c6L">How it works</span></div>
       <div>
-        <h2>Personalized<br>job search</h2>
+        <h2 data-i18n="c6H">Personalized<br>job search</h2>
       </div>
-      <ul class="steps" aria-label="How it works">
+      <ul class="steps" aria-label="How it works" data-i18n="c6S">
         <li style="--i:0">Talk</li><li style="--i:1">Personalize</li><li style="--i:2">Prepare</li><li style="--i:3">Interview</li><li style="--i:4">Match</li>
       </ul>
     </a>
 
     <!-- 07 profile optimization -->
     <a class="cell c7" id="profile" href="profile-optimization.html" aria-label="Profile optimization: see before and after CV examples" style="--d:.47s">
-      <div class="top"><span class="label">Before / after</span></div>
+      <div class="top"><span class="label" data-i18n="c7L">Before / after</span></div>
       <div>
-        <h2>Profile<br>optimization</h2>
+        <h2 data-i18n="c7H">Profile<br>optimization</h2>
       </div>
-      <ul class="steps" aria-label="What is included">
+      <ul class="steps" aria-label="What is included" data-i18n="c7S">
         <li style="--i:0">Talk</li><li style="--i:1">Personalize</li><li style="--i:2">Translate</li><li style="--i:3">Design</li>
       </ul>
     </a>
   <!-- 08 form -->
   <section class="cell c8 dark" aria-label="Contact form" id="form-cell" style="--d:.54s">
-    <div class="top"><button class="btn" type="button" id="open-form">Fill in <span class="arrow right">→</span></button></div>
-    <h2>Don’t hesitate<br>to fill in<br><em>the form!</em></h2>
+    <div class="top"><button class="btn" type="button" id="open-form"><span data-i18n="fill">Fill in</span> <span class="arrow right">→</span></button></div>
+    <h2 data-i18n="c8H">Don’t hesitate<br>to fill in<br><em>the form!</em></h2>
   </section>
 
 </main>
@@ -542,13 +565,13 @@
 <dialog class="panel" id="panel" aria-labelledby="panel-title">
   <div class="panel-inner">
     <div class="panel-head">
-      <h2 id="panel-title">Tell us about<br><em>yourself</em></h2>
+      <h2 id="panel-title" data-i18n="formH">Tell us about<br><em>yourself</em></h2>
       <button class="close" type="button" id="close-form" aria-label="Close form">✕</button>
     </div>
     <form id="lead" novalidate>
-      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-name" data-i18n="fName">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="field contact-field">
-        <label for="f-contact">How can we reach you?</label>
+        <label for="f-contact" data-i18n="fContact">How can we reach you?</label>
         <div class="contact-row">
           <select id="f-code" name="code" aria-label="Country code" hidden></select>
           <input id="f-contact" name="contact" required placeholder="Email, WhatsApp number or Telegram username">
@@ -560,21 +583,80 @@
         </div>
       </div>
       <fieldset>
-        <legend>I’m interested in</legend>
+        <legend data-i18n="fNeed">I’m interested in</legend>
         <div class="choices">
-          <label class="choice"><input type="checkbox" name="need" value="search"><span>Personalized job search</span></label>
-          <label class="choice"><input type="checkbox" name="need" value="profile"><span>Profile optimization</span></label>
+          <label class="choice"><input type="checkbox" name="need" value="search"><span data-i18n="svc1">Personalized job search</span></label>
+          <label class="choice"><input type="checkbox" name="need" value="profile"><span data-i18n="svc2">Profile optimization</span></label>
         </div>
       </fieldset>
-      <div class="field"><label for="f-msg">Your message</label>
+      <div class="field"><label for="f-msg" data-i18n="fMsg">Your message</label>
         <textarea id="f-msg" name="message" rows="4" placeholder="How can we help you?"></textarea>
         <span class="count" id="f-count" aria-live="polite">0 / 150 words</span></div>
-      <button class="btn submit" type="submit">Send <span class="arrow right">→</span></button>
+      <button class="btn submit" type="submit"><span data-i18n="send">Send</span> <span class="arrow right">→</span></button>
       <p class="thanks" role="status" aria-live="polite"></p>
     </form>
   </div>
 </dialog>
 
+<script>
+// language switch (the choice is shared by all pages)
+const RU = {
+ "match": "Это<br>мэтч!",
+ "slogan": "Выбирайте<br>работу,<br>которая<br><em><span>выбирает</span><br><span>вас</span></em>",
+ "cap": "Ваша идеальная<br>работа",
+ "whatH": "<span>Что мы</span><span>делаем</span>",
+ "svc1": "Персональный поиск работы мечты",
+ "svc2": "Резюме, которое замечают",
+ "svc3": "Комьюнити",
+ "c4L": "Новые вакансии каждую неделю",
+ "c4H": "Наше<br>комьюнити",
+ "ticker": "<span>Бармен</span><span>Супервайзер</span><span>Шеф де парти</span><span>Бар-менеджер</span><span>Сомелье</span><span>Хостес</span><span>Бариста</span><span>Генеральный менеджер</span><span>Официант</span><span>Ресепшн</span><span>СПА-терапевт</span><span>Хаускипинг</span><span>Бармен</span><span>Супервайзер</span><span>Шеф де парти</span><span>Бар-менеджер</span><span>Сомелье</span><span>Хостес</span><span>Бариста</span><span>Генеральный менеджер</span><span>Официант</span><span>Ресепшн</span><span>СПА-терапевт</span><span>Хаускипинг</span>",
+ "c6L": "Как это работает",
+ "c6H": "Персональный поиск<br>работы мечты",
+ "c6S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Стратегия</li><li style=\"--i:2\">Отбор</li><li style=\"--i:3\">Интервью</li><li style=\"--i:4\">Мэтч!</li>",
+ "c7L": "До / после",
+ "c7H": "Резюме, которое<br>замечают",
+ "c7S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Текст</li><li style=\"--i:2\">Перевод</li><li style=\"--i:3\">Дизайн</li>",
+ "fill": "Заполнить",
+ "c8H": "Связаться<br><em>с нами</em>",
+ "formH": "Расскажите<br><em>о себе</em>",
+ "fName": "Ваше имя",
+ "fContact": "Как с вами связаться?",
+ "fNeed": "Меня интересует",
+ "fMsg": "Ваше сообщение",
+ "send": "Отправить"
+};
+// texts used by the form script
+const FORM = {
+ en:{hintAny:"Email, WhatsApp number or Telegram username", hintWa:"Phone number, e.g. 50 123 4567", hintMsg:"How can we help you?", words:"words",
+     blocked:"Sending is switched off for this visit.", polite:"Please keep your message polite, then try again.",
+     missing:"Please add your name and a way to reach you.", chooseVia:"Please choose how you prefer us to contact you: Email, WhatsApp or Telegram.",
+     waHi:"Hi Pineapple Jobs! I filled in the form on your website.", waName:"Name: ", waVia:"Contact me via ", waNeed:"Interested in: ", waMsg:"Message: ",
+     thanks:"Thank you, {name}! Just press Send in the window that opens.", cont:"Continue"},
+ ru:{hintAny:"Email, номер WhatsApp или ник в Telegram", hintWa:"Номер телефона, например 50 123 4567", hintMsg:"Чем мы можем помочь?", words:"слов",
+     blocked:"Отправка отключена до конца этого визита.", polite:"Пожалуйста, пишите вежливо и попробуйте ещё раз.",
+     missing:"Пожалуйста, укажите имя и способ связи.", chooseVia:"Пожалуйста, выберите, как с вами связаться: Email, WhatsApp или Telegram.",
+     waHi:"Здравствуйте, Pineapple Jobs! Я заполнил(а) анкету на сайте.", waName:"Имя: ", waVia:"Связаться через ", waNeed:"Интересует: ", waMsg:"Сообщение: ",
+     thanks:"Спасибо, {name}! Просто нажмите «Отправить» в открывшемся окне.", cont:"Продолжить"}
+};
+const T = k => FORM[document.documentElement.lang === 'ru' ? 'ru' : 'en'][k];
+const TITLES = {en:"Pineapple Jobs · Swipe right on a job that likes you back", ru:"Pineapple Jobs · Выбирайте работу, которая выбирает вас"};
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.title = TITLES[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = lang==='ru' ? RU[el.dataset.i18n] : el.dataset.en;
+  });
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  try{ localStorage.setItem('lang', lang); }catch(e){}
+  if (typeof window.onLangChange === 'function') window.onLangChange();
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); setLang(b.dataset.lang); }));
+let startLang = 'en';
+try{ startLang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru' : 'en'); }catch(e){}
+setLang(startLang);
+</script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -682,10 +764,11 @@
   });
 
   // the contact field hint follows the chosen channel
-  const HINTS = {email:'your@email.com', whatsapp:'Phone number, e.g. 50 123 4567', telegram:'@yourname'};
+  const HINTS = {email:'your@email.com', whatsapp:T('hintWa'), telegram:'@yourname'};
+  const L = () => document.documentElement.lang === 'ru' ? 'ru' : 'en';
   form.querySelectorAll('input[name=via]').forEach(r => r.addEventListener('change', () => {
     const c = form.elements['contact'];
-    c.placeholder = HINTS[r.value];
+    c.placeholder = r.value === 'whatsapp' ? T('hintWa') : HINTS[r.value];
     c.type = r.value === 'email' ? 'email' : (r.value === 'whatsapp' ? 'tel' : 'text');
     codeSel.hidden = r.value !== 'whatsapp';
   }));
@@ -701,10 +784,18 @@
       if (m) msgBox.value = m[0];
       w = words(msgBox.value);
     }
-    count.textContent = `${w.length} / ${MAXW} words`;
+    count.textContent = `${w.length} / ${MAXW} ${T('words')}`;
     count.classList.toggle('full', w.length >= MAXW);
   });
 
+  window.onLangChange = () => {
+    msgBox.dispatchEvent(new Event('input'));
+    const v = form.querySelector('input[name=via]:checked');
+    form.elements['contact'].placeholder = v ? (v.value === 'whatsapp' ? T('hintWa') : HINTS[v.value]) : T('hintAny');
+    form.elements['message'].placeholder = T('hintMsg');
+    if (form.querySelector('.submit').disabled) form.querySelector('.thanks').textContent = T('blocked');
+  };
+  window.onLangChange();
   const WHATSAPP = '971585043060';   // number that receives the form answers (digits only)
 
   // polite-only filter: rude words in many languages (list kept encoded so it is not readable in the page source)
@@ -725,7 +816,7 @@
   let strikes = 0;
   const blockForm = () => {
     form.querySelector('.submit').disabled = true;
-    form.querySelector('.thanks').textContent = 'Sending is switched off for this visit.';
+    form.querySelector('.thanks').textContent = T('blocked');
   };
   try { if (sessionStorage.getItem(BLOCK_KEY)) blockForm(); } catch (err) {}
 
@@ -737,7 +828,7 @@
     if (isRude(all)) {
       strikes++;
       if (strikes >= 2) { try { sessionStorage.setItem(BLOCK_KEY, '1'); } catch (err) {} blockForm(); }
-      else form.querySelector('.thanks').textContent = 'Please keep your message polite, then try again.';
+      else form.querySelector('.thanks').textContent = T('polite');
       return;
     }
     const f = form.elements, name = f['name'].value.trim();
@@ -747,10 +838,10 @@
     if (contact && via && via.value === 'whatsapp' && !contact.startsWith('+')) contact = '+' + f['code'].value + ' ' + contact.replace(/^0+/, '');
     const msg = form.querySelector('.thanks');
     if (!name || !contact) {
-      msg.textContent = 'Please add your name and a way to reach you.';
+      msg.textContent = T('missing');
       (name ? f['contact'] : f['name']).focus();
     } else if (!via) {
-      msg.textContent = 'Please choose how you prefer us to contact you: Email, WhatsApp or Telegram.';
+      msg.textContent = T('chooseVia');
       form.querySelector('input[name=via]').focus();
     } else {
       // TEMPORARY delivery: answers open as a ready-made WhatsApp message (to be replaced later)
@@ -758,20 +849,20 @@
       const needs = [...form.querySelectorAll('input[name=need]:checked')].map(c => c.nextElementSibling.textContent);
       const note = f['message'].value.trim();
       const text = [
-        'Hi Pineapple Jobs! I filled in the form on your website.',
-        'Name: ' + name,
-        'Contact me via ' + VIA[via.value] + ': ' + contact,
-        needs.length ? 'Interested in: ' + needs.join(', ') : '',
-        note ? 'Message: ' + note : ''
+        T('waHi'),
+        T('waName') + name,
+        T('waVia') + VIA[via.value] + ': ' + contact,
+        needs.length ? T('waNeed') + needs.join(', ') : '',
+        note ? T('waMsg') + note : ''
       ].filter(Boolean).join('\n');
       const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
       const win = window.open(url, '_blank');
       if (win) win.opener = null;
       msg.innerHTML = '';
-      msg.append(`Thank you, ${name}! Just press Send in the window that opens. `);
+      msg.append(T('thanks').replace('{name}', name) + ' ');
       if (!win) {
         const a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Continue';
+        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T('cont');
         msg.append(a);
       }
     }
