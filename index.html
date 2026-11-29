@@ -295,6 +295,16 @@
     footer nav{gap:.4rem 1.2rem;flex-wrap:wrap}
     footer a{display:inline-block;padding-block:.9em}
     .soc{width:46px}
+    /* phone: no slogan box and no footer; order: logo, name, what we do, job search, profile, community, form */
+    .c3,footer{display:none !important}
+    .c1{order:1}.c2{order:2}.c5{order:3}.c6{order:4}.c7{order:5}.c4{order:6}.c8{order:7}
+  }
+  /* phones and touch screens: a still logo (the hover zoom gets stuck on a tap and shows the caption over the logo) */
+  @media (max-width:600px),(hover:none){
+    .c1{cursor:default}
+    .c1 > .zoom-cap{display:none}
+    .c1:hover .lg-handle,.c1:focus-visible .lg-handle,.c1:hover .lg-rim,.c1:focus-visible .lg-rim,
+    .c1:hover .lg-grid,.c1:focus-visible .lg-grid{transform:none;opacity:1}
   }
 
 
@@ -554,7 +564,7 @@
 
   // 01: zoom into the teal tile by shrinking the viewBox around it (sharp vectors every frame)
   const c1 = document.querySelector('.c1'), svg = document.querySelector('.logo-svg');
-  if (c1 && svg && !reduce) {
+  if (c1 && svg && !reduce && !matchMedia('(max-width:600px), (hover:none)').matches) {
     const CX = 60, CY = 68, B = {x: 26, y: 0, w: 82, h: 114}, T = 2.15;
     const ease = x => 1 - Math.pow(1 - x, 3);
     const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
