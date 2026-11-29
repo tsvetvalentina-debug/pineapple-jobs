@@ -287,9 +287,11 @@
     .lead{justify-content:center;text-align:center}
     #before-after .sec-head p,#work .sec-head p{white-space:nowrap;max-width:none;align-self:stretch;min-width:0}
 
-    /* coloured title boxes: Before / After in teal, How it works in navy */
-    #before-after .sec-head{background:var(--teal)}
-    #before-after .sec-head p{color:var(--ink)}
+    /* coloured title boxes: Before / After and Selected work in teal, How it works in navy */
+    #before-after .sec-head,#work .sec-head{background:var(--teal)}
+    #before-after .sec-head p,#work .sec-head p{color:var(--ink)}
+    /* less space between the title and the sentence under it */
+    .sec-head{gap:8px}
     #process .sec-head{background:var(--ink);color:var(--light)}
 
     /* small, cute Before / After labels */
