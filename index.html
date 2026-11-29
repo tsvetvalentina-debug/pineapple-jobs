@@ -164,6 +164,8 @@
   /* Russian slogan has longer words: a smaller size so the longest word fits the narrow box */
   html[lang=ru] .slogan-stack{--ss:min(calc((var(--col-a) - 2 * var(--pad)) / 5.9), calc((75svh - 2 * var(--pad) - 6rem) / 6.2))}
   @media (max-width:1024px){ html[lang=ru] .slogan-stack{font-size:clamp(1.6rem,5.2vw,2.8rem)} }
+  /* Russian slogan: letters stretched upwards so the words fill the tall box like the English ones */
+  html[lang=ru] .slogan-stack{transform:scaleY(var(--stretch,1));transform-origin:left bottom}
   /* Russian step names are longer: slightly tighter pills so they stay on one line */
   html[lang=ru] .steps li{letter-spacing:.06em;padding-inline:.65em}
   @media (min-width:1025px){ html[lang=ru] .c5 .points a{font-size:min(.92vw,1.85vh)} }
@@ -518,8 +520,8 @@
         </div>
       </div>
       <div class="ticker" aria-hidden="true"><div class="ticker-track" data-i18n="ticker">
-        <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Spa therapist</span><span>Housekeeping</span>
-        <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Spa therapist</span><span>Housekeeping</span>
+        <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Housekeeping</span>
+        <span>Bartender</span><span>Supervisor</span><span>Chef de partie</span><span>Bar manager</span><span>Sommelier</span><span>Hostess</span><span>Barista</span><span>General manager</span><span>Waiter</span><span>Front office</span><span>Housekeeping</span>
       </div></div>
     </section>
 
@@ -610,13 +612,13 @@ const RU = {
  "svc3": "Комьюнити",
  "c4L": "Новые вакансии каждую неделю",
  "c4H": "Наше<br>комьюнити",
- "ticker": "<span>Бармен</span><span>Супервайзер</span><span>Шеф де парти</span><span>Бар-менеджер</span><span>Сомелье</span><span>Хостес</span><span>Бариста</span><span>Генеральный менеджер</span><span>Официант</span><span>Ресепшн</span><span>СПА-терапевт</span><span>Хаускипинг</span><span>Бармен</span><span>Супервайзер</span><span>Шеф де парти</span><span>Бар-менеджер</span><span>Сомелье</span><span>Хостес</span><span>Бариста</span><span>Генеральный менеджер</span><span>Официант</span><span>Ресепшн</span><span>СПА-терапевт</span><span>Хаускипинг</span>",
+ "ticker": "<span>Бармен</span><span>Супервайзер</span><span>Барбэк</span><span>Бар-менеджер</span><span>Сомелье</span><span>Хостес</span><span>Бариста</span><span>Генеральный менеджер</span><span>Официант</span><span>Ресепшн</span><span>Хаускипинг</span><span>Бармен</span><span>Супервайзер</span><span>Барбэк</span><span>Бар-менеджер</span><span>Сомелье</span><span>Хостес</span><span>Бариста</span><span>Генеральный менеджер</span><span>Официант</span><span>Ресепшн</span><span>Хаускипинг</span>",
  "c6L": "Как это работает",
  "c6H": "Персональный поиск<br>работы мечты",
  "c6S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Стратегия</li><li style=\"--i:2\">Отбор</li><li style=\"--i:3\">Интервью</li><li style=\"--i:4\">Мэтч!</li>",
  "c7L": "До / после",
  "c7H": "Резюме, которое<br>замечают",
- "c7S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Текст</li><li style=\"--i:2\">Перевод</li><li style=\"--i:3\">Дизайн</li>",
+ "c7S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Идея</li><li style=\"--i:2\">Перевод</li><li style=\"--i:3\">Дизайн</li>",
  "fill": "Заполнить",
  "c8H": "Связаться<br><em>с нами</em>",
  "formH": "Расскажите<br><em>о себе</em>",
@@ -651,7 +653,21 @@ function setLang(lang){
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
   try{ localStorage.setItem('lang', lang); }catch(e){}
   if (typeof window.onLangChange === 'function') window.onLangChange();
+  stretchSlogan();
 }
+// Russian slogan: stretch the letters upwards to fill the free height of the box (at most 2.5 times)
+function stretchSlogan(){
+  const h1 = document.querySelector('.slogan-stack'), box = document.querySelector('.c3');
+  h1.style.removeProperty('--stretch');
+  // computers only for now (tablets will be done later)
+  if (document.documentElement.lang !== 'ru' || !box.offsetWidth || !matchMedia('(min-width:1025px)').matches) return;
+  const cs = getComputedStyle(box);
+  const free = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 56;
+  const k = Math.max(1, Math.min(2.5, free / h1.offsetHeight));
+  h1.style.setProperty('--stretch', k.toFixed(3));
+}
+addEventListener('resize', stretchSlogan);
+if (document.fonts) document.fonts.ready.then(stretchSlogan);
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); setLang(b.dataset.lang); }));
 let startLang = 'en';
 try{ startLang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru' : 'en'); }catch(e){}
