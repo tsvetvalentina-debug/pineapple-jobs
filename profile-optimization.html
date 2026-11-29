@@ -296,7 +296,9 @@
     .tag.b{left:8px} .tag.a{right:8px}
 
     /* How it works: same as the job search page - "STEP 1  TALK" on one line, full-width text, no sentence under the title */
-    #process .sec-head p,footer{display:none !important}
+    #process .sec-head p{display:none !important}
+    /* phones: only the "© 2022–2026" line at the bottom */
+    footer{align-items:center !important;text-align:center;padding-block:14px;font-size:12px}
     .process div{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.7em}
     .process .eyebrow{display:inline;font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--teal-text)}
     .process .eyebrow::before{content:"STEP "}
@@ -447,7 +449,7 @@
   </section>
 
   <footer class="tile">
-    <span class="foot-l"><span data-i18n="f1">Profile Optimization · CV writing, translation &amp; design</span></span>
+    <span class="foot-l"><span data-i18n="f1">© 2022–2026 Pineapple Jobs · Profile optimization</span></span>
   </footer>
 </div>
 
@@ -528,7 +530,7 @@ const RU = {
  "p3": "Перевод резюме с русского на английский и обратно, с адаптацией под местный рынок.",
  "p4b": "Дизайн",
  "p4": "Классический или смелый, или любой дизайн по запросу. Готовый PDF для отправки.",
- "f1": "Резюме, которое замечают · тексты, перевод и дизайн",
+ "f1": "© 2022–2026 Pineapple Jobs · Резюме, которое замечают",
  "brand": "Резюме, которое замечают",
  "f2": "Фамилии, лица и контакты размыты, чтобы защитить конфиденциальность клиентов.",
  "tagB": "До",
