@@ -164,8 +164,8 @@
   /* Russian slogan has longer words: a smaller size so the longest word fits the narrow box */
   html[lang=ru] .slogan-stack{--ss:min(calc((var(--col-a) - 2 * var(--pad)) / 5.9), calc((75svh - 2 * var(--pad) - 6rem) / 6.2))}
   @media (max-width:1024px){ html[lang=ru] .slogan-stack{font-size:clamp(1.6rem,5.2vw,2.8rem)} }
-  /* Russian slogan: letters stretched upwards so the words fill the tall box like the English ones */
-  html[lang=ru] .slogan-stack{transform:scaleY(var(--stretch,1));transform-origin:left bottom}
+  /* Russian slogan on computers: poster style, each line fills the width (sizes set in the script) */
+  @media (min-width:1025px){ html[lang=ru] .slogan-stack .ln{display:inline-block;line-height:.86} }
   /* Russian step names are longer: slightly tighter pills so they stay on one line */
   html[lang=ru] .steps li{letter-spacing:.06em;padding-inline:.65em}
   @media (min-width:1025px){ html[lang=ru] .c5 .points a{font-size:min(.92vw,1.85vh)} }
@@ -604,7 +604,7 @@
 // language switch (the choice is shared by all pages)
 const RU = {
  "match": "Это<br>мэтч!",
- "slogan": "Выбирайте<br>работу,<br>которая<br><em><span>выбирает</span><br><span>вас</span></em>",
+ "slogan": "<span class=\"ln\">Выбирайте</span><br><span class=\"ln\">работу,</span><br><span class=\"ln\">которая</span><br><em><span class=\"ln\">выбирает</span><br><span class=\"ln\">вас</span></em>",
  "cap": "Ваша идеальная<br>работа",
  "whatH": "<span>Что мы</span><span>делаем</span>",
  "svc1": "Персональный поиск работы мечты",
@@ -653,21 +653,26 @@ function setLang(lang){
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
   try{ localStorage.setItem('lang', lang); }catch(e){}
   if (typeof window.onLangChange === 'function') window.onLangChange();
-  stretchSlogan();
+  fitSlogan();
 }
-// Russian slogan: stretch the letters upwards to fill the free height of the box (at most 2.5 times)
-function stretchSlogan(){
+// Russian slogan, poster style: each line gets its own size so it fills the width of the box ("ВАС" becomes huge)
+// computers only for now (tablets will be done later)
+function fitSlogan(){
   const h1 = document.querySelector('.slogan-stack'), box = document.querySelector('.c3');
-  h1.style.removeProperty('--stretch');
-  // computers only for now (tablets will be done later)
+  const lines = [...h1.querySelectorAll('.ln')];
+  lines.forEach(l => l.style.fontSize = '');
   if (document.documentElement.lang !== 'ru' || !box.offsetWidth || !matchMedia('(min-width:1025px)').matches) return;
   const cs = getComputedStyle(box);
-  const free = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 56;
-  const k = Math.max(1, Math.min(2.5, free / h1.offsetHeight));
-  h1.style.setProperty('--stretch', k.toFixed(3));
+  const W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  lines.forEach(l => {
+    l.style.fontSize = '100px';
+    let fs = 100 * W / l.getBoundingClientRect().width * .98;
+    l.style.fontSize = fs + 'px';
+    while (fs > 10 && l.getBoundingClientRect().width > W) { fs -= .5; l.style.fontSize = fs + 'px'; }
+  });
 }
-addEventListener('resize', stretchSlogan);
-if (document.fonts) document.fonts.ready.then(stretchSlogan);
+addEventListener('resize', fitSlogan);
+if (document.fonts) document.fonts.ready.then(fitSlogan);
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); setLang(b.dataset.lang); }));
 let startLang = 'en';
 try{ startLang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru' : 'en'); }catch(e){}
