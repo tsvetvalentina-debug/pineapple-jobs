@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personalized Job Search · Pineapple Jobs</title>
-<meta name="description" content="Tired of having no reply? Hire the Pineapple team to find a perfect job match for you. Personal search, clear agreement and support until you start.">
+<meta name="description" content="Stop sending CVs into the void. Hire the Pineapple team to find a perfect job match for you. Personal search, clear agreement and support until you start.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Personalized Job Search · Pineapple Jobs">
 <meta property="og:description" content="Hire the Pineapple team to find a perfect job match for you.">
@@ -245,6 +245,9 @@
   }
   @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
 
+  .top .icons{display:none !important}
+  /* the language switch is now the last item in the top bar: no gap after it */
+  @media (min-width:601px){ .top .lang{margin-right:0 !important} }
   /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
   .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
   .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
@@ -270,14 +273,14 @@
     <span class="icons">
       <!-- TELEGRAM: switched off until the channel is ready
       <a class="ic" href="https://t.me/tsvet_valentina" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3Z"/><path d="m7.4 15 10-7.2-7.5 8.4"/></svg></a> -->
-      <a class="ic" href="https://wa.me/971585043060" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.3Z"/><path d="M9 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.4.5-2.2.2a9.5 9.5 0 0 1-5.4-5.4c-.3-.8-.1-1.6.2-2.2Z"/></svg></a>
+      <!-- WhatsApp icon removed from the top bar (the WhatsApp button is further down the page) -->
     </span>
   </header>
 
   <section class="hero" aria-label="Personalized job search">
     <div class="tile problem">
-      <h1 data-i18n="h1">Tired of having <em>no reply?</em></h1>
-      <p class="lead" data-i18n="lead">You send CV after CV, fill in endless forms and wait. Most applications disappear without a word, and the few answers are rarely the job you wanted.</p>
+      <h1 data-i18n="h1">Stop sending CVs <em>into the void</em></h1>
+      <p class="lead" data-i18n="lead">Instead of hundreds of random applications, a focused search: employers that truly fit you, and interviews you walk into ready.</p>
     </div>
 
     <div class="offer-side">

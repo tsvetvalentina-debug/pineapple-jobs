@@ -319,6 +319,10 @@
   }
   @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
 
+  /* no contact icons in the top bar (the WhatsApp button is further down the page) */
+  .top .top-icons{display:none !important}
+  /* the language switch is now the last item in the top bar: no gap after it */
+  @media (min-width:601px){ .top .lang{margin-right:0 !important} }
   /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
   .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
   .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
