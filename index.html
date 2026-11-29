@@ -165,7 +165,8 @@
   html[lang=ru] .slogan-stack{--ss:min(calc((var(--col-a) - 2 * var(--pad)) / 5.9), calc((75svh - 2 * var(--pad) - 6rem) / 6.2))}
   @media (max-width:1024px){ html[lang=ru] .slogan-stack{font-size:clamp(1.6rem,5.2vw,2.8rem)} }
   /* Russian slogan on computers: poster style, each line fills the width (sizes set in the script) */
-  @media (min-width:1025px){ html[lang=ru] .slogan-stack .ln{display:inline-block;line-height:.86} }
+  /* line height 1.04 + a small gap: commas, Й and Я never touch the next line */
+  @media (min-width:1025px){ html[lang=ru] .slogan-stack .ln{display:inline-block;line-height:1.04;margin-bottom:.05em} }
   /* Russian step names are longer: slightly tighter pills so they stay on one line */
   html[lang=ru] .steps li{letter-spacing:.06em;padding-inline:.65em}
   @media (min-width:1025px){ html[lang=ru] .c5 .points a{font-size:min(.92vw,1.85vh)} }
