@@ -163,6 +163,29 @@
   .process b{font-size:var(--t-box);line-height:.95;display:block;margin:0 0 10px}
   .process p{margin:0;color:var(--ink-2);font-size:14px;max-width:32ch}
 
+  /* call to action (same as the job search page) */
+  .cta{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,3vw,56px);align-items:end;min-height:280px}
+  .cta h2{font-size:var(--t-section);line-height:.92;margin:0}
+  .cta h2 em{font-style:normal;color:var(--teal-text);transition:color .3s .1s}
+  .cta.fill{--fill:var(--yellow)}
+  .cta .hl{padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+    background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 92% / 0% 84%;transition:background-size .6s var(--ease) .15s,color .3s .15s}
+  .cta:hover .hl{background-size:100% 84%;color:var(--yellow)}
+  .cta:hover h2 em{color:var(--ink)}
+  .cta-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .cta-actions p{margin:0 0 6px;color:var(--ink-2);max-width:36ch}
+  .cta-btn{display:inline-flex;align-items:center;gap:.8em;padding:.95em 1.3em;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);
+    font:600 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 var(--ink);
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+  .cta-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--teal)}
+  .cta-btn.ghost{background:transparent}
+  .cta:hover .cta-btn:not(.ghost){background:#FFFCF6}
+  .cta .cta-btn:hover{background:var(--teal)}
+  .cta-btn .arrow{transition:transform .35s var(--ease)}
+  .cta-btn:hover .arrow{transform:translateX(.3em)}
+  .cta-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  @media (max-width:1100px){ .cta{grid-template-columns:1fr;min-height:0} }
+
   footer{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:13px;color:var(--ink-2)}
 
   /* entrance */
@@ -245,6 +268,17 @@
     /* small, cute Before / After labels */
     .tag{top:8px;padding:5px 8px;font-size:9px;letter-spacing:.12em;border-radius:999px}
     .tag.b{left:8px} .tag.a{right:8px}
+
+    /* How it works: same as the job search page - "STEP 1  TALK" on one line, full-width text, no sentence under the title */
+    #process .sec-head p,footer{display:none !important}
+    .process div{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.7em}
+    .process .eyebrow{display:inline;font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--teal-text)}
+    .process .eyebrow::before{content:"STEP "}
+    html[lang=ru] .process .eyebrow::before{content:"ШАГ "}
+    .process .dark:hover .eyebrow{color:var(--yellow)}
+    .process b{font-size:var(--t-stat);line-height:1;margin:0 0 10px}
+    .process p,.cta-actions p,.lead p{max-width:none}
+    .process p{flex-basis:100%}
   }
   @media (max-width:480px){
     html[lang=ru] .hero h1{font-size:min(34px,8.6vw)}
@@ -343,10 +377,21 @@
   <section id="process">
     <div class="tile sec-head"><h2 data-i18n="pH">How it works</h2><p data-i18n="pP">Each CV is built around the person and the job they want next.</p></div>
     <div class="process">
-      <div class="tile fill"><span class="eyebrow">01</span><b data-i18n="p1b">Talk</b><p data-i18n="p1">We discuss your goals, your strengths and the style you like.</p></div>
-      <div class="tile fill"><span class="eyebrow">02</span><b data-i18n="p2b">Rewrite</b><p data-i18n="p2">Duties become results, and your personality and potential become a story worth reading to the end.</p></div>
-      <div class="tile fill"><span class="eyebrow">03</span><b data-i18n="p3b">Translate</b><p data-i18n="p3">CV translation from Russian to English and back, adapted for the local market.</p></div>
-      <div class="tile fill dark"><span class="eyebrow">04</span><b data-i18n="p4b">Design</b><p data-i18n="p4">Classic or bold, or any design on request. Delivered as a ready-to-send PDF.</p></div>
+      <div class="tile fill"><span class="eyebrow">1</span><b data-i18n="p1b">Talk</b><p data-i18n="p1">We discuss your goals, your strengths and the style you like.</p></div>
+      <div class="tile fill"><span class="eyebrow">2</span><b data-i18n="p2b">Rewrite</b><p data-i18n="p2">Duties become results, and your personality and potential become a story worth reading to the end.</p></div>
+      <div class="tile fill"><span class="eyebrow">3</span><b data-i18n="p3b">Translate</b><p data-i18n="p3">CV translation from Russian to English and back, adapted for the local market.</p></div>
+      <div class="tile fill dark"><span class="eyebrow">4</span><b data-i18n="p4b">Design</b><p data-i18n="p4">Classic or bold, or any design on request. Delivered as a ready-to-send PDF.</p></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="tile cta fill">
+      <h2 data-i18n="cH">Ready for a CV that <em>gets you</em> <span class="hl">noticed</span>?</h2>
+      <div class="cta-actions">
+        <p data-i18n="cP">Send us your current CV and tell us about the job you want next. We’ll take it from there.</p>
+        <a class="cta-btn" href="https://wa.me/971585043060?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20profile%20optimization." target="_blank" rel="noopener"><span data-i18n="cW">Message us on WhatsApp</span> <span class="arrow">→</span></a>
+        <a class="cta-btn ghost" href="https://t.me/tsvet_valentina" target="_blank" rel="noopener"><span data-i18n="cT">Write on Telegram</span> <span class="arrow">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -438,6 +483,10 @@ const RU = {
  "f2": "Фамилии, лица и контакты размыты, чтобы защитить конфиденциальность клиентов.",
  "tagB": "До",
  "tagA": "После",
+ "cH": "Готовы к резюме, которое <em>вас</em> <span class=\"hl\">заметят</span>?",
+ "cP": "Пришлите своё резюме и расскажите, какую работу хотите дальше. Остальное мы возьмём на себя.",
+ "cW": "Написать в WhatsApp",
+ "cT": "Написать в Telegram",
  "aName": "Антон",
  "rName": "Роман"
 };
