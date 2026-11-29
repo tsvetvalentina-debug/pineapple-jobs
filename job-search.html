@@ -211,6 +211,15 @@
       border:1.5px solid var(--ink);font-size:18px;letter-spacing:0}
     .top .home-link .hl-txt{display:none}
     .top .home-link:hover,.top .home-link:focus-visible{background:var(--teal);color:var(--ink)}
+    /* each promise line on one line */
+    .promise p,#how .sec-head h2{white-space:nowrap;font-size:min(var(--t-box),calc((100vw - 60px) / 15.5))}
+    #how .sec-head h2{line-height:1.05;letter-spacing:-.02em}
+    .offer{align-items:center;text-align:center}
+    /* step texts use the whole width of the box */
+    .process p,.cta-actions p,.problem .lead{max-width:none}
+    /* no empty space above "Ready to swipe right" (the badge only shows on hover, which phones don't have) */
+    .cta{padding-top:var(--pad)}
+    .cta > .match{display:none}
   }
   @media (max-width:365px){ .top{gap:10px} .brand .eyebrow{font-size:10px;letter-spacing:.03em} .brand img{height:38px} .brand{gap:10px} }
   @media (max-width:480px){
