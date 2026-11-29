@@ -357,9 +357,10 @@
     padding:.55rem 0;border-radius:0;outline:none;transition:border-color .3s, padding .3s;
   }
   .field textarea{resize:vertical;min-height:5.5rem}
-  .contact-row{display:flex;align-items:flex-end;gap:.6rem}
-  .contact-row input{flex:1;min-width:0}
-  .contact-row select{flex:none;max-width:9.5rem;font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;
+  /* country picker sits on its own line above the number, so the country name always fits */
+  .contact-row{display:flex;flex-direction:column;gap:.4rem}
+  .contact-row input{min-width:0}
+  .contact-row select{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;
     border-bottom:1px solid var(--ink);border-radius:0;padding:.55rem 0;cursor:pointer}
   .contact-row select[hidden]{display:none}
   .contact-row select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -379,6 +380,7 @@
   .choice input:checked + span{background:var(--ink);color:var(--bg)}
   .choice input:focus-visible + span{outline:2px solid var(--ink);outline-offset:3px}
   .submit{align-self:flex-start;background:var(--ink);color:var(--bg)}
+  .submit:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
   .submit:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
   .note{font-size:.85rem;color:var(--muted)}
   .thanks{display:none;font-family:var(--head);font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
@@ -563,7 +565,7 @@
         </div>
       </fieldset>
       <div class="field"><label for="f-msg">Your message</label>
-        <textarea id="f-msg" name="message" rows="4" placeholder="A few words about you and the job you're looking for"></textarea>
+        <textarea id="f-msg" name="message" rows="4" placeholder="How can we help you?"></textarea>
         <span class="count" id="f-count" aria-live="polite">0 / 150 words</span></div>
       <button class="btn submit" type="submit">Send <span class="arrow right">→</span></button>
       <p class="thanks" role="status" aria-live="polite"></p>
@@ -672,13 +674,13 @@
   ];
   const codeSel = form.elements['code'];
   CODES.forEach(([flag, country, code], i) => {
-    const o = new Option(`${flag} +${code}`, code); o.title = country; o.setAttribute('aria-label', `${country} +${code}`);
+    const o = new Option(`${flag} ${country} +${code}`, code); o.title = country;
     codeSel.add(o);
     if (i === 5) { const sep = new Option('──────', ''); sep.disabled = true; codeSel.add(sep); }
   });
 
   // the contact field hint follows the chosen channel
-  const HINTS = {email:'your@email.com', whatsapp:'Phone number, e.g. 50 123 4567', telegram:'Telegram username, e.g. @yourname'};
+  const HINTS = {email:'your@email.com', whatsapp:'Phone number, e.g. 50 123 4567', telegram:'@yourname'};
   form.querySelectorAll('input[name=via]').forEach(r => r.addEventListener('change', () => {
     const c = form.elements['contact'];
     c.placeholder = HINTS[r.value];
@@ -703,8 +705,39 @@
 
   const WHATSAPP = '971585043060';   // number that receives the form answers (digits only)
 
+  // polite-only filter: rude words in many languages (list kept encoded so it is not readable in the page source)
+  const RUDE = (() => { try {
+    const B = 'eyJ3IjogWyJmK3UrYytrXFx3KiIsICJtb3RoZXJmXFx3KiIsICJzaFtpMV10Kyg/OnN8dHl8aGVhZHxob2xlKT8iLCAiYnVsbHNoaXQiLCAiYml0Y2hcXHcqIiwgImN1bnRzPyIsICJkaWNrKD86c3xoZWFkKT8iLCAiY29ja3M/IiwgImNvY2tzdWNrZXJcXHcqIiwgInB1c3MoPzp5fGllcykiLCAiYXNzKD86aG9sZXxob2xlc3x3aXBlKSIsICJhcnNlaG9sZVxcdyoiLCAiYmFzdGFyZHM/IiwgInNsdXRzPyIsICJ3aG9yZXM/IiwgInJldGFyZFxcdyoiLCAibmlnZyg/OmVyfGF8ZXJzfGFzKSIsICJmYWcoPzpzfGdvdHxnb3RzKT8iLCAid2Fua1xcdyoiLCAidHdhdHM/IiwgImJvbGxvY2tzIiwgImt5cyIsICJraWxsXFxzK3lvdXJzZWxmIiwgInN1Y2tcXHMrbXkiLCAiYmxvd1xccz9qb2JcXHcqIiwgInBvcm5cXHcqIiwgIm51ZGVzPyIsICJzZXgoPzp5fHRpbmcpPyIsICIoPzrQvdCwfNC/0L580L7RgnzQvdC4fNC00L4pP9GF0YNb0LnQtdGR0Y/QuNGOXVxcdyoiLCAiXFx3KtC/0LjQt9C0XFx3KiIsICLQsdC70Y8oPzrQtNGMfNC00Lh80LTQuNC90LB80LTRgdC60LjQuXzRgtGMfNGF0LApPyIsICLQsdC7W9GPYdCwXdC0XFx3KiIsICIoPzrQt9CwfNGDfNCy0Yt80L7RgnzQtNC+fNC90LB80L/QvnzRgNCw0Ld80YHRinzQv9C+0LR80L/RgNC4fNC/0YDQvnzQstGKfNC40LcpP1vQtdGRXdCxKD860LB80YN80Lt80L180Lh80Yh80YJ80YvQsnzRkdGCfNC10YIpXFx3KiIsICLQtNC+0LvQsdC+W9C10ZFd0LFcXHcqIiwgItC80YPQtNCwKD860Lp80LrQuHzRh9GMfNGH0L7QuilcXHcqIiwgItC80YPQtNC40LtcXHcqIiwgItC/0LjQtCg/OtC+fNCwKT/RgFxcdyoiLCAi0YHRg9C6KD860LB80Lh80YN80L7QuXzQuNC9fNC40L3RiykiLCAi0YHRg9GH0LpcXHcqIiwgItCz0LDQvdC00L7QvVxcdyoiLCAi0LfQsNC70YPQv1xcdyoiLCAi0YjQu9GO0YVcXHcqIiwgItCz0L7QstC9XFx3KiIsICLQtNC10YDRjNC8XFx3KiIsICLQttC+0L9cXHcqIiwgItC00YDQvtGHXFx3KiIsICLRh9C80L4iLCAi0YPRkdCx0L7QunzRg9C10LHQvtC6XFx3KiIsICJwdXRhcz8iLCAicHV0b3M/IiwgIm1pZXJkYVxcdyoiLCAiY2/DsW8iLCAiY2Ficltvw7NdblxcdyoiLCAicGVuZGVqXFx3KiIsICJqb2RlciIsICJnaWxpcG9sbGFzIiwgIm1hcmljW2/Ds11uXFx3KiIsICJjaGluZ1xcdyoiLCAiY3VsZXJvIiwgImNhcmFsaG8iLCAicG9ycmEiLCAiZm9kYVxcdyoiLCAiYnVjZXRhIiwgInZpYWRbb2FdIiwgInB1dGFpbiIsICJtZXJkZVxcdyoiLCAic2Fsb3BlXFx3KiIsICJjb25uYXJkXFx3KiIsICJjb25uYXNzZVxcdyoiLCAiZW5jdWxcXHcqIiwgIm5pcXVlXFx3KiIsICJiW2HDol10YXJkXFx3KiIsICJwdXRlIiwgInNjaGVpKD86c3N8w58pZVxcdyoiLCAiYXJzY2hsb2NoXFx3KiIsICJmb3R6ZVxcdyoiLCAid2ljaHNlclxcdyoiLCAiaHVyZW5zb2huXFx3KiIsICJzY2hsYW1wZVxcdyoiLCAiY2F6elxcdyoiLCAic3Ryb256XFx3KiIsICJ2YWZmYW5jdWxvIiwgInB1dHRhblxcdyoiLCAibWVyZGEiLCAiYW1rIiwgIm9yb3NwdVxcdyoiLCAic2lrdGlyXFx3KiIsICJzaWtlcmltIiwgInBpW2PDp10iLCAieWFycmFrXFx3KiIsICLZg9izXFx3KiIsICLYtNix2YXZiNi3XFx3KiIsICLZhdmG2YrZiNmDXFx3KiIsICLYstioIiwgIti52LHYtVxcdyoiLCAi2YLYrdioXFx3KiIsICLYrtmI2YQiLCAi2YbZitmDXFx3KiIsICJzaGFybW8rdGEiLCAic2hhcm1vdT90YSIsICJrb3NcXHM/b21hayIsICJrdXNzP1xccz91bW1hayIsICJtYW55YWsiLCAiYXlyZSIsICJrYWxiIiwgIm1hZGFyY2hvZFxcdyoiLCAibWFkZXJjaG9kIiwgImJlaGU/bmNob2RcXHcqIiwgImJoZW5jaG9kXFx3KiIsICJjaHV0aXlcXHcqIiwgImdhbmR1IiwgInJhbmRpIiwgImJob3NkXFx3KiIsICJsdW5kIiwgImNob2RcXHcqIiwgIuCkruCkvuCkpuCksOCkmuCli+CkpiIsICLgpKzgpLngpKjgpJrgpYvgpKYiLCAi4KSa4KWC4KSk4KS/4KSv4KS+IiwgIuCksOCkguCkoeClgCIsICLgpK3gpYvgpLjgpKFcXHcqIiwgIuCksuCkguCkoSIsICJ0YW5nXFxzP2luYSIsICJwdXRhbmdcXHM/aW5hIiwgImdhZ28iLCAidGFyYW50YWRvIiwgInBha3l1Il0sICJzIjogWyJmdWNrIiwgIm1vdGhlcmZ1Y2siLCAi0L/QuNC30LQiLCAi0YXRg9C5IiwgItCx0LvRj9C0IiwgItC10LHQsNGCIiwgItC10LHQsNC9IiwgItC30LDQtdCxIiwgItC00L7Qu9Cx0L7QtdCxIiwgIm1hZGFyY2hvZCIsICJiZWhlbmNob2QiLCAiYmhlbmNob2QiLCAiY2h1dGl5IiwgImh1cmVuc29obiIsICJ2YWZhbmN1bCIsICJvcm9zcHUiLCAic2hhcm1vdCIsICLYtNix2YXZiNi3IiwgImFyc2NobG9jaCIsICJnaWxpcG9sYXMiXX0=';
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(B), c => c.charCodeAt(0))));
+    return { w: d.w.map(p => new RegExp('(?<!\\p{L})(?:' + p.replace(/ё/g, 'е').replace(/\\w/g, '\\p{L}') + ')(?!\\p{L})', 'u')),
+             s: d.s.map(x => x.replace(/ё/g, 'е')) };
+  } catch (err) { return { w: [], s: [] }; } })();
+  const LEET = {'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i'};
+  const isRude = t => {
+    const n = t.toLowerCase().replace(/ё/g, 'е').replace(/[013457@$!]/g, c => LEET[c]);
+    if (RUDE.w.some(r => r.test(n))) return true;
+    const sq = n.replace(/[^\p{L}]+/gu, '').replace(/(\p{L})\1+/gu, '$1');   // catches f.u.c.k, f u c k, fuuuck
+    return RUDE.s.some(s => sq.includes(s));
+  };
+  const BLOCK_KEY = 'pj-blocked';
+  let strikes = 0;
+  const blockForm = () => {
+    form.querySelector('.submit').disabled = true;
+    form.querySelector('.thanks').textContent = 'Sending is switched off for this visit.';
+  };
+  try { if (sessionStorage.getItem(BLOCK_KEY)) blockForm(); } catch (err) {}
+
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (form.querySelector('.submit').disabled) return;
+    // nothing is sent if any field contains rude words; after two tries the form is switched off for the visit
+    const all = ['name', 'contact', 'message'].map(k => form.elements[k].value).join(' \n ');
+    if (isRude(all)) {
+      strikes++;
+      if (strikes >= 2) { try { sessionStorage.setItem(BLOCK_KEY, '1'); } catch (err) {} blockForm(); }
+      else form.querySelector('.thanks').textContent = 'Please keep your message polite, then try again.';
+      return;
+    }
     const f = form.elements, name = f['name'].value.trim();
     const via = form.querySelector('input[name=via]:checked');
     let contact = f['contact'].value.trim();
