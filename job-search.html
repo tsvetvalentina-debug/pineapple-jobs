@@ -244,6 +244,19 @@
     .promise{flex-direction:column;align-items:flex-start}
   }
   @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
+  .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
+  .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
+    min-width:0 !important;min-height:0 !important;width:auto !important;height:auto !important;border-radius:999px;transition:background .25s,color .25s}
+  .lang button:not([aria-pressed="true"]):hover{background:rgba(47,163,154,.2);color:#12303A}
+  .home-link{border:1px solid rgba(18,48,58,.3) !important;border-radius:999px !important;padding:6px 13px !important;min-height:0 !important;
+    font-size:10.5px !important;letter-spacing:.1em !important;background:#FFFCF6;transition:background .25s,color .25s,border-color .25s}
+  .home-link:hover,.home-link:focus-visible{background:#12303A !important;color:#F4F1EA !important;border-color:#12303A !important}
+  @media (max-width:600px){
+    .lang button{width:24px !important;height:24px !important;padding:0 !important;font-size:9px !important;letter-spacing:.02em !important}
+    .top .home-link{width:30px !important;height:30px !important;padding:0 !important;font-size:15px !important;justify-content:center;border-radius:50% !important}
+  }
 </style>
 </head>
 <body>
@@ -332,7 +345,7 @@ const RU = {
  "s3": "сопровождение от начала до конца",
  "promise": "Мы ищем.<br><em>Вы живёте своей жизнью.</em>",
  "howH": "Как это работает",
- "howP": "Пять шагов от первого разговора до новой работы.",
+ "howP": "Пять шагов от знакомства до новой работы.",
  "st1": "ШАГ 1", "st2": "ШАГ 2", "st3": "ШАГ 3", "st4": "ШАГ 4", "st5": "ШАГ 5",
  "p1b": "Знакомство",
  "p1": "Узнаём вас: ваш опыт, сильные стороны, место и команду, в которой вы мечтаете работать.",
