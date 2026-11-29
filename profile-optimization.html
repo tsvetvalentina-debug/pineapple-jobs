@@ -262,8 +262,26 @@
     /* section titles: same size and style as "How it works" on the job search page */
     .sec-head h2{white-space:nowrap;font-size:min(var(--t-box),calc((100vw - 60px) / 15.5));line-height:1.05;letter-spacing:-.02em}
 
-    /* each example: the CV first, the text after */
-    .case .case-info,.case-rev .case-info{order:2}
+    /* each example: name + short title, then the CV, then the key points */
+    .case{row-gap:0}
+    .case .case-info{display:contents}
+    .case-info h3{order:1;margin:0 0 6px}
+    .case-info .role{order:2;margin:0 0 16px}
+    .case > div:not(.case-info){order:3}
+    .case-info .changes{order:4;margin-top:16px}
+
+    /* names (Anton, Roman, Natalia…) the same size as the section titles */
+    .case-info h3,.card-meta h3{font-size:min(var(--t-box),calc((100vw - 60px) / 15.5));line-height:1.05;letter-spacing:-.02em}
+
+    /* selected work: title line and tags small, in capitals, each on one line (like the pills on the main page) */
+    .card-meta{gap:10px}
+    .card-meta p{font-size:12px;line-height:1.5;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+    .chips{flex-wrap:nowrap;gap:4px}
+    .chips span{white-space:nowrap;letter-spacing:0;padding:.5em .5em;font-size:9.5px}
+    .grid{grid-template-columns:minmax(0,1fr)} .card,.card-meta,.card-meta > div{min-width:0}
+
+    /* no big empty space above "Not just an employee" */
+    .hero-main{padding-top:var(--pad);min-height:0}
 
     /* small, cute Before / After labels */
     .tag{top:8px;padding:5px 8px;font-size:9px;letter-spacing:.12em;border-radius:999px}
@@ -279,6 +297,11 @@
     .process b{font-size:var(--t-stat);line-height:1;margin:0 0 10px}
     .process p,.cta-actions p,.lead p{max-width:none}
     .process p{flex-basis:100%}
+  }
+  /* one-column gallery (phones / narrow tablets): show the whole tall CV, bigger box instead of a crop */
+  @media (max-width:760px){
+    .card-img.portrait{aspect-ratio:auto;align-items:center;padding:5%}
+    .card-img.portrait img{width:62%;height:auto}
   }
   @media (max-width:480px){
     html[lang=ru] .hero h1{font-size:min(34px,8.6vw)}
@@ -316,7 +339,7 @@
   <section id="before-after">
     <div class="tile sec-head">
       <h2 data-i18n="baH">Before / After</h2>
-      <p data-i18n="baP">Drag the handle (or use the arrow keys) to compare the original with the final CV.</p>
+      <p data-i18n="baP">Drag the handle to compare the original with the final CV.</p>
     </div>
 
     <article class="tile case">
@@ -388,7 +411,6 @@
     <div class="tile cta fill">
       <h2 data-i18n="cH">Ready for a CV that <em>gets you</em> <span class="hl">noticed</span>?</h2>
       <div class="cta-actions">
-        <p data-i18n="cP">Send us your current CV and tell us about the job you want next. We’ll take it from there.</p>
         <a class="cta-btn" href="https://wa.me/971585043060?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20profile%20optimization." target="_blank" rel="noopener"><span data-i18n="cW">Message us on WhatsApp</span> <span class="arrow">→</span></a>
         <a class="cta-btn ghost" href="https://t.me/tsvet_valentina" target="_blank" rel="noopener"><span data-i18n="cT">Write on Telegram</span> <span class="arrow">→</span></a>
       </div>
@@ -455,7 +477,7 @@ const RU = {
  "st2": "любой дизайн по запросу",
  "st3": "готово к отправке",
  "baH": "До / После",
- "baP": "Потяните ползунок (или нажмите стрелки), чтобы сравнить исходное резюме с готовым.",
+ "baP": "Потяните ползунок, чтобы сравнить исходное резюме с готовым.",
  "aRole": "Брокер по недвижимости и маркетолог · Дубай",
  "a1": "<strong>Суперсила на первом плане:</strong> YouTube-канал о недвижимости с 20 млн+ просмотров стал главным героем страницы.",
  "a2": "<strong>Реальные доказательства:</strong> статистика YouTube, Instagram и TikTok и его самые популярные видео.",
@@ -484,7 +506,6 @@ const RU = {
  "tagB": "До",
  "tagA": "После",
  "cH": "Готовы к резюме, которое <em>вас</em> <span class=\"hl\">заметят</span>?",
- "cP": "Пришлите своё резюме и расскажите, какую работу хотите дальше. Остальное мы возьмём на себя.",
  "cW": "Написать в WhatsApp",
  "cT": "Написать в Telegram",
  "aName": "Антон",
@@ -507,7 +528,15 @@ function setLang(lang){
 }
 // phones: shrink each role line (e.g. "Real estate broker…") until it fits on one line
 function fitRoles(){
-  document.querySelectorAll('.case-info .role').forEach(el=>{
+  // the tag rows under each selected-work card: shrink the tags together until the row fits one line
+  document.querySelectorAll('.chips').forEach(row=>{
+    const tags = [...row.children]; tags.forEach(t=>t.style.fontSize=''); row.style.flexWrap='';
+    if (!matchMedia('(max-width:600px)').matches || !tags.length) return;
+    let fs = parseFloat(getComputedStyle(tags[0]).fontSize);
+    while (fs > 8 && row.scrollWidth > row.clientWidth + 1){ fs -= .25; tags.forEach(t=>t.style.fontSize = fs + 'px'); }
+    if (row.scrollWidth > row.clientWidth + 1){ tags.forEach(t=>t.style.fontSize=''); row.style.flexWrap='wrap'; }
+  });
+  document.querySelectorAll('.case-info .role, .card-meta p').forEach(el=>{
     el.style.fontSize = ''; el.style.whiteSpace = '';
     if (!matchMedia('(max-width:600px)').matches) return;
     let fs = parseFloat(getComputedStyle(el).fontSize);
