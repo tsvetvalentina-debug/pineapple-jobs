@@ -357,6 +357,14 @@
     padding:.55rem 0;border-radius:0;outline:none;transition:border-color .3s, padding .3s;
   }
   .field textarea{resize:vertical;min-height:5.5rem}
+  .contact-row{display:flex;align-items:flex-end;gap:.6rem}
+  .contact-row input{flex:1;min-width:0}
+  .contact-row select{flex:none;max-width:9.5rem;font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;
+    border-bottom:1px solid var(--ink);border-radius:0;padding:.55rem 0;cursor:pointer}
+  .contact-row select[hidden]{display:none}
+  .contact-row select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .count{align-self:flex-end;font:400 .72rem/1 var(--body);letter-spacing:.06em;color:var(--muted)}
+  .count.full{color:var(--ink);font-weight:500}
   .field input:focus,.field textarea:focus{border-bottom-width:2px;padding-bottom:calc(.55rem - 1px)}
   .field input:focus-visible,.field textarea:focus-visible{outline:none}
   fieldset{border:0;display:flex;flex-direction:column;gap:.6rem}
@@ -536,7 +544,11 @@
     <form id="lead" novalidate>
       <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="field contact-field">
-        <label for="f-contact">How can we reach you?</label><input id="f-contact" name="contact" required placeholder="Email, WhatsApp number or Telegram username">
+        <label for="f-contact">How can we reach you?</label>
+        <div class="contact-row">
+          <select id="f-code" name="code" aria-label="Country code" hidden></select>
+          <input id="f-contact" name="contact" required placeholder="Email, WhatsApp number or Telegram username">
+        </div>
         <div class="choices" role="radiogroup" aria-label="Preferred way to contact you">
           <label class="choice"><input type="radio" name="via" value="email"><span>Email</span></label>
           <label class="choice"><input type="radio" name="via" value="whatsapp"><span>WhatsApp</span></label>
@@ -550,7 +562,9 @@
           <label class="choice"><input type="checkbox" name="need" value="profile"><span>Profile optimization</span></label>
         </div>
       </fieldset>
-      <div class="field"><label for="f-msg">What job would match you?</label><input id="f-msg" name="job" placeholder="Job title, e.g. Head Bartender"></div>
+      <div class="field"><label for="f-msg">Your message</label>
+        <textarea id="f-msg" name="message" rows="4" placeholder="A few words about you and the job you're looking for"></textarea>
+        <span class="count" id="f-count" aria-live="polite">0 / 150 words</span></div>
       <button class="btn submit" type="submit">Send <span class="arrow right">→</span></button>
       <p class="thanks" role="status" aria-live="polite"></p>
     </form>
@@ -639,20 +653,63 @@
   panel.addEventListener('cancel', e => { e.preventDefault(); close(); });
   panel.addEventListener('click', e => { if (e.target === panel) close(); });
 
+  // WhatsApp: country code picker (UAE first)
+  const CODES = [
+    ['🇦🇪','UAE','971'],['🇸🇦','Saudi Arabia','966'],['🇶🇦','Qatar','974'],['🇴🇲','Oman','968'],['🇧🇭','Bahrain','973'],['🇰🇼','Kuwait','965'],
+    ['🇦🇷','Argentina','54'],['🇦🇲','Armenia','374'],['🇦🇺','Australia','61'],['🇦🇹','Austria','43'],['🇦🇿','Azerbaijan','994'],['🇧🇩','Bangladesh','880'],
+    ['🇧🇾','Belarus','375'],['🇧🇪','Belgium','32'],['🇧🇷','Brazil','55'],['🇧🇬','Bulgaria','359'],['🇨🇦','Canada','1'],['🇨🇳','China','86'],
+    ['🇨🇴','Colombia','57'],['🇭🇷','Croatia','385'],['🇨🇾','Cyprus','357'],['🇨🇿','Czechia','420'],['🇩🇰','Denmark','45'],['🇪🇬','Egypt','20'],
+    ['🇪🇪','Estonia','372'],['🇪🇹','Ethiopia','251'],['🇫🇮','Finland','358'],['🇫🇷','France','33'],['🇬🇪','Georgia','995'],['🇩🇪','Germany','49'],
+    ['🇬🇭','Ghana','233'],['🇬🇷','Greece','30'],['🇭🇺','Hungary','36'],['🇮🇳','India','91'],['🇮🇩','Indonesia','62'],['🇮🇪','Ireland','353'],
+    ['🇮🇱','Israel','972'],['🇮🇹','Italy','39'],['🇯🇵','Japan','81'],['🇯🇴','Jordan','962'],['🇰🇿','Kazakhstan','7'],['🇰🇪','Kenya','254'],
+    ['🇰🇬','Kyrgyzstan','996'],['🇱🇻','Latvia','371'],['🇱🇧','Lebanon','961'],['🇱🇹','Lithuania','370'],['🇲🇾','Malaysia','60'],['🇲🇻','Maldives','960'],
+    ['🇲🇺','Mauritius','230'],['🇲🇽','Mexico','52'],['🇲🇩','Moldova','373'],['🇲🇪','Montenegro','382'],['🇲🇦','Morocco','212'],['🇳🇵','Nepal','977'],
+    ['🇳🇱','Netherlands','31'],['🇳🇿','New Zealand','64'],['🇳🇬','Nigeria','234'],['🇳🇴','Norway','47'],['🇵🇰','Pakistan','92'],['🇵🇭','Philippines','63'],
+    ['🇵🇱','Poland','48'],['🇵🇹','Portugal','351'],['🇷🇴','Romania','40'],['🇷🇺','Russia','7'],['🇷🇸','Serbia','381'],['🇸🇨','Seychelles','248'],
+    ['🇸🇬','Singapore','65'],['🇿🇦','South Africa','27'],['🇰🇷','South Korea','82'],['🇪🇸','Spain','34'],['🇱🇰','Sri Lanka','94'],['🇸🇪','Sweden','46'],
+    ['🇨🇭','Switzerland','41'],['🇹🇯','Tajikistan','992'],['🇹🇿','Tanzania','255'],['🇹🇭','Thailand','66'],['🇹🇳','Tunisia','216'],['🇹🇷','Turkey','90'],
+    ['🇺🇬','Uganda','256'],['🇺🇦','Ukraine','380'],['🇬🇧','United Kingdom','44'],['🇺🇸','United States','1'],['🇺🇿','Uzbekistan','998'],['🇻🇳','Vietnam','84']
+  ];
+  const codeSel = form.elements['code'];
+  CODES.forEach(([flag, country, code], i) => {
+    const o = new Option(`${flag} +${code}`, code); o.title = country; o.setAttribute('aria-label', `${country} +${code}`);
+    codeSel.add(o);
+    if (i === 5) { const sep = new Option('──────', ''); sep.disabled = true; codeSel.add(sep); }
+  });
+
   // the contact field hint follows the chosen channel
-  const HINTS = {email:'your@email.com', whatsapp:'WhatsApp number, e.g. +971 50 123 4567', telegram:'Telegram username, e.g. @yourname'};
+  const HINTS = {email:'your@email.com', whatsapp:'Phone number, e.g. 50 123 4567', telegram:'Telegram username, e.g. @yourname'};
   form.querySelectorAll('input[name=via]').forEach(r => r.addEventListener('change', () => {
     const c = form.elements['contact'];
     c.placeholder = HINTS[r.value];
     c.type = r.value === 'email' ? 'email' : (r.value === 'whatsapp' ? 'tel' : 'text');
+    codeSel.hidden = r.value !== 'whatsapp';
   }));
+
+  // message: up to 150 words, so answers stay short
+  const MAXW = 150, msgBox = form.elements['message'], count = document.getElementById('f-count');
+  const words = s => s.trim().split(/\s+/).filter(Boolean);
+  msgBox.addEventListener('input', () => {
+    let w = words(msgBox.value);
+    if (w.length > MAXW) {
+      // cut everything after the 150th word
+      const m = msgBox.value.match(new RegExp('^\\s*(?:\\S+\\s+){' + (MAXW - 1) + '}\\S+'));
+      if (m) msgBox.value = m[0];
+      w = words(msgBox.value);
+    }
+    count.textContent = `${w.length} / ${MAXW} words`;
+    count.classList.toggle('full', w.length >= MAXW);
+  });
 
   const WHATSAPP = '971585043060';   // number that receives the form answers (digits only)
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const f = form.elements, name = f['name'].value.trim(), contact = f['contact'].value.trim();
+    const f = form.elements, name = f['name'].value.trim();
     const via = form.querySelector('input[name=via]:checked');
+    let contact = f['contact'].value.trim();
+    // WhatsApp: add the chosen country code, unless the person already typed a full number with +
+    if (contact && via && via.value === 'whatsapp' && !contact.startsWith('+')) contact = '+' + f['code'].value + ' ' + contact.replace(/^0+/, '');
     const msg = form.querySelector('.thanks');
     if (!name || !contact) {
       msg.textContent = 'Please add your name and a way to reach you.';
@@ -664,13 +721,13 @@
       // TEMPORARY delivery: answers open as a ready-made WhatsApp message (to be replaced later)
       const VIA = {email: 'Email', whatsapp: 'WhatsApp', telegram: 'Telegram'};
       const needs = [...form.querySelectorAll('input[name=need]:checked')].map(c => c.nextElementSibling.textContent);
-      const job = f['job'].value.trim();
+      const note = f['message'].value.trim();
       const text = [
         'Hi Pineapple Jobs! I filled in the form on your website.',
         'Name: ' + name,
         'Contact me via ' + VIA[via.value] + ': ' + contact,
         needs.length ? 'Interested in: ' + needs.join(', ') : '',
-        job ? 'Job that would match me: ' + job : ''
+        note ? 'Message: ' + note : ''
       ].filter(Boolean).join('\n');
       const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
       const win = window.open(url, '_blank');
