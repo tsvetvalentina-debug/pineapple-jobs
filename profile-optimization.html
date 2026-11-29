@@ -283,6 +283,15 @@
     /* no big empty space above "Not just an employee" */
     .hero-main{padding-top:var(--pad);min-height:0}
 
+    /* intro centred; the two short sentences under the titles on one line */
+    .lead{justify-content:center;text-align:center}
+    #before-after .sec-head p,#work .sec-head p{white-space:nowrap;max-width:none;align-self:stretch;min-width:0}
+
+    /* coloured title boxes: Before / After in teal, How it works in navy */
+    #before-after .sec-head{background:var(--teal)}
+    #before-after .sec-head p{color:var(--ink)}
+    #process .sec-head{background:var(--ink);color:var(--light)}
+
     /* small, cute Before / After labels */
     .tag{top:8px;padding:5px 8px;font-size:9px;letter-spacing:.12em;border-radius:999px}
     .tag.b{left:8px} .tag.a{right:8px}
@@ -392,7 +401,7 @@
   <section id="work">
     <div class="tile sec-head">
       <h2 data-i18n="wH">Selected work</h2>
-      <p data-i18n="wP">Finished CVs, shown as previews to protect clients' privacy.</p>
+      <p data-i18n="wP">CVs are shown as previews to protect clients' privacy.</p>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -489,7 +498,7 @@ const RU = {
  "r3": "<strong>Обязанности → цифры:</strong> 600+ позиций, +20% к ежемесячным продажам вина, разовая продажа на 1,2 млн ₽.",
  "r4": "<strong>Два стиля и два языка:</strong> были созданы смелый и более консервативный варианты, на русском и английском.",
  "wH": "Избранные работы",
- "wP": "Готовые резюме в виде превью, чтобы сохранить конфиденциальность клиентов.",
+ "wP": "Резюме показаны в виде превью, чтобы сохранить конфиденциальность клиентов.",
  "pH": "Как это работает",
  "pP": "Каждое резюме строится вокруг человека и работы, которую он хочет получить.",
  "p1b": "Знакомство",
@@ -536,7 +545,7 @@ function fitRoles(){
     while (fs > 8 && row.scrollWidth > row.clientWidth + 1){ fs -= .25; tags.forEach(t=>t.style.fontSize = fs + 'px'); }
     if (row.scrollWidth > row.clientWidth + 1){ tags.forEach(t=>t.style.fontSize=''); row.style.flexWrap='wrap'; }
   });
-  document.querySelectorAll('.case-info .role, .card-meta p').forEach(el=>{
+  document.querySelectorAll('.case-info .role, .card-meta p, #before-after .sec-head p, #work .sec-head p').forEach(el=>{
     el.style.fontSize = ''; el.style.whiteSpace = '';
     if (!matchMedia('(max-width:600px)').matches) return;
     let fs = parseFloat(getComputedStyle(el).fontSize);
