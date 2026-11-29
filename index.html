@@ -307,7 +307,9 @@
     .steps{flex-wrap:nowrap;gap:.25rem}
     .steps li{font-size:min(.6rem,calc((100vw - 64px) / 33));letter-spacing:0;padding:.5em .45em;white-space:nowrap}
     /* "What we do" title the same size as the other box titles (e.g. Personalized job search) */
-    .c5 .swap .title{font-size:var(--t-box);line-height:.95;letter-spacing:-.025em}
+    .c5 .swap .title{font-size:var(--t-box);line-height:.95;letter-spacing:-.025em;white-space:nowrap}
+    .c5 .swap .title span{display:inline}
+    .c5 .swap .title span + span{margin-left:.25em}
   }
   /* phones and touch screens: a still logo (the hover zoom gets stuck on a tap and shows the caption over the logo) */
   @media (max-width:600px),(hover:none){
