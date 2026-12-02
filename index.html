@@ -173,7 +173,7 @@
   @media (min-width:601px) and (max-width:1024px){ html[lang=ru] .c5 .points a{font-size:clamp(.8rem,2vw,1.2rem)} }
   @media (max-width:600px){
     html[lang=ru] .steps li{letter-spacing:0;padding-inline:.45em}
-    html[lang=ru] .c5 .points a{font-size:min(1.4rem,calc((100vw - 90px) / 19.5))}
+    html[lang=ru] .c5 .points a{font-size:min(1.4rem,calc((100vw - 90px) / 20.8))}
     html[lang=ru] .c4 .label{letter-spacing:.08em}
   }
 
@@ -282,6 +282,10 @@
 
   /* ---------- 08 form (tall) ---------- */
   .c8{--fill:var(--ink);cursor:pointer}
+  /* the text first, the button under it */
+  .c8 h2{order:1} .c8 .top{order:2}
+  /* Russian "Заполнить форму" is longer: tighter button in the narrow computer column */
+  @media (min-width:1025px){ html[lang=ru] .c8 .btn{letter-spacing:.03em;padding-inline:.75em;gap:.45em;font-size:min(var(--t-btn),1vw)} }
   .c8 h2{font-size:clamp(1.1rem,min(1.6vw,2.9vh),2rem);line-height:1}
   .c8 h2 em{font-style:normal;color:var(--teal-text);transition:color .3s}
   .c8:hover h2 em,.c8:focus-within h2 em{color:var(--yellow)}
@@ -469,6 +473,12 @@
     .c1 .c1-name .w{display:block;margin:0 !important}
     .c1 .c1-name .w + .w{color:var(--teal-text)}
   }
+  /* phones: the 3 "What we do" points are links, so each gets a small arrow to show it can be tapped */
+  @media (max-width:600px){
+    .c5 .points a{font-size:min(1.4rem,calc((100vw - 90px) / 15.5))}
+    .c5 .points a::after{content:"→";margin-left:.35em;color:var(--teal-text);font-weight:600;display:inline-block;transition:transform .3s}
+    .c5 .points a:active::after{transform:translateX(3px)}
+  }
   /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
   .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
   .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
@@ -478,8 +488,9 @@
     font-size:10.5px !important;letter-spacing:.1em !important;background:#FFFCF6;transition:background .25s,color .25s,border-color .25s}
   .home-link:hover,.home-link:focus-visible{background:#12303A !important;color:#F4F1EA !important;border-color:#12303A !important}
   @media (max-width:600px){
-    .lang button{width:24px !important;height:24px !important;padding:0 !important;font-size:9px !important;letter-spacing:.02em !important}
-    .top .home-link{width:30px !important;height:30px !important;padding:0 !important;font-size:15px !important;justify-content:center;border-radius:50% !important}
+    /* phones: bigger language buttons, easy to tap */
+    .lang button{width:36px !important;height:36px !important;padding:0 !important;font-size:11px !important;letter-spacing:.04em !important}
+    .top .home-link{width:40px !important;height:40px !important;padding:0 !important;font-size:19px !important;justify-content:center;border-radius:50% !important}
   }
 </style>
 </head>
@@ -652,7 +663,7 @@ const RU = {
  "c7L": "До / после",
  "c7H": "Резюме, которое<br>работает",
  "c7S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Идея</li><li style=\"--i:2\">Перевод</li><li style=\"--i:3\">Дизайн</li>",
- "fill": "Заполнить",
+ "fill": "Заполнить форму",
  "c8H": "Связаться<br><em>с нами</em>",
  "formH": "Расскажите<br><em>о себе</em>",
  "fName": "Ваше имя",
@@ -687,7 +698,22 @@ function setLang(lang){
   try{ localStorage.setItem('lang', lang); }catch(e){}
   if (typeof window.onLangChange === 'function') window.onLangChange();
   fitSlogan();
+  fitPoints();
 }
+// phones: the 3 "What we do" links (with their arrows) share one size, the biggest that keeps the longest one on one line
+function fitPoints(){
+  const links = [...document.querySelectorAll('.c5 .points a')];
+  links.forEach(a => a.style.fontSize = '');
+  if (!matchMedia('(max-width:600px)').matches || !links.length) return;
+  const box = document.querySelector('.c5'), cs = getComputedStyle(box);
+  const W = box.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+  let fs = 22.4;
+  const set = v => links.forEach(a => a.style.fontSize = v + 'px');
+  set(fs);
+  while (fs > 11 && Math.max(...links.map(a => a.getBoundingClientRect().right)) > W) { fs -= .25; set(fs); }
+}
+addEventListener('resize', fitPoints);
+if (document.fonts) document.fonts.ready.then(fitPoints);
 // Russian slogan, poster style: each line gets its own size so it fills the width of the box ("ВАС" becomes huge)
 // computers only for now (tablets will be done later)
 function fitSlogan(){
