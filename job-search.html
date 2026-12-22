@@ -256,7 +256,7 @@
     .top .brand{flex:1 1 0;min-width:0;gap:8px}
     .top .brand img{height:36px;flex:none}
     .top .brand .wordmark{font-size:clamp(12.5px,4.1vw,18px)}
-    .top .brand .eyebrow{font-size:clamp(8.5px,2.45vw,11px);line-height:1.15;letter-spacing:.06em;margin-top:4px;white-space:normal;text-wrap:balance}
+    .top .brand .eyebrow{font-size:clamp(9px,2.45vw,11px);line-height:1.15;letter-spacing:.06em;margin-top:4px;white-space:normal;text-wrap:balance}
   }
   @media (max-width:360px){ .top .lang button{width:32px !important;height:32px !important} .top .home-link{width:36px !important;height:36px !important} }
   /* box that leads to the other service page */
@@ -300,6 +300,17 @@
   .cta .mail{font-size:min(16px,4.1vw)}
   footer .priv{flex:none;color:var(--teal-text);text-underline-offset:4px}
   @media (max-width:600px){ footer{flex-direction:column;gap:2px} footer .priv{padding-block:.5em} }
+  /* tablets and touch screens: buttons big enough for a finger */
+  @media (min-width:601px) and (max-width:1024px), (min-width:601px) and (hover:none){
+    .lang button{width:38px !important;height:36px !important;padding:0 !important;font-size:11px !important}
+    .copy{padding:9px 0}
+  }
+  @media (min-width:601px) and (max-width:1024px), (min-width:601px) and (hover:none){ .top .home-link{min-height:40px !important;padding-inline:16px !important} }
+  /* tablets: headline left, email and Instagram right */
+  @media (min-width:720px) and (max-width:1100px){ .cta{grid-template-columns:1.35fr 1fr;padding-top:var(--pad);align-items:center} }
+  /* big screens: the Russian headlines keep their planned lines */
+  @media (min-width:1600px){ html[lang=ru] .offer h2{font-size:min(3.6vw,64px)} html[lang=ru] .problem h1{font-size:min(4.2vw,76px)} }
+  @media (max-width:600px){ .copy{padding:9px 0;margin-block:-3px} }
 </style>
 </head>
 <body>

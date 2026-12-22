@@ -332,7 +332,7 @@
     .name .w + .w{margin-left:.25em}
     /* step pills: smaller, all on one line */
     .steps{flex-wrap:nowrap;gap:.25rem}
-    .steps li{font-size:min(.6rem,calc((100vw - 64px) / 33));letter-spacing:0;padding:.5em .45em;white-space:nowrap}
+    .steps li{font-size:min(.6rem,max(9px,calc((100vw - 64px) / 33)));letter-spacing:0;padding:.5em .45em;white-space:nowrap}
     /* "What we do" title the same size as the other box titles (e.g. Personalized job search) */
     .c5 .swap .title{font-size:var(--t-box);line-height:.95;letter-spacing:-.025em;white-space:nowrap}
     .c5 .swap .title span{display:inline}
@@ -451,6 +451,32 @@
   footer .priv::after{content:none}
   @media (max-width:600px){ .c8 h2 br{display:none} footer{flex-direction:column;align-items:center;gap:0 !important} }
   @media (max-width:1024px){ .c8 .mail{font-size:min(16px,4.2vw)} }
+  /* tablets and touch screens: buttons big enough for a finger */
+  @media (min-width:601px) and (max-width:1024px), (min-width:601px) and (hover:none){
+    .lang button{width:38px !important;height:36px !important;padding:0 !important;font-size:11px !important}
+    .copy{padding:9px 0}
+  }
+  @media (max-width:374px){ .steps{flex-wrap:wrap !important} }
+  /* tablets: "Write to us" on one line, the address next to it; step tags in one row */
+  @media (min-width:601px) and (max-width:1024px){
+    .c8{flex-direction:row;align-items:center;justify-content:space-between}
+    .c8 h2 br{display:none}
+  }
+  @media (min-width:720px) and (max-width:1024px){
+    .steps{flex-wrap:nowrap;gap:.3rem}
+    .steps li,html[lang=ru] .steps li{font-size:min(11px,1.3vw);letter-spacing:.02em;padding:.5em .6em;white-space:nowrap}
+  }
+  /* tablets held sideways have no mouse: always show the 3 points and the step tags */
+  @media (min-width:1025px) and (hover:none){
+    .swap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1rem}
+    .points{position:static;gap:.2rem}
+    .points li,.steps li{opacity:1;transform:none}
+    .c5:hover .title,.c5:focus-within .title{opacity:1;transform:none}
+    .points a{display:inline-block;padding-block:.35em}
+  }
+  @media (max-width:600px){ .copy{padding:9px 0;margin-block:-3px} }
+  /* narrow computers and sideways tablets: the long Russian service name may take two lines */
+  @media (min-width:1025px) and (max-width:1279px){ html[lang=ru] .c5 .points a{white-space:normal;font-size:11px;line-height:1.2} }
 </style>
 </head>
 <body>
