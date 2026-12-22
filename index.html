@@ -11,9 +11,7 @@
 <meta property="og:description" content="Personalized job search, profile optimization and a community for hospitality people.">
 <meta name="theme-color" content="#F6F1E7">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
     /* one type scale for the whole website (same on every page) */
@@ -280,12 +278,10 @@
   .c5:hover .points li,.c5:focus-within .points li{opacity:1;transform:none;transition-delay:calc(.12s + var(--i)*70ms)}
   .c5 .points a:focus-visible{outline-color:var(--yellow)}
 
-  /* ---------- 08 form (tall) ---------- */
-  .c8{--fill:var(--ink);cursor:pointer}
+  /* ---------- 08 email ---------- */
+  .c8{--fill:var(--ink)}
   /* the text first, the button under it */
   .c8 h2{order:1} .c8 .top{order:2}
-  /* Russian "Заполнить форму" is longer: tighter button in the narrow computer column */
-  @media (min-width:1025px){ html[lang=ru] .c8 .btn{letter-spacing:.03em;padding-inline:.75em;gap:.45em;font-size:min(var(--t-btn),1vw)} }
   .c8 h2{font-size:clamp(1.1rem,min(1.6vw,2.9vh),2rem);line-height:1}
   .c8 h2 em{font-style:normal;color:var(--teal-text);transition:color .3s}
   .c8:hover h2 em,.c8:focus-within h2 em{color:var(--yellow)}
@@ -325,7 +321,7 @@
     footer a{display:inline-block;padding-block:.9em}
     .soc{width:46px}
     /* phone: no slogan box and no footer; order: logo, name, what we do, job search, profile, community, form */
-    .c3,footer nav{display:none !important}
+    .c3,footer nav a:not(.priv){display:none !important}
     /* phones: only the "© 2022–2026 Pineapple Jobs" line at the bottom */
     footer{justify-content:center !important;text-align:center;padding:1rem 16px !important;font-size:12px !important}
     .c1{order:1}.c2{order:2}.c5{order:3}.c6{order:4}.c7{order:5}.c4{order:6}.c8{order:7}
@@ -359,63 +355,6 @@
     text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}
   footer a::after{content:" ↗";letter-spacing:0}
   footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration-thickness:2px}
-
-  /* ---------- form panel ---------- */
-  dialog.panel{
-    margin:0 0 0 auto;height:100%;max-height:none;max-width:100%;width:min(100%,520px);border:0;border-left:1px solid var(--line);
-    background:var(--bg);color:var(--ink);padding:0;
-  }
-  dialog.panel::backdrop{background:rgba(18,26,29,.35);backdrop-filter:blur(2px)}
-  dialog.panel[open]{animation:slideIn .5s var(--ease)}
-  dialog.panel[open]::backdrop{animation:fade .4s ease}
-  dialog.panel.closing{animation:slideOut .35s cubic-bezier(.4,0,1,1) forwards}
-  dialog.panel.closing::backdrop{animation:fade .35s ease reverse forwards}
-  @keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
-  @keyframes slideOut{to{transform:translateX(100%)}}
-  @keyframes fade{from{opacity:0}}
-  .panel-inner{display:flex;flex-direction:column;gap:1.6rem;padding:clamp(1.4rem,3vw,2.5rem);min-height:100%}
-  .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-  .panel h2{font-size:clamp(1.7rem,3vw,2.4rem)}
-  .panel h2 em{font-style:normal;color:var(--teal-text)}
-  .close{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;
-         font-size:1.2rem;line-height:1;transition:transform .4s var(--ease), background .3s, color .3s;flex:none}
-  .close:hover{transform:rotate(90deg);background:var(--ink);color:var(--bg)}
-  form{display:flex;flex-direction:column;gap:1.3rem}
-  .field{display:flex;flex-direction:column;gap:.35rem}
-  .field label,fieldset legend{font:500 .72rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase}
-  .field input,.field textarea{
-    font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);
-    padding:.55rem 0;border-radius:0;outline:none;transition:border-color .3s, padding .3s;
-  }
-  .field textarea{resize:vertical;min-height:5.5rem}
-  /* country picker sits on its own line above the number, so the country name always fits */
-  .contact-row{display:flex;flex-direction:column;gap:.4rem}
-  .contact-row input{min-width:0}
-  .contact-row select{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:transparent;border:0;
-    border-bottom:1px solid var(--ink);border-radius:0;padding:.55rem 0;cursor:pointer}
-  .contact-row select[hidden]{display:none}
-  .contact-row select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-  .count{align-self:flex-end;font:400 .72rem/1 var(--body);letter-spacing:.06em;color:var(--muted)}
-  .count.full{color:var(--ink);font-weight:500}
-  .field input:focus,.field textarea:focus{border-bottom-width:2px;padding-bottom:calc(.55rem - 1px)}
-  .field input:focus-visible,.field textarea:focus-visible{outline:none}
-  fieldset{border:0;display:flex;flex-direction:column;gap:.6rem}
-  .choices{display:flex;flex-wrap:wrap;gap:.5rem}
-  .contact-field .choices{margin-top:.75rem}
-  .field label.choice{font:inherit;text-transform:none;letter-spacing:normal}
-  fieldset legend{margin-bottom:.6rem}
-  .choice input{position:absolute;opacity:0;pointer-events:none}
-  .choice span{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:.6em 1em;cursor:pointer;
-     font:500 .78rem/1 var(--body);letter-spacing:.06em;transition:background .25s, color .25s, transform .3s var(--ease)}
-  .choice span:hover{transform:translateY(-2px)}
-  .choice input:checked + span{background:var(--ink);color:var(--bg)}
-  .choice input:focus-visible + span{outline:2px solid var(--ink);outline-offset:3px}
-  .submit{align-self:flex-start;background:var(--ink);color:var(--bg)}
-  .submit:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
-  .submit:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
-  .note{font-size:.85rem;color:var(--muted)}
-  .thanks{display:none;font-family:var(--head);font-weight:600;font-size:1.3rem;letter-spacing:-.01em}
-  form.sent .thanks{display:block;animation:fade .5s ease}
 
   /* ---------- entrance ---------- */
   .cell > *{transition:opacity .7s ease, translate .8s var(--ease);transition-delay:var(--d,0s)}
@@ -496,6 +435,22 @@
     .lang button{width:36px !important;height:36px !important;padding:0 !important;font-size:11px !important;letter-spacing:.04em !important}
     .top .home-link{width:40px !important;height:40px !important;padding:0 !important;font-size:19px !important;justify-content:center;border-radius:50% !important}
   }
+  /* computers: the language switch is level with the "Before / After" label */
+  @media (min-width:1025px){ .c1 .top{margin-top:-6px} }
+  /* email address on a gold button + "copy address" under it */
+  .mail{text-transform:none !important;letter-spacing:.01em !important}
+  .copy{border:0;background:none;padding:4px 0;color:inherit;font:500 13px/1.2 Jost,system-ui,sans-serif;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .copy:hover{text-decoration-thickness:2px}
+  .c8 .top{flex-direction:column;align-items:flex-start;gap:.7rem}
+  .c8 .mail{padding:.8em .8em;font-size:clamp(11.5px,.93vw,16px)}
+  .c8 h2{font-size:clamp(1.5rem,min(2.2vw,3.6vh),2.4rem)}
+  .c8 .mail{white-space:normal;max-width:100%;line-height:1.15;gap:0}
+  .c8 .mail{display:inline-block}
+  @media (min-width:1200px){ .c8 .mail{white-space:nowrap;max-width:none;font-size:min(.93vw,16px);padding-inline:.7em} }
+  footer .priv::after{content:none}
+  @media (max-width:600px){ footer{flex-direction:column;align-items:center;gap:0 !important} }
+  @media (max-width:1024px){ .c8 .mail{font-size:min(16px,4.2vw)} }
 </style>
 </head>
 <body>
@@ -560,10 +515,6 @@
           <a class="soc" href="https://www.instagram.com/pine_applejobs/" target="_blank" rel="noopener" aria-label="Pineapple Jobs on Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dot"/></svg>
           </a>
-          <!-- TELEGRAM: switched off until the channel is ready
-          <a class="soc" href="https://t.me/removed_removed" target="_blank" rel="noopener" aria-label="Pineapple Jobs on Telegram">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3Z"/><path d="m7.4 15 10-7.2-7.5 8.4"/></svg>
-          </a> -->
         </div>
       </div>
       <div class="ticker" aria-hidden="true"><div class="ticker-track" data-i18n="ticker">
@@ -593,10 +544,11 @@
         <li style="--i:0">Talk</li><li style="--i:1">Personalize</li><li style="--i:2">Translate</li><li style="--i:3">Design</li>
       </ul>
     </a>
-  <!-- 08 form -->
-  <section class="cell c8 dark" aria-label="Contact form" id="form-cell" style="--d:.54s">
-    <div class="top"><button class="btn" type="button" id="open-form"><span data-i18n="fill">Fill in</span> <span class="arrow right">→</span></button></div>
-    <h2 data-i18n="c8H">Don’t hesitate<br>to fill in<br><em>the form!</em></h2>
+  <!-- 08 email -->
+  <section class="cell c8 dark" aria-label="Write to us" id="contact" style="--d:.54s">
+    <h2 data-i18n="c8H">Write<br><em>to us</em></h2>
+    <div class="top"><a class="btn mail" href="mailto:pineapplejobs.hr@gmail.com">pineapplejobs.hr<wbr>@gmail.com</a>
+      <button class="copy" type="button" data-i18n="copy">Copy address</button></div>
   </section>
 
 </main>
@@ -605,48 +557,10 @@
   <span>© 2022–2026 Pineapple Jobs</span>
   <nav aria-label="Social">
     <a href="https://www.instagram.com/pine_applejobs/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://wa.me/000000000000" target="_blank" rel="noopener">WhatsApp</a>
     <a href="mailto:pineapplejobs.hr@gmail.com">Email</a>
-    <!-- TELEGRAM: switched off until the channel is ready
-    <a href="https://t.me/removed_removed" target="_blank" rel="noopener">Telegram</a> -->
+    <a class="priv" href="privacy.html" data-i18n="priv">Privacy</a>
   </nav>
 </footer>
-
-<dialog class="panel" id="panel" aria-labelledby="panel-title">
-  <div class="panel-inner">
-    <div class="panel-head">
-      <h2 id="panel-title" data-i18n="formH">Tell us about<br><em>yourself</em></h2>
-      <button class="close" type="button" id="close-form" aria-label="Close form">✕</button>
-    </div>
-    <form id="lead" novalidate>
-      <div class="field"><label for="f-name" data-i18n="fName">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field contact-field">
-        <label for="f-contact" data-i18n="fContact">How can we reach you?</label>
-        <div class="contact-row">
-          <select id="f-code" name="code" aria-label="Country code" hidden></select>
-          <input id="f-contact" name="contact" required placeholder="Email, WhatsApp number or Telegram username">
-        </div>
-        <div class="choices" role="radiogroup" aria-label="Preferred way to contact you">
-          <label class="choice"><input type="radio" name="via" value="email"><span>Email</span></label>
-          <label class="choice"><input type="radio" name="via" value="whatsapp"><span>WhatsApp</span></label>
-          <label class="choice"><input type="radio" name="via" value="telegram"><span>Telegram</span></label>
-        </div>
-      </div>
-      <fieldset>
-        <legend data-i18n="fNeed">I’m interested in</legend>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="need" value="search"><span data-i18n="svc1">Personalized job search</span></label>
-          <label class="choice"><input type="checkbox" name="need" value="profile"><span data-i18n="svc2">Profile optimization</span></label>
-        </div>
-      </fieldset>
-      <div class="field"><label for="f-msg" data-i18n="fMsg">Your message</label>
-        <textarea id="f-msg" name="message" rows="4" placeholder="How can we help you?"></textarea>
-        <span class="count" id="f-count" aria-live="polite">0 / 150 words</span></div>
-      <button class="btn submit" type="submit"><span data-i18n="send">Send</span> <span class="arrow right">→</span></button>
-      <p class="thanks" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</dialog>
 
 <script>
 // language switch (the choice is shared by all pages)
@@ -667,29 +581,10 @@ const RU = {
  "c7L": "До / после",
  "c7H": "Резюме, которое<br>работает",
  "c7S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Идея</li><li style=\"--i:2\">Перевод</li><li style=\"--i:3\">Дизайн</li>",
- "fill": "Заполнить форму",
- "c8H": "Связаться<br><em>с нами</em>",
- "formH": "Расскажите<br><em>о себе</em>",
- "fName": "Ваше имя",
- "fContact": "Как с вами связаться?",
- "fNeed": "Меня интересует",
- "fMsg": "Ваше сообщение",
- "send": "Отправить"
+ "copy": "Скопировать адрес",
+ "priv": "Конфиденциальность",
+ "c8H": "Напишите<br><em>нам</em>"
 };
-// texts used by the form script
-const FORM = {
- en:{hintAny:"Email, WhatsApp number or Telegram username", hintWa:"Phone number, e.g. 50 123 4567", hintMsg:"How can we help you?", words:"words",
-     blocked:"Sending is switched off for this visit.", polite:"Please keep your message polite, then try again.",
-     missing:"Please add your name and a way to reach you.", chooseVia:"Please choose how you prefer us to contact you: Email, WhatsApp or Telegram.",
-     waHi:"Hi Pineapple Jobs! I filled in the form on your website.", waName:"Name: ", waVia:"Contact me via ", waNeed:"Interested in: ", waMsg:"Message: ",
-     thanks:"Thank you, {name}! Just press Send in the window that opens.", cont:"Continue"},
- ru:{hintAny:"Email, номер WhatsApp или ник в Telegram", hintWa:"Номер телефона, например 50 123 4567", hintMsg:"Чем мы можем помочь?", words:"слов",
-     blocked:"Отправка отключена до конца этого визита.", polite:"Пожалуйста, пишите вежливо и попробуйте ещё раз.",
-     missing:"Пожалуйста, укажите имя и способ связи.", chooseVia:"Пожалуйста, выберите, как с вами связаться: Email, WhatsApp или Telegram.",
-     waHi:"Здравствуйте, Pineapple Jobs! Я заполнил(а) анкету на сайте.", waName:"Имя: ", waVia:"Связаться через ", waNeed:"Интересует: ", waMsg:"Сообщение: ",
-     thanks:"Спасибо, {name}! Просто нажмите «Отправить» в открывшемся окне.", cont:"Продолжить"}
-};
-const T = k => FORM[document.documentElement.lang === 'ru' ? 'ru' : 'en'][k];
 const TITLES = {en:"Pineapple Jobs · Swipe right on a job that likes you back", ru:"Pineapple Jobs · Выбирайте работу, которая выбирает вас"};
 function setLang(lang){
   document.documentElement.lang = lang;
@@ -700,7 +595,6 @@ function setLang(lang){
   });
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
   try{ localStorage.setItem('lang', lang); }catch(e){}
-  if (typeof window.onLangChange === 'function') window.onLangChange();
   fitSlogan();
   fitPoints();
 }
@@ -737,6 +631,15 @@ function fitSlogan(){
 addEventListener('resize', fitSlogan);
 if (document.fonts) document.fonts.ready.then(fitSlogan);
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); setLang(b.dataset.lang); }));
+// "Copy address": puts the email address on the clipboard and says so
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click', async ()=>{
+  const ru = document.documentElement.lang === 'ru', addr = 'pineapplejobs.hr@gmail.com';
+  let ok = true;
+  try{ await navigator.clipboard.writeText(addr); }
+  catch(e){ const t=document.createElement('textarea'); t.value=addr; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); }
+  b.textContent = ok ? (ru ? 'Скопировано ✓' : 'Copied ✓') : addr;
+  clearTimeout(b.t); b.t = setTimeout(()=>{ const r = document.documentElement.lang === 'ru'; b.textContent = r ? RU.copy : b.dataset.en; }, 2000);
+}));
 let startLang = 'en';
 try{ startLang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru' : 'en'); }catch(e){}
 setLang(startLang);
@@ -806,152 +709,6 @@ setLang(startLang);
     });
   });
 
-  // 08: form panel
-  const panel = document.getElementById('panel'), form = document.getElementById('lead');
-  const open = () => { panel.showModal(); };
-  let closing = 0;
-  const close = () => {
-    if (!panel.open || closing) return;
-    if (reduce) return panel.close();
-    panel.classList.add('closing');
-    // a timer, not animationend: the opening slide may still be running when Escape is pressed
-    closing = setTimeout(() => { panel.classList.remove('closing'); panel.close(); closing = 0; document.getElementById('open-form').focus(); }, 360);
-  };
-  document.getElementById('open-form').addEventListener('click', e => { e.stopPropagation(); open(); });
-  document.getElementById('form-cell').addEventListener('click', open);
-  document.getElementById('close-form').addEventListener('click', close);
-  panel.addEventListener('cancel', e => { e.preventDefault(); close(); });
-  panel.addEventListener('click', e => { if (e.target === panel) close(); });
-
-  // WhatsApp: country code picker (UAE first)
-  const CODES = [
-    ['🇦🇪','UAE','971'],['🇸🇦','Saudi Arabia','966'],['🇶🇦','Qatar','974'],['🇴🇲','Oman','968'],['🇧🇭','Bahrain','973'],['🇰🇼','Kuwait','965'],
-    ['🇦🇷','Argentina','54'],['🇦🇲','Armenia','374'],['🇦🇺','Australia','61'],['🇦🇹','Austria','43'],['🇦🇿','Azerbaijan','994'],['🇧🇩','Bangladesh','880'],
-    ['🇧🇾','Belarus','375'],['🇧🇪','Belgium','32'],['🇧🇷','Brazil','55'],['🇧🇬','Bulgaria','359'],['🇨🇦','Canada','1'],['🇨🇳','China','86'],
-    ['🇨🇴','Colombia','57'],['🇭🇷','Croatia','385'],['🇨🇾','Cyprus','357'],['🇨🇿','Czechia','420'],['🇩🇰','Denmark','45'],['🇪🇬','Egypt','20'],
-    ['🇪🇪','Estonia','372'],['🇪🇹','Ethiopia','251'],['🇫🇮','Finland','358'],['🇫🇷','France','33'],['🇬🇪','Georgia','995'],['🇩🇪','Germany','49'],
-    ['🇬🇭','Ghana','233'],['🇬🇷','Greece','30'],['🇭🇺','Hungary','36'],['🇮🇳','India','91'],['🇮🇩','Indonesia','62'],['🇮🇪','Ireland','353'],
-    ['🇮🇱','Israel','972'],['🇮🇹','Italy','39'],['🇯🇵','Japan','81'],['🇯🇴','Jordan','962'],['🇰🇿','Kazakhstan','7'],['🇰🇪','Kenya','254'],
-    ['🇰🇬','Kyrgyzstan','996'],['🇱🇻','Latvia','371'],['🇱🇧','Lebanon','961'],['🇱🇹','Lithuania','370'],['🇲🇾','Malaysia','60'],['🇲🇻','Maldives','960'],
-    ['🇲🇺','Mauritius','230'],['🇲🇽','Mexico','52'],['🇲🇩','Moldova','373'],['🇲🇪','Montenegro','382'],['🇲🇦','Morocco','212'],['🇳🇵','Nepal','977'],
-    ['🇳🇱','Netherlands','31'],['🇳🇿','New Zealand','64'],['🇳🇬','Nigeria','234'],['🇳🇴','Norway','47'],['🇵🇰','Pakistan','92'],['🇵🇭','Philippines','63'],
-    ['🇵🇱','Poland','48'],['🇵🇹','Portugal','351'],['🇷🇴','Romania','40'],['🇷🇺','Russia','7'],['🇷🇸','Serbia','381'],['🇸🇨','Seychelles','248'],
-    ['🇸🇬','Singapore','65'],['🇿🇦','South Africa','27'],['🇰🇷','South Korea','82'],['🇪🇸','Spain','34'],['🇱🇰','Sri Lanka','94'],['🇸🇪','Sweden','46'],
-    ['🇨🇭','Switzerland','41'],['🇹🇯','Tajikistan','992'],['🇹🇿','Tanzania','255'],['🇹🇭','Thailand','66'],['🇹🇳','Tunisia','216'],['🇹🇷','Turkey','90'],
-    ['🇺🇬','Uganda','256'],['🇺🇦','Ukraine','380'],['🇬🇧','United Kingdom','44'],['🇺🇸','United States','1'],['🇺🇿','Uzbekistan','998'],['🇻🇳','Vietnam','84']
-  ];
-  const codeSel = form.elements['code'];
-  CODES.forEach(([flag, country, code], i) => {
-    const o = new Option(`${flag} ${country} +${code}`, code); o.title = country;
-    codeSel.add(o);
-    if (i === 5) { const sep = new Option('──────', ''); sep.disabled = true; codeSel.add(sep); }
-  });
-
-  // the contact field hint follows the chosen channel
-  const HINTS = {email:'your@email.com', whatsapp:T('hintWa'), telegram:'@yourname'};
-  const L = () => document.documentElement.lang === 'ru' ? 'ru' : 'en';
-  form.querySelectorAll('input[name=via]').forEach(r => r.addEventListener('change', () => {
-    const c = form.elements['contact'];
-    c.placeholder = r.value === 'whatsapp' ? T('hintWa') : HINTS[r.value];
-    c.type = r.value === 'email' ? 'email' : (r.value === 'whatsapp' ? 'tel' : 'text');
-    codeSel.hidden = r.value !== 'whatsapp';
-  }));
-
-  // message: up to 150 words, so answers stay short
-  const MAXW = 150, msgBox = form.elements['message'], count = document.getElementById('f-count');
-  const words = s => s.trim().split(/\s+/).filter(Boolean);
-  msgBox.addEventListener('input', () => {
-    let w = words(msgBox.value);
-    if (w.length > MAXW) {
-      // cut everything after the 150th word
-      const m = msgBox.value.match(new RegExp('^\\s*(?:\\S+\\s+){' + (MAXW - 1) + '}\\S+'));
-      if (m) msgBox.value = m[0];
-      w = words(msgBox.value);
-    }
-    count.textContent = `${w.length} / ${MAXW} ${T('words')}`;
-    count.classList.toggle('full', w.length >= MAXW);
-  });
-
-  window.onLangChange = () => {
-    msgBox.dispatchEvent(new Event('input'));
-    const v = form.querySelector('input[name=via]:checked');
-    form.elements['contact'].placeholder = v ? (v.value === 'whatsapp' ? T('hintWa') : HINTS[v.value]) : T('hintAny');
-    form.elements['message'].placeholder = T('hintMsg');
-    if (form.querySelector('.submit').disabled) form.querySelector('.thanks').textContent = T('blocked');
-  };
-  window.onLangChange();
-  const WHATSAPP = '000000000000';   // number that receives the form answers (digits only)
-
-  // polite-only filter: rude words in many languages (list kept encoded so it is not readable in the page source)
-  const RUDE = (() => { try {
-    const B = 'eyJ3IjogWyJmK3UrYytrXFx3KiIsICJtb3RoZXJmXFx3KiIsICJzaFtpMV10Kyg/OnN8dHl8aGVhZHxob2xlKT8iLCAiYnVsbHNoaXQiLCAiYml0Y2hcXHcqIiwgImN1bnRzPyIsICJkaWNrKD86c3xoZWFkKT8iLCAiY29ja3M/IiwgImNvY2tzdWNrZXJcXHcqIiwgInB1c3MoPzp5fGllcykiLCAiYXNzKD86aG9sZXxob2xlc3x3aXBlKSIsICJhcnNlaG9sZVxcdyoiLCAiYmFzdGFyZHM/IiwgInNsdXRzPyIsICJ3aG9yZXM/IiwgInJldGFyZFxcdyoiLCAibmlnZyg/OmVyfGF8ZXJzfGFzKSIsICJmYWcoPzpzfGdvdHxnb3RzKT8iLCAid2Fua1xcdyoiLCAidHdhdHM/IiwgImJvbGxvY2tzIiwgImt5cyIsICJraWxsXFxzK3lvdXJzZWxmIiwgInN1Y2tcXHMrbXkiLCAiYmxvd1xccz9qb2JcXHcqIiwgInBvcm5cXHcqIiwgIm51ZGVzPyIsICJzZXgoPzp5fHRpbmcpPyIsICIoPzrQvdCwfNC/0L580L7RgnzQvdC4fNC00L4pP9GF0YNb0LnQtdGR0Y/QuNGOXVxcdyoiLCAiXFx3KtC/0LjQt9C0XFx3KiIsICLQsdC70Y8oPzrQtNGMfNC00Lh80LTQuNC90LB80LTRgdC60LjQuXzRgtGMfNGF0LApPyIsICLQsdC7W9GPYdCwXdC0XFx3KiIsICIoPzrQt9CwfNGDfNCy0Yt80L7RgnzQtNC+fNC90LB80L/QvnzRgNCw0Ld80YHRinzQv9C+0LR80L/RgNC4fNC/0YDQvnzQstGKfNC40LcpP1vQtdGRXdCxKD860LB80YN80Lt80L180Lh80Yh80YJ80YvQsnzRkdGCfNC10YIpXFx3KiIsICLQtNC+0LvQsdC+W9C10ZFd0LFcXHcqIiwgItC80YPQtNCwKD860Lp80LrQuHzRh9GMfNGH0L7QuilcXHcqIiwgItC80YPQtNC40LtcXHcqIiwgItC/0LjQtCg/OtC+fNCwKT/RgFxcdyoiLCAi0YHRg9C6KD860LB80Lh80YN80L7QuXzQuNC9fNC40L3RiykiLCAi0YHRg9GH0LpcXHcqIiwgItCz0LDQvdC00L7QvVxcdyoiLCAi0LfQsNC70YPQv1xcdyoiLCAi0YjQu9GO0YVcXHcqIiwgItCz0L7QstC9XFx3KiIsICLQtNC10YDRjNC8XFx3KiIsICLQttC+0L9cXHcqIiwgItC00YDQvtGHXFx3KiIsICLRh9C80L4iLCAi0YPRkdCx0L7QunzRg9C10LHQvtC6XFx3KiIsICJwdXRhcz8iLCAicHV0b3M/IiwgIm1pZXJkYVxcdyoiLCAiY2/DsW8iLCAiY2Ficltvw7NdblxcdyoiLCAicGVuZGVqXFx3KiIsICJqb2RlciIsICJnaWxpcG9sbGFzIiwgIm1hcmljW2/Ds11uXFx3KiIsICJjaGluZ1xcdyoiLCAiY3VsZXJvIiwgImNhcmFsaG8iLCAicG9ycmEiLCAiZm9kYVxcdyoiLCAiYnVjZXRhIiwgInZpYWRbb2FdIiwgInB1dGFpbiIsICJtZXJkZVxcdyoiLCAic2Fsb3BlXFx3KiIsICJjb25uYXJkXFx3KiIsICJjb25uYXNzZVxcdyoiLCAiZW5jdWxcXHcqIiwgIm5pcXVlXFx3KiIsICJiW2HDol10YXJkXFx3KiIsICJwdXRlIiwgInNjaGVpKD86c3N8w58pZVxcdyoiLCAiYXJzY2hsb2NoXFx3KiIsICJmb3R6ZVxcdyoiLCAid2ljaHNlclxcdyoiLCAiaHVyZW5zb2huXFx3KiIsICJzY2hsYW1wZVxcdyoiLCAiY2F6elxcdyoiLCAic3Ryb256XFx3KiIsICJ2YWZmYW5jdWxvIiwgInB1dHRhblxcdyoiLCAibWVyZGEiLCAiYW1rIiwgIm9yb3NwdVxcdyoiLCAic2lrdGlyXFx3KiIsICJzaWtlcmltIiwgInBpW2PDp10iLCAieWFycmFrXFx3KiIsICLZg9izXFx3KiIsICLYtNix2YXZiNi3XFx3KiIsICLZhdmG2YrZiNmDXFx3KiIsICLYstioIiwgIti52LHYtVxcdyoiLCAi2YLYrdioXFx3KiIsICLYrtmI2YQiLCAi2YbZitmDXFx3KiIsICJzaGFybW8rdGEiLCAic2hhcm1vdT90YSIsICJrb3NcXHM/b21hayIsICJrdXNzP1xccz91bW1hayIsICJtYW55YWsiLCAiYXlyZSIsICJrYWxiIiwgIm1hZGFyY2hvZFxcdyoiLCAibWFkZXJjaG9kIiwgImJlaGU/bmNob2RcXHcqIiwgImJoZW5jaG9kXFx3KiIsICJjaHV0aXlcXHcqIiwgImdhbmR1IiwgInJhbmRpIiwgImJob3NkXFx3KiIsICJsdW5kIiwgImNob2RcXHcqIiwgIuCkruCkvuCkpuCksOCkmuCli+CkpiIsICLgpKzgpLngpKjgpJrgpYvgpKYiLCAi4KSa4KWC4KSk4KS/4KSv4KS+IiwgIuCksOCkguCkoeClgCIsICLgpK3gpYvgpLjgpKFcXHcqIiwgIuCksuCkguCkoSIsICJ0YW5nXFxzP2luYSIsICJwdXRhbmdcXHM/aW5hIiwgImdhZ28iLCAidGFyYW50YWRvIiwgInBha3l1Il0sICJzIjogWyJmdWNrIiwgIm1vdGhlcmZ1Y2siLCAi0L/QuNC30LQiLCAi0YXRg9C5IiwgItCx0LvRj9C0IiwgItC10LHQsNGCIiwgItC10LHQsNC9IiwgItC30LDQtdCxIiwgItC00L7Qu9Cx0L7QtdCxIiwgIm1hZGFyY2hvZCIsICJiZWhlbmNob2QiLCAiYmhlbmNob2QiLCAiY2h1dGl5IiwgImh1cmVuc29obiIsICJ2YWZhbmN1bCIsICJvcm9zcHUiLCAic2hhcm1vdCIsICLYtNix2YXZiNi3IiwgImFyc2NobG9jaCIsICJnaWxpcG9sYXMiXX0=';
-    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(B), c => c.charCodeAt(0))));
-    return { w: d.w.map(p => new RegExp('(?<!\\p{L})(?:' + p.replace(/ё/g, 'е').replace(/\\w/g, '\\p{L}') + ')(?!\\p{L})', 'u')),
-             s: d.s.map(x => x.replace(/ё/g, 'е')) };
-  } catch (err) { return { w: [], s: [] }; } })();
-  const LEET = {'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i'};
-  const isRude = t => {
-    const n = t.toLowerCase().replace(/ё/g, 'е').replace(/[013457@$!]/g, c => LEET[c]);
-    if (RUDE.w.some(r => r.test(n))) return true;
-    const sq = n.replace(/[^\p{L}]+/gu, '').replace(/(\p{L})\1+/gu, '$1');   // catches f.u.c.k, f u c k, fuuuck
-    return RUDE.s.some(s => sq.includes(s));
-  };
-  const BLOCK_KEY = 'pj-blocked';
-  let strikes = 0;
-  const blockForm = () => {
-    form.querySelector('.submit').disabled = true;
-    form.querySelector('.thanks').textContent = T('blocked');
-  };
-  try { if (sessionStorage.getItem(BLOCK_KEY)) blockForm(); } catch (err) {}
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (form.querySelector('.submit').disabled) return;
-    // nothing is sent if any field contains rude words; after two tries the form is switched off for the visit
-    const all = ['name', 'contact', 'message'].map(k => form.elements[k].value).join(' \n ');
-    if (isRude(all)) {
-      strikes++;
-      if (strikes >= 2) { try { sessionStorage.setItem(BLOCK_KEY, '1'); } catch (err) {} blockForm(); }
-      else form.querySelector('.thanks').textContent = T('polite');
-      return;
-    }
-    const f = form.elements, name = f['name'].value.trim();
-    const via = form.querySelector('input[name=via]:checked');
-    let contact = f['contact'].value.trim();
-    // WhatsApp: add the chosen country code, unless the person already typed a full number with +
-    if (contact && via && via.value === 'whatsapp' && !contact.startsWith('+')) contact = '+' + f['code'].value + ' ' + contact.replace(/^0+/, '');
-    const msg = form.querySelector('.thanks');
-    if (!name || !contact) {
-      msg.textContent = T('missing');
-      (name ? f['contact'] : f['name']).focus();
-    } else if (!via) {
-      msg.textContent = T('chooseVia');
-      form.querySelector('input[name=via]').focus();
-    } else {
-      // TEMPORARY delivery: answers open as a ready-made WhatsApp message (to be replaced later)
-      const VIA = {email: 'Email', whatsapp: 'WhatsApp', telegram: 'Telegram'};
-      const needs = [...form.querySelectorAll('input[name=need]:checked')].map(c => c.nextElementSibling.textContent);
-      const note = f['message'].value.trim();
-      const text = [
-        T('waHi'),
-        T('waName') + name,
-        T('waVia') + VIA[via.value] + ': ' + contact,
-        needs.length ? T('waNeed') + needs.join(', ') : '',
-        note ? T('waMsg') + note : ''
-      ].filter(Boolean).join('\n');
-      const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
-      const win = window.open(url, '_blank');
-      if (win) win.opener = null;
-      msg.innerHTML = '';
-      msg.append(T('thanks').replace('{name}', name) + ' ');
-      if (!win) {
-        const a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T('cont');
-        msg.append(a);
-      }
-    }
-    form.classList.add('sent');
-  });
 })();
 </script>
 </body>

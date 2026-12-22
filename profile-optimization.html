@@ -11,9 +11,7 @@
 <meta property="og:title" content="Profile Optimization · Pineapple Jobs">
 <meta property="og:description" content="Not just an employee. A person worth meeting. CVs rewritten, translated and redesigned - see before and after.">
 <meta name="theme-color" content="#F6F1E7">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* Pineapple Jobs brand (logo A2): navy / gold / teal / cream, white gaps between boxes */
   :root{
@@ -320,7 +318,7 @@
   }
   @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
 
-  /* no contact icons in the top bar (the WhatsApp button is further down the page) */
+  /* no contact icons in the top bar (the email is further down the page) */
   .top .top-icons{display:none !important}
   /* the language switch is now the last item in the top bar: no gap after it */
   @media (min-width:601px){ .top .lang{margin-right:0 !important} }
@@ -366,6 +364,16 @@
     .lang button{width:36px !important;height:36px !important;padding:0 !important;font-size:11px !important;letter-spacing:.04em !important}
     .top .home-link{width:40px !important;height:40px !important;padding:0 !important;font-size:19px !important;justify-content:center;border-radius:50% !important}
   }
+  /* menu words level with the buttons next to them */
+  .top nav a{padding-top:4px}
+  /* email address on a gold button + "copy address" under it */
+  .mail{text-transform:none !important;letter-spacing:.01em !important}
+  .copy{border:0;background:none;padding:4px 0;color:inherit;font:500 13px/1.2 Jost,system-ui,sans-serif;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .copy:hover{text-decoration-thickness:2px}
+  .cta .mail{font-size:min(16px,4.1vw)}
+  footer .priv{flex:none;color:var(--teal-text);text-underline-offset:4px}
+  @media (max-width:600px){ footer{flex-direction:column;gap:2px} footer .priv{padding-block:.5em} }
 </style>
 </head>
 <body>
@@ -375,7 +383,6 @@
     <nav aria-label="Sections"><a href="#before-after" data-i18n="nav1">Before / After</a><a href="#work" data-i18n="nav2">Selected work</a><a href="#process" data-i18n="nav3">How it works</a><a href="job-search.html" data-i18n="nav4">Job search</a></nav>
     <a class="home-link" data-link="home" href="#" aria-label="To main page"><span class="hl-arrow" aria-hidden="true">←</span><span class="hl-txt" data-i18n="home">To main page</span></a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></span>
-    <span class="icons top-icons"><a class="ic" data-link="telegram" href="#" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3Z"/><path d="m7.4 15 10-7.2-7.5 8.4"/></svg></a><a class="ic" data-link="whatsapp" href="#" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.3Z"/><path d="M9 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.4.5-2.2.2a9.5 9.5 0 0 1-5.4-5.4c-.3-.8-.1-1.6.2-2.2Z"/></svg></a><a class="ic" data-link="email" href="#" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></span>
   </header>
 
   <section class="hero">
@@ -467,10 +474,9 @@
     <div class="tile cta fill">
       <h2 data-i18n="cH">Ready for a CV<br>that <em>gets you</em> <span class="hl">noticed</span>?</h2>
       <div class="cta-actions">
-        <a class="cta-btn" href="https://wa.me/000000000000?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20profile%20optimization." target="_blank" rel="noopener"><span data-i18n="cW">Message us on WhatsApp</span> <span class="arrow">→</span></a>
-        <!-- TELEGRAM: switched off until the channel is ready
-        <a class="cta-btn ghost" href="https://t.me/removed_removed" target="_blank" rel="noopener"><span data-i18n="cT">Write on Telegram</span> <span class="arrow">→</span></a> -->
-        <a class="cta-btn ghost" href="mailto:pineapplejobs.hr@gmail.com?subject=Profile%20optimization"><span data-i18n="cE">Email us</span> <span class="arrow">→</span></a>
+        <a class="cta-btn mail" href="mailto:pineapplejobs.hr@gmail.com?subject=Profile%20optimization">pineapplejobs.hr@gmail.com</a>
+        <button class="copy" type="button" data-i18n="copy">Copy address</button>
+        <a class="cta-btn ghost" href="https://www.instagram.com/pine_applejobs/" target="_blank" rel="noopener">Instagram <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -482,6 +488,7 @@
 
   <footer class="tile">
     <span class="foot-l"><span data-i18n="f1">© 2022–2026 Pineapple Jobs · Profile optimization</span></span>
+    <a class="priv" href="privacy.html" data-i18n="priv">Privacy</a>
   </footer>
 </div>
 
@@ -489,8 +496,6 @@
 // Contact links: fill these in. Empty ones are hidden.
 const LINKS = {
   home:     "index.html",   // main Pineapple Jobs page
-  telegram: "",   // switched off until the channel is ready; was https://t.me/removed_removed
-  whatsapp: "https://wa.me/000000000000",   // e.g. https://wa.me/971500000000 (digits only)
   email:    "mailto:pineapplejobs.hr@gmail.com"
 };
 document.querySelectorAll('[data-link]').forEach(a=>{
@@ -570,9 +575,8 @@ const RU = {
  "tagB": "До",
  "tagA": "После",
  "cH": "Готовы к резюме, <em>с которым вас</em> <span class=\"hl\">заметят</span>?",
- "cW": "Написать в WhatsApp",
- "cE": "Написать на почту",
- "cT": "Написать в Telegram",
+ "copy": "Скопировать адрес",
+ "priv": "Конфиденциальность",
  "aName": "Антон",
  "rName": "Роман"
 };
@@ -629,6 +633,15 @@ function glue(root){
   }
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+// "Copy address": puts the email address on the clipboard and says so
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click', async ()=>{
+  const ru = document.documentElement.lang === 'ru', addr = 'pineapplejobs.hr@gmail.com';
+  let ok = true;
+  try{ await navigator.clipboard.writeText(addr); }
+  catch(e){ const t=document.createElement('textarea'); t.value=addr; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); }
+  b.textContent = ok ? (ru ? 'Скопировано ✓' : 'Copied ✓') : addr;
+  clearTimeout(b.t); b.t = setTimeout(()=>{ const r = document.documentElement.lang === 'ru'; b.textContent = r ? RU.copy : b.dataset.en; }, 2000);
+}));
 let startLang = 'en';
 try{ startLang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru' : 'en'); }catch(e){}
 setLang(startLang);

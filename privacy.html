@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Pineapple Jobs</title>
+<meta name="description" content="How Pineapple Jobs treats your personal data: the website collects nothing, and your CV is used only to help you find a job.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* Pineapple Jobs brand: same system as the Profile Optimization page */
+  :root{
+    /* one type scale for the whole website (same on every page) */
+    --t-label:12px;                         /* small capitals labels, menu */
+    --t-chip:11px;                          /* step / tag pills */
+    --t-small:14px;                         /* small notes, step texts */
+    --t-body:15px;                          /* normal text in boxes */
+    --t-lead:clamp(17px,1.3vw,20px);        /* intro paragraphs */
+    --t-btn:14px;                           /* buttons */
+    --t-stat:clamp(18px,1.6vw,28px);        /* short words in stat boxes */
+    --t-box:clamp(24px,2.2vw,38px);         /* box titles */
+    --t-section:clamp(32px,4vw,72px);       /* section titles */
+    --t-hero:clamp(40px,5.4vw,100px);       /* page headline */
+    --bg:#F6F1E7; --gap-c:#FFFFFF; --ink:#12303A; --ink-2:#3C5258; --muted:#5E7176;
+    --yellow:#F2B84B; --teal:#2FA39A; --teal-text:#1E7F77; --light:#F4F1EA;
+    --head:"Inter Tight", system-ui, sans-serif; --sans:Jost, system-ui, sans-serif;
+    --gap:6px; --pad:clamp(20px,2.2vw,40px); --max:1720px;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--gap-c);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  h1,h2,h3,.stats b,.process b{text-wrap:balance}
+  p,li span{text-wrap:pretty}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
+  .tile{background:var(--bg);padding:var(--pad);position:relative;overflow:hidden;isolation:isolate}
+  .eyebrow{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  h1,h2,h3,.stats b,.process b{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.025em}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* hover fill rising from the bottom */
+  .fill::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,var(--yellow));
+    transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+  .fill:hover::before{transform:scaleY(1)}
+  .fill.dark{transition:color .3s ease .1s}
+  .fill.dark:hover,.fill.dark:hover span,.fill.dark:hover p{color:var(--light)}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:18px}
+  .brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+  .brand img{height:44px;width:auto;transition:transform .5s var(--ease)}
+  .top nav{margin-left:auto}
+  .home-link{display:inline-flex;align-items:center;gap:.5em;margin-left:auto;margin-right:18px;padding:.6em 1em;border:1.5px solid var(--ink);
+    font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap;
+    transition:background .25s,color .25s}
+  .home-link:hover{background:var(--ink);color:var(--light)}
+  .home-link[hidden]{display:none}
+  .top nav + .home-link{margin-left:0}
+  .brand .wordmark{display:block;font:700 18px/.9 var(--head);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+  .brand .eyebrow{display:block;margin-top:6px;color:var(--teal-text);white-space:nowrap}
+  .top nav{display:flex;gap:28px;margin-left:auto;margin-right:24px}
+  .top nav a{text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;
+    background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;padding-bottom:4px;transition:background-size .35s var(--ease),color .2s}
+  .top nav a:hover{color:var(--ink);background-size:100% 1px}
+  .icons{display:inline-flex;gap:6px;align-items:center}
+  .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink);transition:background .2s,transform .3s var(--ease)}
+  .ic:hover{background:var(--teal);transform:translateY(-2px)}
+  .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+
+  /* language switch (same as the profile page) */
+  .lang{display:inline-flex;flex:none;border:1px solid var(--ink);border-radius:999px;padding:2px;margin-right:12px}
+  .lang button{border:0;background:none;font:500 11px/1 var(--sans);letter-spacing:.12em;color:var(--ink-2);padding:7px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--light)}
+  .lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  /* hero: the problem (left) + the offer (right) */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:var(--gap)}
+  .problem{display:flex;flex-direction:column;justify-content:flex-end;gap:28px;min-height:clamp(420px,46vw,680px)}
+  .problem h1{font-size:var(--t-hero);line-height:.92;margin:0}
+  .problem h1 em{font-style:normal;color:var(--teal-text)}
+  .problem .lead{font-size:var(--t-lead);color:var(--ink-2);max-width:44ch;margin:0}
+  .pains{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  .pains li{display:grid;grid-template-columns:22px 1fr;align-items:start;padding:14px 16px 14px 14px;background:#FFFCF6;font-size:15px;color:var(--ink-2);transition:transform .35s var(--ease)}
+  .pains li::before{content:"";width:10px;height:10px;margin-top:7px;background:var(--yellow);border:1.5px solid var(--ink);transform:rotate(45deg);transition:background .3s,transform .4s var(--ease)}
+  .pains li:hover{transform:translateX(4px)}
+  .pains li:hover::before{background:var(--teal);transform:rotate(225deg) scale(1.15)}
+  .pains strong{color:var(--ink);font-weight:500}
+
+  .offer-side{display:grid;grid-template-rows:1fr auto auto;gap:var(--gap)}
+  .offer{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+  .offer .mark{width:clamp(56px,5vw,84px);height:auto;transition:transform .6s var(--ease)}
+  .offer:hover .mark{transform:rotate(-10deg) scale(1.08)}
+  .offer h2{font-size:var(--t-section);line-height:.94;margin:0}
+  .offer h2 em{font-style:normal;color:var(--teal-text)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .stats div{padding:22px 14px;text-align:center}
+  .stats div:nth-child(1){--fill:var(--yellow)} .stats div:nth-child(2){--fill:var(--teal)} .stats div:nth-child(3){--fill:var(--ink)}
+  .stats b{display:block;font-size:var(--t-stat);line-height:1;white-space:nowrap;margin-bottom:8px}
+  .stats span{display:block;font-size:12px;line-height:1.35;color:var(--muted);text-wrap:balance}
+  .promise{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:var(--light)}
+  .promise p{margin:0;font:700 var(--t-box)/1.05 var(--head);text-transform:uppercase;letter-spacing:-.02em}
+  .promise p em{font-style:normal;color:var(--yellow)}
+  .promise .tile-icon{flex:none;width:46px;height:46px;border:2px solid var(--yellow);transform:rotate(45deg);display:grid;place-items:center;transition:transform .5s var(--ease)}
+  .promise .tile-icon i{width:14px;height:14px;background:var(--teal)}
+  .promise:hover .tile-icon{transform:rotate(225deg)}
+
+  /* section head */
+  section{display:flex;flex-direction:column;gap:var(--gap)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .sec-head h2{font-size:clamp(32px,4vw,72px);line-height:.92;margin:0}
+  .sec-head p{margin:0;color:var(--ink-2);max-width:44ch;font-size:15px;text-align:right}
+
+  /* how it works: five boxes */
+  .process{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+  .process div{min-height:240px;display:flex;flex-direction:column;justify-content:flex-start}
+  .process div:nth-child(1){--fill:var(--yellow)} .process div:nth-child(2){--fill:var(--teal)}
+  .process div:nth-child(3){--fill:var(--yellow)} .process div:nth-child(4){--fill:var(--teal)} .process div:nth-child(5){--fill:var(--ink)}
+  .process .step{font:500 12px/1 var(--sans);letter-spacing:.16em;color:var(--teal-text);margin-bottom:14px}
+  .process .dark:hover .step{color:var(--yellow)}
+  .process b{font-size:var(--t-box);line-height:.95;display:block;margin:0 0 10px}
+  .process p{margin:0;color:var(--ink-2);font-size:14px;max-width:32ch}
+
+  /* call to action */
+  .cta{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,3vw,56px);align-items:end;min-height:280px}
+  .cta h2{font-size:var(--t-section);line-height:.92;margin:0}
+  .cta h2 em{font-style:normal;color:var(--teal-text);transition:color .3s .1s}
+  /* same "swipe right -> it's a match!" moment as the slogan box on the main page */
+  .cta.fill{--fill:var(--yellow)}
+  .cta .hl{padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+    background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 92% / 0% 84%;transition:background-size .6s var(--ease) .15s,color .3s .15s}
+  .cta:hover .hl{background-size:100% 84%;color:var(--yellow)}
+  .cta:hover h2 em{color:var(--ink)}
+  .cta:hover .swipe{animation:swipeRight .7s var(--ease)}
+  @keyframes swipeRight{0%{transform:none}35%{transform:translateX(22px) rotate(1.5deg)}100%{transform:none}}
+  .cta > .match{
+    position:absolute;right:var(--pad);top:var(--pad);z-index:1;
+    display:flex;align-items:center;gap:.55rem;padding:.6rem .85rem .6rem .7rem;
+    background:var(--teal);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);
+    font:700 clamp(15px,1.2vw,20px)/.95 var(--head);text-transform:uppercase;letter-spacing:-.01em;
+    opacity:0;transform:scale(.3) rotate(22deg);transform-origin:80% 50%;
+    transition:opacity .2s ease, transform .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+  .cta:hover > .match{opacity:1;transform:rotate(6deg);transition-delay:.3s}
+  .match .tile-dot{width:1.1em;height:1.1em;flex:none;background:var(--yellow);border:2px solid var(--ink);transform:rotate(45deg)}
+  .cta:hover .match .tile-dot{animation:beat 1s ease-in-out .75s 2}
+  @keyframes beat{0%,100%{transform:rotate(45deg) scale(1)}20%{transform:rotate(45deg) scale(1.35)}40%{transform:rotate(45deg) scale(.95)}60%{transform:rotate(45deg) scale(1.2)}}
+  .cta:hover .btn:not(.ghost){background:#FFFCF6}
+  .cta:hover .btn:not(.ghost):hover{background:var(--teal)}
+  .cta-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .cta-actions p{margin:0 0 6px;color:var(--ink-2);max-width:36ch}
+  .btn{display:inline-flex;align-items:center;gap:.8em;padding:.95em 1.3em;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);
+    font:600 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 var(--ink);
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--teal)}
+  .btn.ghost{background:transparent}
+  .btn.ghost:hover{background:var(--teal)}
+  .btn .arrow{transition:transform .35s var(--ease)}
+  .btn:hover .arrow{transform:translateX(.3em)}
+
+  footer{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:13px;color:var(--ink-2)}
+  footer a{color:var(--ink)}
+
+  /* entrance */
+  .tile{transition:opacity .7s ease, translate .8s var(--ease)}
+  .js body:not(.loaded) .tile{opacity:0;translate:0 14px}
+
+  @media (min-width:1101px){ #how .sec-head p{white-space:nowrap;max-width:none} }
+  @media (max-width:1100px){
+    .top nav{display:none}
+    .top nav + .home-link{margin-left:auto}
+    .hero{grid-template-columns:1fr}
+    .problem{min-height:0;padding-top:clamp(72px,12vw,120px)}
+    .process{grid-template-columns:1fr 1fr}
+    .process div{min-height:0}
+    .process div:last-child{grid-column:1/-1}
+    .cta{grid-template-columns:1fr;min-height:0;padding-top:calc(var(--pad) + 72px)}
+  }
+  @media (max-width:760px){
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .sec-head p{text-align:left}
+    footer{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:600px){
+    .home-link{min-height:44px;padding-inline:1.1em}
+    .lang button{min-height:40px;min-width:44px}
+    .ic{width:44px;height:44px}
+    footer a{display:inline-block;padding-block:.9em}
+  }
+  @media (max-width:600px){
+    .top{flex-wrap:wrap;row-gap:12px}
+    .top .icons{order:5;margin-left:auto}
+    .top .home-link{order:3;margin:0 !important}
+    .top .lang{order:4}
+    .top .lang{margin-left:auto !important;margin-right:4px}
+    .top .lang ~ .icons{margin-left:0}
+    /* phone version: a shorter page */
+    .top .icons,.hero .problem,.offer .mark,.promise .tile-icon,#how .sec-head p{display:none !important}
+    /* phones: only the "© 2022–2026" line at the bottom */
+    footer{align-items:center !important;text-align:center;padding-block:14px;font-size:12px}
+    .top .home-link{margin-left:auto !important}
+    /* "STEP 1  TALK" on one line, text below */
+    .process div{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.7em}
+    .process .step{margin-bottom:0}
+    .process b{margin:0 0 10px}
+    .process p{flex-basis:100%}
+    /* step titles the same size as Contract / Personal / Support */
+    .process b{font-size:var(--t-stat);line-height:1}
+    /* "to main page": a quiet round arrow next to the logo */
+    .top{flex-wrap:nowrap;align-items:center}
+    .top .home-link{flex:none;width:42px;height:42px;min-height:0;padding:0;justify-content:center;border-radius:50%;
+      border:1.5px solid var(--ink);font-size:18px;letter-spacing:0}
+    .top .home-link .hl-txt{display:none}
+    .top .home-link:hover,.top .home-link:focus-visible{background:var(--teal);color:var(--ink)}
+    /* each promise line on one line */
+    .promise p,#how .sec-head h2{white-space:nowrap;font-size:min(var(--t-box),calc((100vw - 60px) / 15.5))}
+    #how .sec-head h2{line-height:1.05;letter-spacing:-.02em}
+    .offer{align-items:center;text-align:center}
+    /* step texts use the whole width of the box */
+    .process p,.cta-actions p,.problem .lead{max-width:none}
+    /* no empty space above "Ready to swipe right" (the badge only shows on hover, which phones don't have) */
+    .cta{padding-top:var(--pad)}
+    .cta > .match{display:none}
+  }
+  /* phones: logo, then the small round language switch and the round "←" (same as the profile page) */
+  @media (max-width:600px){
+    .top{gap:8px}
+    .top .lang{order:4;margin:0 0 0 auto !important;padding:2px}
+    .top .lang button{min-height:0;min-width:0;width:28px;height:28px;padding:0;font-size:9.5px;letter-spacing:.04em}
+    .top .home-link{order:5;margin-left:0 !important;width:34px;height:34px;font-size:17px}
+  }
+  @media (max-width:365px){ .top{gap:10px} .brand .eyebrow{font-size:10px;letter-spacing:.03em} .brand img{height:38px} .brand{gap:10px} }
+  @media (max-width:480px){
+    .brand .eyebrow{letter-spacing:.1em}
+    .stats{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr}
+    .promise{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
+
+  .top .icons{display:none !important}
+  /* the language switch is now the last item in the top bar: no gap after it */
+  @media (min-width:601px){ .top .lang{margin-right:0 !important} }
+  /* Russian headings: a little more space between lines, so Й and Ё marks never touch the line above */
+  html[lang=ru] :is(h1,h2,h3):not(.slogan-stack){line-height:1.02}
+  /* the logo text never shrinks under the language switch */
+  .top .brand{flex:none}
+  /* phones: logo, name, language switch and "←" always on one line; a long service name takes two small lines */
+  @media (max-width:600px){
+    .top{flex-wrap:nowrap !important;gap:8px !important;padding:16px !important}
+    .top .brand{flex:1 1 0;min-width:0;gap:8px}
+    .top .brand img{height:36px;flex:none}
+    .top .brand .wordmark{font-size:clamp(12.5px,4.1vw,18px)}
+    .top .brand .eyebrow{font-size:clamp(8.5px,2.45vw,11px);line-height:1.15;letter-spacing:.06em;margin-top:4px;white-space:normal;text-wrap:balance}
+  }
+  @media (max-width:360px){ .top .lang button{width:32px !important;height:32px !important} .top .home-link{width:36px !important;height:36px !important} }
+  /* box that leads to the other service page */
+  .next{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;background:var(--ink);color:var(--light);text-decoration:none;--fill:var(--yellow)}
+  .next b{font:700 var(--t-box)/1.05 var(--head);text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+  .next b em{font-style:normal;color:var(--yellow)}
+  .next .go{flex:none;font:600 14px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .next .arrow{display:inline-block;margin-left:.5em;transition:transform .35s var(--ease)}
+  .next,.next b em{transition:color .3s ease .1s,opacity .7s ease,translate .8s var(--ease)}
+  .next:hover,.next:hover b em,.next:focus-visible,.next:focus-visible b em{color:var(--ink)}
+  .next:focus-visible::before{transform:scaleY(1)}
+  .next:hover .arrow{transform:translateX(.35em)}
+  footer span{text-wrap:balance}
+  @media (max-width:600px){ .next{flex-direction:column;align-items:flex-start} .next .go{font-size:min(14px,3.7vw)} html[lang=ru] .next .go{font-size:min(14px,3.15vw);letter-spacing:.06em} }
+  /* phones: "Ready to swipe right" stays on one line */
+  @media (max-width:600px){ .cta h2{font-size:min(32px,7.4vw)} }
+  .nw{white-space:nowrap}
+  /* the page headline has the same size on both service pages */
+  @media (max-width:600px){ .hero .hero-main h1,.hero .offer h2,html[lang] .hero .hero-main h1{font-size:min(32px,8.2vw)} html[lang=en] .hero :is(h1,h2){line-height:.94} }
+  @media (min-width:1025px){ html[lang=ru] .problem h1{font-size:clamp(34px,4.5vw,84px)} }
+  /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
+  .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
+  .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
+    min-width:0 !important;min-height:0 !important;width:auto !important;height:auto !important;border-radius:999px;transition:background .25s,color .25s}
+  .lang button:not([aria-pressed="true"]):hover{background:rgba(47,163,154,.2);color:#12303A}
+  .home-link{border:1px solid rgba(18,48,58,.3) !important;border-radius:999px !important;padding:6px 13px !important;min-height:0 !important;
+    font-size:10.5px !important;letter-spacing:.1em !important;background:#FFFCF6;transition:background .25s,color .25s,border-color .25s}
+  .home-link:hover,.home-link:focus-visible{background:#12303A !important;color:#F4F1EA !important;border-color:#12303A !important}
+  @media (max-width:600px){
+    /* phones: bigger language buttons, easy to tap */
+    .lang button{width:36px !important;height:36px !important;padding:0 !important;font-size:11px !important;letter-spacing:.04em !important}
+    .top .home-link{width:40px !important;height:40px !important;padding:0 !important;font-size:19px !important;justify-content:center;border-radius:50% !important}
+  }
+  /* menu words level with the buttons next to them */
+  .top nav a{padding-top:4px}
+  /* email address on a gold button + "copy address" under it */
+  .mail{text-transform:none !important;letter-spacing:.01em !important}
+  .copy{border:0;background:none;padding:4px 0;color:inherit;font:500 13px/1.2 Jost,system-ui,sans-serif;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .copy:hover{text-decoration-thickness:2px}
+  .cta .mail{font-size:min(16px,4.1vw)}
+  footer .priv{flex:none;color:var(--teal-text);text-underline-offset:4px}
+  @media (max-width:600px){ footer{flex-direction:column;gap:2px} footer .priv{padding-block:.5em} }
+  /* privacy page */
+  .priv-head h1{font-size:var(--t-section);line-height:.94;margin:0 0 18px} .priv-head em{font-style:normal;color:var(--teal-text)}
+  .priv-head p{margin:0;color:var(--ink-2)}
+  .priv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+  .priv-grid h2{font-size:min(var(--t-stat),24px);line-height:1.05;margin:0 0 12px}
+  .priv-grid p{margin:0;font-size:16px;color:var(--ink-2);max-width:60ch}
+  .priv-ask{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px} .priv-ask h2{font-size:var(--t-box);line-height:1.05;margin:0}
+  .priv-ask .mail{font-size:min(16px,4.1vw)}
+  html[lang=ru] :is(.priv-head h1,.priv-grid h2){line-height:1.05}
+  .top .home-link{margin-left:auto}
+  @media (max-width:1024px){ .priv-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="tile top">
+    <div class="brand"><img src="logo.png" alt="Pineapple Jobs logo" width="348" height="480"><span><span class="wordmark">Pineapple Jobs</span><span class="eyebrow" data-i18n="brand">Privacy</span></span></div>
+    <a class="home-link" href="index.html" aria-label="To main page"><span class="hl-arrow" aria-hidden="true">←</span><span class="hl-txt" data-i18n="home">To main page</span></a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></span>
+    <span class="icons">
+    </span>
+  </header>
+
+  <section class="tile priv-head"><h1 data-i18n="h1">Your data<br><em>stays yours</em></h1><p data-i18n="lead">Short and honest. Updated 22&nbsp;December&nbsp;2026.</p></section>
+  <section class="priv-grid">
+    <div class="tile"><h2 data-i18n="q1">Nothing is collected on this website</h2><p data-i18n="a1">There is no form here. We don’t ask for your name, phone number or email. We use no cookies and no ads. Your browser only remembers the language you chose (EN or RU), on your own device.</p></div>
+    <div class="tile"><h2 data-i18n="q2">When you email us</h2><p data-i18n="a2">We see your email address and what you send: your message, your CV, your contacts. We use it only to reply, to work on your CV and to help you find a job. Our mailbox is Gmail, so Google stores the emails.</p></div>
+    <div class="tile"><h2 data-i18n="q3">Who sees your CV</h2><p data-i18n="a3">We send your CV to an employer only after you say yes. We never sell your data.</p></div>
+    <div class="tile"><h2 data-i18n="q4">How to delete it</h2><p data-i18n="a4">Write to us and ask to see, correct or delete what we have about you. It’s best not to send passport copies or bank details by email.</p></div>
+    <div class="tile"><h2 data-i18n="q5">Instagram</h2><p data-i18n="a5">If you follow us or write to us there, we see your public profile and your messages. Instagram has its own privacy rules.</p></div>
+    <div class="tile"><h2 data-i18n="q6">Hosting</h2><p data-i18n="a6">The website is hosted by GitHub Pages. Like any website host, it keeps technical logs, including IP addresses, for security. The fonts are stored on this website, not loaded from Google.</p></div>
+  </section>
+  <section class="tile priv-ask"><h2 data-i18n="askH">Any questions?</h2><a class="btn mail" href="mailto:pineapplejobs.hr@gmail.com?subject=Privacy">pineapplejobs.hr@gmail.com</a><button class="copy" type="button" data-i18n="copy">Copy address</button></section>
+
+  <footer class="tile">
+    <span>© 2022–2026 Pineapple Jobs</span>
+  </footer>
+</div>
+<script>
+// language switch (the choice is shared by all pages)
+const RU = {
+ "brand": "Конфиденциальность",
+ "home": "На главную",
+ "h1": "Ваши данные<br><em>остаются вашими</em>",
+ "lead": "Коротко и честно. Обновлено 22&nbsp;декабря&nbsp;2026.",
+ "askH": "Есть вопросы?",
+ "copy": "Скопировать адрес",
+ "q1": "На сайте мы ничего не собираем",
+ "a1": "Здесь нет анкеты. Мы не спрашиваем имя, телефон или почту. Мы не используем cookies и рекламу. Браузер только запоминает выбранный язык (EN или RU) на вашем устройстве.",
+ "q2": "Когда вы пишете нам на почту",
+ "a2": "Мы видим ваш адрес и то, что вы прислали: сообщение, резюме, контакты. Мы используем это только чтобы ответить вам, поработать над резюме и помочь найти работу. Наша почта на Gmail, поэтому письма хранятся у Google.",
+ "q3": "Кто видит ваше резюме",
+ "a3": "Мы отправляем ваше резюме работодателю только после вашего согласия. Мы никогда не продаём ваши данные.",
+ "q4": "Как удалить данные",
+ "a4": "Напишите нам, если хотите узнать, исправить или удалить то, что у нас о вас есть. Копии паспорта и банковские данные лучше не присылать по почте.",
+ "q5": "Instagram",
+ "a5": "Если вы подписались на нас или написали нам там, мы видим ваш открытый профиль и сообщения. У Instagram свои правила конфиденциальности.",
+ "q6": "Хостинг",
+ "a6": "Сайт размещён на GitHub Pages. Как любой хостинг, он хранит технические журналы, включая IP-адреса, для безопасности. Шрифты хранятся на самом сайте, а не загружаются с Google."
+};
+const TITLES = {en:"Privacy · Pineapple Jobs", ru:"Конфиденциальность · Pineapple Jobs"};
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.title = TITLES[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = lang==='ru' ? RU[el.dataset.i18n] : el.dataset.en;
+  });
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  try{ localStorage.setItem('lang', lang); }catch(e){}
+  if (lang === 'ru') glue(document.body);
+}
+// keep short words (a, the, и, с, в, на...) on the same line as the next word
+const SHORTW = /(?<=^|[\s«("])([A-Za-zА-Яа-яЁё&]{1,3}|and|the|not|with|his|your|for|but|any|our|или|для|под|при|про|что|как|без)[ \t\r\n]+/g;
+function glue(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    let t = n.data, prev;
+    do { prev = t; t = t.replace(SHORTW, '$1 '); } while (t !== prev);
+    t = t.replace(/\s+([—–])/g, '\u00a0$1');
+    t = t.replace(/\s+·/g, '\u00a0·');
+    if (t !== n.data) n.data = t;
+  }
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+// "Copy address": puts the email address on the clipboard and says so
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click', async ()=>{
+  const ru = document.documentElement.lang === 'ru', addr = 'pineapplejobs.hr@gmail.com';
+  let ok = true;
+  try{ await navigator.clipboard.writeText(addr); }
+  catch(e){ const t=document.createElement('textarea'); t.value=addr; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); }
+  b.textContent = ok ? (ru ? 'Скопировано ✓' : 'Copied ✓') : addr;
+  clearTimeout(b.t); b.t = setTimeout(()=>{ const r = document.documentElement.lang === 'ru'; b.textContent = r ? RU.copy : b.dataset.en; }, 2000);
+}));
+let startLang = 'en';
+try{ startLang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru' : 'en'); }catch(e){}
+setLang(startLang);
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
+</script>
+</body>
+</html>

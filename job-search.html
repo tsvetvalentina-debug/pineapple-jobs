@@ -11,9 +11,7 @@
 <meta property="og:description" content="Hire the Pineapple team to find a perfect job match for you.">
 <meta name="theme-color" content="#F6F1E7">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* Pineapple Jobs brand: same system as the Profile Optimization page */
   :root{
@@ -292,6 +290,16 @@
     .lang button{width:36px !important;height:36px !important;padding:0 !important;font-size:11px !important;letter-spacing:.04em !important}
     .top .home-link{width:40px !important;height:40px !important;padding:0 !important;font-size:19px !important;justify-content:center;border-radius:50% !important}
   }
+  /* menu words level with the buttons next to them */
+  .top nav a{padding-top:4px}
+  /* email address on a gold button + "copy address" under it */
+  .mail{text-transform:none !important;letter-spacing:.01em !important}
+  .copy{border:0;background:none;padding:4px 0;color:inherit;font:500 13px/1.2 Jost,system-ui,sans-serif;cursor:pointer;
+    text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .copy:hover{text-decoration-thickness:2px}
+  .cta .mail{font-size:min(16px,4.1vw)}
+  footer .priv{flex:none;color:var(--teal-text);text-underline-offset:4px}
+  @media (max-width:600px){ footer{flex-direction:column;gap:2px} footer .priv{padding-block:.5em} }
 </style>
 </head>
 <body>
@@ -303,9 +311,6 @@
     <a class="home-link" href="index.html" aria-label="To main page"><span class="hl-arrow" aria-hidden="true">←</span><span class="hl-txt" data-i18n="home">To main page</span></a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></span>
     <span class="icons">
-      <!-- TELEGRAM: switched off until the channel is ready
-      <a class="ic" href="https://t.me/removed_removed" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3Z"/><path d="m7.4 15 10-7.2-7.5 8.4"/></svg></a> -->
-      <!-- WhatsApp icon removed from the top bar (the WhatsApp button is further down the page) -->
     </span>
   </header>
 
@@ -349,10 +354,9 @@
       <h2 class="swipe" data-i18n="cH">Ready to <em class="nw">swipe right</em> on a job that <span class="hl nw">likes you back</span>?</h2>
       <div class="cta-actions">
         <p data-i18n="cP">Tell us about yourself and the job you’re dreaming of. We’ll take it from there.</p>
-        <a class="btn" href="https://wa.me/000000000000?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20the%20personalized%20job%20search." target="_blank" rel="noopener"><span data-i18n="cW">Message us on WhatsApp</span> <span class="arrow">→</span></a>
-        <!-- TELEGRAM: switched off until the channel is ready
-        <a class="btn ghost" href="https://t.me/removed_removed" target="_blank" rel="noopener">Write on Telegram <span class="arrow">→</span></a> -->
-        <a class="btn ghost" href="mailto:pineapplejobs.hr@gmail.com?subject=Personalized%20job%20search"><span data-i18n="cE">Email us</span> <span class="arrow">→</span></a>
+        <a class="btn mail" href="mailto:pineapplejobs.hr@gmail.com?subject=Personalized%20job%20search">pineapplejobs.hr@gmail.com</a>
+        <button class="copy" type="button" data-i18n="copy">Copy address</button>
+        <a class="btn ghost" href="https://www.instagram.com/pine_applejobs/" target="_blank" rel="noopener">Instagram <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -364,6 +368,7 @@
 
   <footer class="tile">
     <span data-i18n="f1">© 2022–2026 Pineapple Jobs · Personalized job search</span>
+    <a class="priv" href="privacy.html" data-i18n="priv">Privacy</a>
   </footer>
 </div>
 <script>
@@ -400,15 +405,14 @@ const RU = {
  "match": "Это<br>мэтч!",
  "cH": "Готовы <em>выбрать работу</em>, которая <span class=\"hl\">выберет вас</span>?",
  "cP": "Расскажите о себе и о работе вашей мечты. Дальше мы всё возьмём на себя.",
- "cW": "Написать в WhatsApp",
- "cE": "Написать на почту",
+ "copy": "Скопировать адрес",
+ "priv": "Конфиденциальность",
  "nxH": "Нужно <em>новое резюме?</em>",
  "nxGo": "Резюме, которое работает",
  "f1": "© 2022–2026 Pineapple Jobs · Персональный поиск работы мечты",
  "f2": "← На главную Pineapple Jobs"
 };
 const TITLES = {en:"Personalized Job Search · Pineapple Jobs", ru:"Персональный поиск работы мечты · Pineapple Jobs"};
-const WA = {en:"Hi Pineapple Jobs! I'm interested in the personalized job search.", ru:"Здравствуйте, Pineapple Jobs! Меня интересует персональный поиск работы мечты."};
 function setLang(lang){
   document.documentElement.lang = lang;
   document.title = TITLES[lang];
@@ -416,7 +420,6 @@ function setLang(lang){
     if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
     el.innerHTML = lang==='ru' ? RU[el.dataset.i18n] : el.dataset.en;
   });
-  document.querySelectorAll('a[href^="https://wa.me/"][href*="text="]').forEach(a=>{ a.href = 'https://wa.me/000000000000?text=' + encodeURIComponent(WA[lang]); });
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
   try{ localStorage.setItem('lang', lang); }catch(e){}
   glue(document.body);
@@ -435,6 +438,15 @@ function glue(root){
   }
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+// "Copy address": puts the email address on the clipboard and says so
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click', async ()=>{
+  const ru = document.documentElement.lang === 'ru', addr = 'pineapplejobs.hr@gmail.com';
+  let ok = true;
+  try{ await navigator.clipboard.writeText(addr); }
+  catch(e){ const t=document.createElement('textarea'); t.value=addr; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); }
+  b.textContent = ok ? (ru ? 'Скопировано ✓' : 'Copied ✓') : addr;
+  clearTimeout(b.t); b.t = setTimeout(()=>{ const r = document.documentElement.lang === 'ru'; b.textContent = r ? RU.copy : b.dataset.en; }, 2000);
+}));
 let startLang = 'en';
 try{ startLang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru' : 'en'); }catch(e){}
 setLang(startLang);
