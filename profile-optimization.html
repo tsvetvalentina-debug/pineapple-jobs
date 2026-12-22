@@ -327,6 +327,23 @@
   @media (min-width:601px){ .top .lang{margin-right:0 !important} }
   /* Russian headings: a little more space between lines, so Й and Ё marks never touch the line above */
   html[lang=ru] :is(h1,h2,h3):not(.slogan-stack){line-height:1.02}
+  /* the logo text never shrinks under the language switch (the bar moves the buttons to a second row instead) */
+  .top .brand{flex:none}
+  /* box that leads to the other service page */
+  .next{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;background:var(--ink);color:var(--light);text-decoration:none;--fill:var(--yellow)}
+  .next b{font:700 var(--t-box)/1.05 var(--head);text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+  .next b em{font-style:normal;color:var(--yellow)}
+  .next .go{flex:none;font:600 14px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .next .arrow{display:inline-block;margin-left:.5em;transition:transform .35s var(--ease)}
+  .next,.next b em{transition:color .3s ease .1s,opacity .7s ease,translate .8s var(--ease)}
+  .next:hover,.next:hover b em,.next:focus-visible,.next:focus-visible b em{color:var(--ink)}
+  .next:focus-visible::before{transform:scaleY(1)}
+  .next:hover .arrow{transform:translateX(.35em)}
+  footer span{text-wrap:balance}
+  @media (max-width:600px){ .next{flex-direction:column;align-items:flex-start} .next .go{font-size:min(14px,3.7vw)} }
+  /* phones: "worth meeting." stays on one line */
+  @media (max-width:600px){ html[lang=en] .hero h1{font-size:min(40px,9.3vw)} .cta h2{font-size:min(32px,7.4vw)} }
+  .role{text-wrap:balance}
   /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
   .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
   .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
@@ -346,7 +363,7 @@
 <div class="wrap">
   <header class="tile top">
     <div class="brand"><img src="logo.png" alt="Pineapple Jobs logo" width="348" height="480"><span><span class="wordmark">Pineapple Jobs</span><span class="eyebrow" data-i18n="brand">Profile Optimization</span></span></div>
-    <nav aria-label="Sections"><a href="#before-after" data-i18n="nav1">Before / After</a><a href="#work" data-i18n="nav2">Selected work</a><a href="#process" data-i18n="nav3">Process</a><a href="job-search.html" data-i18n="nav4">Job search</a></nav>
+    <nav aria-label="Sections"><a href="#before-after" data-i18n="nav1">Before / After</a><a href="#work" data-i18n="nav2">Selected work</a><a href="#process" data-i18n="nav3">How it works</a><a href="job-search.html" data-i18n="nav4">Job search</a></nav>
     <a class="home-link" data-link="home" href="#" aria-label="To main page"><span class="hl-arrow" aria-hidden="true">←</span><span class="hl-txt" data-i18n="home">To main page</span></a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></span>
     <span class="icons top-icons"><a class="ic" data-link="telegram" href="#" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.5 0 1.8l4.6 1.5 1.8 5.4c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3Z"/><path d="m7.4 15 10-7.2-7.5 8.4"/></svg></a><a class="ic" data-link="whatsapp" href="#" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.3Z"/><path d="M9 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.4.5-2.2.2a9.5 9.5 0 0 1-5.4-5.4c-.3-.8-.1-1.6.2-2.2Z"/></svg></a><a class="ic" data-link="email" href="#" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></span>
@@ -354,7 +371,7 @@
 
   <section class="hero">
     <div class="tile hero-main">
-      <h1 data-i18n="h1">Not just an employee.<br><em>A person worth</em> meeting.</h1>
+      <h1 data-i18n="h1">Not just<br>an employee.<br><em>A person<br>worth meeting.</em></h1>
     </div>
     <div class="hero-side">
       <div class="tile lead"><p data-i18n="lead">Pineapple creates a CV around your superpower and strengths, so a recruiter sees not just a work history, but a personality with real potential.</p></div>
@@ -379,7 +396,7 @@
         <p class="role" data-i18n="aRole">Real estate broker &amp; marketing specialist · Dubai</p>
         <ol class="changes">
           <li><span data-i18n="a1"><strong>His superpower up front:</strong> a real estate YouTube channel with 20M+ views became the hero of the page.</span></li>
-          <li><span data-i18n="a2"><strong>Real proof:</strong> YouTube, Instagram and TikTok stats with his best-performing videos.</span></li>
+          <li><span data-i18n="a2"><strong>Real proof:</strong> YouTube, Instagram and TikTok stats with his best-performing videos.</span></li>
           <li><span data-i18n="a3"><strong>“I worked as…” → impact.</strong> Short statements that show what he achieves.</span></li>
           <li><span data-i18n="a4"><strong>Designed like his YouTube channel page,</strong> so recruiters meet the creator, not just the agent.</span></li>
         </ol>
@@ -403,7 +420,7 @@
         <ol class="changes">
           <li><span data-i18n="r1"><strong>One story, three passions:</strong> wine, coffee and animation, joined in an illustrated design in the style of Studio Ghibli.</span></li>
           <li><span data-i18n="r2"><strong>A startup founder, not only a sommelier:</strong> his own coffee brand, talks and community now lead the page.</span></li>
-          <li><span data-i18n="r3"><strong>Duties → numbers:</strong> 600+ labels, +20% monthly wine sales, a 1.2M RUB single sale.</span></li>
+          <li><span data-i18n="r3"><strong>Duties → numbers:</strong> 600+ labels, +20% monthly wine sales, a 1.2M RUB single sale.</span></li>
           <li><span data-i18n="r4"><strong>Made two ways and in two languages:</strong> a bolder and a more conservative style, in Russian and English.</span></li>
         </ol>
       </div>
@@ -422,7 +439,7 @@
   <section id="work">
     <div class="tile sec-head">
       <h2 data-i18n="wH">Selected work</h2>
-      <p data-i18n="wP">CVs are shown as previews to protect clients' privacy.</p>
+      <p data-i18n="wP">CVs are shown as previews to protect clients’ privacy.</p>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -433,13 +450,13 @@
       <div class="tile fill"><span class="eyebrow">1</span><b data-i18n="p1b">Talk</b><p data-i18n="p1">We discuss your goals, your strengths and the style you like.</p></div>
       <div class="tile fill"><span class="eyebrow">2</span><b data-i18n="p2b">Rewrite</b><p data-i18n="p2">Duties become results, and your personality and potential become a story worth reading to the end.</p></div>
       <div class="tile fill"><span class="eyebrow">3</span><b data-i18n="p3b">Translate</b><p data-i18n="p3">CV translation from Russian to English and back, adapted for the local market.</p></div>
-      <div class="tile fill dark"><span class="eyebrow">4</span><b data-i18n="p4b">Design</b><p data-i18n="p4">Classic or bold, or any design on request. Delivered as a ready-to-send PDF.</p></div>
+      <div class="tile fill dark"><span class="eyebrow">4</span><b data-i18n="p4b">Design</b><p data-i18n="p4">Classic, bold or any style you like. Delivered as a ready-to-send PDF.</p></div>
     </div>
   </section>
 
   <section id="start">
     <div class="tile cta fill">
-      <h2 data-i18n="cH">Ready for a CV that <em>gets you</em> <span class="hl">noticed</span>?</h2>
+      <h2 data-i18n="cH">Ready for a CV<br>that <em>gets you</em> <span class="hl">noticed</span>?</h2>
       <div class="cta-actions">
         <a class="cta-btn" href="https://wa.me/000000000000?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20profile%20optimization." target="_blank" rel="noopener"><span data-i18n="cW">Message us on WhatsApp</span> <span class="arrow">→</span></a>
         <!-- TELEGRAM: switched off until the channel is ready
@@ -448,6 +465,11 @@
       </div>
     </div>
   </section>
+
+  <a class="tile next fill" href="job-search.html">
+    <b data-i18n="nxH">Looking for <em>a job too?</em></b>
+    <span class="go"><span data-i18n="nxGo">See how it works</span><span class="arrow" aria-hidden="true">→</span></span>
+  </a>
 
   <footer class="tile">
     <span class="foot-l"><span data-i18n="f1">© 2022–2026 Pineapple Jobs · Profile optimization</span></span>
@@ -510,14 +532,14 @@ const RU = {
  "baH": "До / После",
  "baP": "Потяните ползунок, чтобы сравнить исходное резюме с готовым.",
  "aRole": "Брокер по недвижимости и маркетолог · Дубай",
- "a1": "<strong>Суперсила на первом плане:</strong> YouTube-канал о недвижимости с 20 млн+ просмотров стал главным героем страницы.",
+ "a1": "<strong>Суперсила на первом плане:</strong> YouTube-канал о недвижимости с 20 млн+ просмотров стал главным героем страницы.",
  "a2": "<strong>Реальные доказательства:</strong> статистика YouTube, Instagram и TikTok и его самые популярные видео.",
  "a3": "<strong>«Я работал…» → результат.</strong> Короткие фразы о том, чего он добивается.",
  "a4": "<strong>Оформлено как страница его YouTube-канала,</strong> чтобы рекрутер увидел автора, а не просто агента.",
  "rRole": "Шеф-сомелье · Менеджер винной и кофейной программы · Москва",
  "r1": "<strong>Одна история, три любимых дела:</strong> вино, кофе и анимация, объединённые в иллюстрированном дизайне в стиле студии Гибли.",
- "r2": "<strong>Не только сомелье, но и основатель стартапа:</strong> собственный бренд кофе, выступления и сообщество теперь открывают страницу.",
- "r3": "<strong>Обязанности → цифры:</strong> 600+ позиций, +20% к ежемесячным продажам вина, разовая продажа на 1,2 млн ₽.",
+ "r2": "<strong>Не только сомелье, но и основатель стартапа:</strong> собственный кофейный бренд, выступления и сообщество теперь открывают страницу.",
+ "r3": "<strong>Обязанности → цифры:</strong> 600+ позиций, +20% к ежемесячным продажам вина, разовая продажа на 1,2 млн ₽.",
  "r4": "<strong>Два стиля и два языка:</strong> были созданы смелый и более консервативный варианты, на русском и английском.",
  "wH": "Избранные работы",
  "wP": "Резюме показаны в виде превью, чтобы сохранить конфиденциальность клиентов.",
@@ -530,7 +552,9 @@ const RU = {
  "p3b": "Перевод",
  "p3": "Перевод резюме с русского на английский и обратно, с адаптацией под местный рынок.",
  "p4b": "Дизайн",
- "p4": "Классический или смелый, или любой дизайн по запросу. Готовый PDF для отправки.",
+ "p4": "Классический, смелый или любой другой стиль. Вы получаете готовый PDF.",
+ "nxH": "Ищете работу? <em>Мы поможем.</em>",
+ "nxGo": "Как это работает",
  "f1": "© 2022–2026 Pineapple Jobs · Резюме, которое работает",
  "brand": "Резюме, которое работает",
  "f2": "Фамилии, лица и контакты размыты, чтобы защитить конфиденциальность клиентов.",
@@ -596,6 +620,7 @@ function glue(root){
     let t = n.data, prev;
     do { prev = t; t = t.replace(SHORTW, '$1\u00a0'); } while (t !== prev);
     t = t.replace(/\s+([—–])/g, '\u00a0$1');
+    t = t.replace(/\s+·/g, '\u00a0·');
     if (t !== n.data) n.data = t;
   }
 }

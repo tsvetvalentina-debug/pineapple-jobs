@@ -479,6 +479,8 @@
     .c5 .points a::after{content:"→";margin-left:.35em;color:var(--teal-text);font-weight:600;display:inline-block;transition:transform .3s}
     .c5 .points a:active::after{transform:translateX(3px)}
   }
+  /* Russian: "Что мы делаем" lines up with "Pineapple Jobs" next to it */
+  @media (min-width:1025px){ html[lang=ru] .c5 .swap .title:not(.x){line-height:.86} }
   /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
   .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
   .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;

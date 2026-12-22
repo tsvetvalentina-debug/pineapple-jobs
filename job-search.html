@@ -252,6 +252,23 @@
   @media (min-width:601px){ .top .lang{margin-right:0 !important} }
   /* Russian headings: a little more space between lines, so Й and Ё marks never touch the line above */
   html[lang=ru] :is(h1,h2,h3):not(.slogan-stack){line-height:1.02}
+  /* the logo text never shrinks under the language switch (the bar moves the buttons to a second row instead) */
+  .top .brand{flex:none}
+  /* box that leads to the other service page */
+  .next{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;background:var(--ink);color:var(--light);text-decoration:none;--fill:var(--yellow)}
+  .next b{font:700 var(--t-box)/1.05 var(--head);text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+  .next b em{font-style:normal;color:var(--yellow)}
+  .next .go{flex:none;font:600 14px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .next .arrow{display:inline-block;margin-left:.5em;transition:transform .35s var(--ease)}
+  .next,.next b em{transition:color .3s ease .1s,opacity .7s ease,translate .8s var(--ease)}
+  .next:hover,.next:hover b em,.next:focus-visible,.next:focus-visible b em{color:var(--ink)}
+  .next:focus-visible::before{transform:scaleY(1)}
+  .next:hover .arrow{transform:translateX(.35em)}
+  footer span{text-wrap:balance}
+  @media (max-width:600px){ .next{flex-direction:column;align-items:flex-start} .next .go{font-size:min(14px,3.7vw)} }
+  /* phones: "Ready to swipe right" stays on one line */
+  @media (max-width:600px){ .cta h2{font-size:min(32px,7.4vw)} }
+  .nw{white-space:nowrap}
   /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
   .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
   .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
@@ -284,14 +301,14 @@
 
   <section class="hero" aria-label="Personalized job search">
     <div class="tile problem">
-      <h1 data-i18n="h1">Stop sending CVs <em>into the void</em></h1>
-      <p class="lead" data-i18n="lead">Instead of hundreds of random applications, a focused search: employers that truly fit you, and interviews you walk into ready.</p>
+      <h1 data-i18n="h1">Stop sending<br>your CV<br><em>into the void</em></h1>
+      <p class="lead" data-i18n="lead">Instead of hundreds of random applications, you get a focused search: employers that truly fit you, and interviews you’re ready for.</p>
     </div>
 
     <div class="offer-side">
       <div class="tile offer">
         <img class="mark" src="logo.png" alt="" width="348" height="480">
-        <h2 data-i18n="offer">Hire the Pineapple team to find a <em>perfect job match</em> for you</h2>
+        <h2 data-i18n="offer">Hire the Pineapple<br>team to find your<br><em>perfect job match</em></h2>
       </div>
       <div class="stats">
         <div class="tile"><b data-i18n="s1b">Contract</b><span data-i18n="s1">a clear agreement from day one</span></div>
@@ -311,7 +328,7 @@
       <div class="tile fill"><span class="step" data-i18n="st1">STEP 1</span><b data-i18n="p1b">Talk</b><p data-i18n="p1">We get to know you: your experience, your strengths, and the place and team you’d love to work with.</p></div>
       <div class="tile fill"><span class="step" data-i18n="st2">STEP 2</span><b data-i18n="p2b">Personalize</b><p data-i18n="p2">We shape the search around you: country, role, salary, schedule and the kind of venue or property that suits you.</p></div>
       <div class="tile fill"><span class="step" data-i18n="st3">STEP 3</span><b data-i18n="p3b">Prepare</b><p data-i18n="p3">We handpick employers that truly fit you and tailor your CV to each one.</p></div>
-      <div class="tile fill"><span class="step" data-i18n="st4">STEP 4</span><b data-i18n="p4b">Interview</b><p data-i18n="p4">We arrange the interviews and help you get ready, so you walk in knowing what to expect.</p></div>
+      <div class="tile fill"><span class="step" data-i18n="st4">STEP 4</span><b data-i18n="p4b">Interview</b><p data-i18n="p4">We arrange the interviews and help you get ready, so you walk in knowing what to expect.</p></div>
       <div class="tile fill dark"><span class="step" data-i18n="st5">STEP 5</span><b data-i18n="p5b">Match</b><p data-i18n="p5">You choose the offer that feels right. We stay with you until your first day.</p></div>
     </div>
   </section>
@@ -319,9 +336,9 @@
   <section id="start">
     <div class="tile cta fill">
       <div class="match" aria-hidden="true"><i class="tile-dot"></i><span data-i18n="match">It’s a<br>match!</span></div>
-      <h2 class="swipe" data-i18n="cH">Ready to <em>swipe right</em> on a job that <span class="hl">likes you back</span>?</h2>
+      <h2 class="swipe" data-i18n="cH">Ready to <em class="nw">swipe right</em> on a job that <span class="hl nw">likes you back</span>?</h2>
       <div class="cta-actions">
-        <p data-i18n="cP">Tell us about yourself and the job you’re dreaming of. We’ll take it from there.</p>
+        <p data-i18n="cP">Tell us about yourself and the job you’re dreaming of. We’ll take it from there.</p>
         <a class="btn" href="https://wa.me/000000000000?text=Hi%20Pineapple%20Jobs!%20I%27m%20interested%20in%20the%20personalized%20job%20search." target="_blank" rel="noopener"><span data-i18n="cW">Message us on WhatsApp</span> <span class="arrow">→</span></a>
         <!-- TELEGRAM: switched off until the channel is ready
         <a class="btn ghost" href="https://t.me/removed_removed" target="_blank" rel="noopener">Write on Telegram <span class="arrow">→</span></a> -->
@@ -329,6 +346,11 @@
       </div>
     </div>
   </section>
+
+  <a class="tile next fill" href="profile-optimization.html">
+    <b data-i18n="nxH">Need a CV <em>that works?</em></b>
+    <span class="go"><span data-i18n="nxGo">See before and after</span><span class="arrow" aria-hidden="true">→</span></span>
+  </a>
 
   <footer class="tile">
     <span data-i18n="f1">© 2022–2026 Pineapple Jobs · Personalized job search</span>
@@ -344,7 +366,7 @@ const RU = {
  "home": "На главную",
  "h1": "Хватит отправлять резюме <em>в никуда</em>",
  "lead": "Вместо сотен откликов наугад — точный поиск: работодатели, которые подходят именно вам, и собеседования, к которым вы готовы.",
- "offer": "Доверьте команде Pineapple найти <em>работу мечты</em> для вас",
+ "offer": "Доверьте команде<br>Pineapple найти<br><em>работу мечты</em><br>для вас",
  "s1b": "Договор",
  "s1": "понятные условия с первого дня",
  "s2b": "Под ваши цели",
@@ -356,7 +378,7 @@ const RU = {
  "howP": "Пять шагов от знакомства до новой работы.",
  "st1": "ШАГ 1", "st2": "ШАГ 2", "st3": "ШАГ 3", "st4": "ШАГ 4", "st5": "ШАГ 5",
  "p1b": "Знакомство",
- "p1": "Узнаём вас: ваш опыт, сильные стороны, место и команду, в которой вы мечтаете работать.",
+ "p1": "Знакомимся с вами: ваш опыт, сильные стороны, место и команда, в которой вы мечтаете работать.",
  "p2b": "Стратегия",
  "p2": "Строим поиск вокруг вас: страна, должность, зарплата, график и тип заведения или отеля, который вам подходит.",
  "p3b": "Отбор",
@@ -364,12 +386,14 @@ const RU = {
  "p4b": "Интервью",
  "p4": "Договариваемся о собеседованиях и помогаем подготовиться, чтобы вы знали, чего ожидать.",
  "p5b": "Мэтч!",
- "p5": "Вы выбираете предложение, которое по душе. Мы рядом до вашего первого рабочего дня.",
+ "p5": "Вы выбираете предложение, которое вам по душе. Мы рядом до вашего первого рабочего дня.",
  "match": "Это<br>мэтч!",
  "cH": "Готовы <em>выбрать работу</em>, которая <span class=\"hl\">выберет вас</span>?",
  "cP": "Расскажите о себе и о работе вашей мечты. Дальше мы всё возьмём на себя.",
  "cW": "Написать в WhatsApp",
  "cE": "Написать на почту",
+ "nxH": "Нужно <em>новое резюме?</em>",
+ "nxGo": "Резюме, которое работает",
  "f1": "© 2022–2026 Pineapple Jobs · Персональный поиск работы мечты",
  "f2": "← На главную Pineapple Jobs"
 };
@@ -405,7 +429,8 @@ function glue(root){
   for (const n of nodes) {
     let t = n.data, prev;
     do { prev = t; t = t.replace(SHORTW, '$1 '); } while (t !== prev);
-    t = t.replace(/\s+([—–])/g, ' $1');
+    t = t.replace(/\s+([—–])/g, '\u00a0$1');
+    t = t.replace(/\s+·/g, '\u00a0·');
     if (t !== n.data) n.data = t;
   }
 }
