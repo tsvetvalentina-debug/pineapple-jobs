@@ -14,4 +14,4 @@
 
 ## Pages
 - [Home](https://pine-applejobs.com/)
-- [Privacy: no form, no cookies, no ads](https://pine-applejobs.com/privacy)
+- [Privacy: no forms, no cookies, no ads](https://pine-applejobs.com/privacy)
