@@ -268,7 +268,7 @@
   .next:focus-visible::before{transform:scaleY(1)}
   .next:hover .arrow{transform:translateX(.35em)}
   footer span{text-wrap:balance}
-  @media (max-width:600px){ .next{flex-direction:column;align-items:flex-start} .next .go{font-size:min(14px,3.7vw)} html[lang=ru] .next .go{font-size:min(14px,3.15vw);letter-spacing:.06em} }
+  @media (max-width:600px){ .next{flex-direction:column;align-items:flex-start} .next .go{font-size:min(14px,3.15vw);letter-spacing:.06em}  }
   /* phones: "Ready to swipe right" stays on one line */
   @media (max-width:600px){ .cta h2{font-size:min(32px,7.4vw)} }
   .nw{white-space:nowrap}
@@ -316,8 +316,9 @@
   }
   @media (min-width:601px) and (max-width:1024px), (min-width:601px) and (hover:none){ .top .home-link{min-height:40px !important;padding-inline:16px !important} }
   @media (max-width:600px){ .copy{padding:9px 0;margin-block:-3px} }
-  /* phones: the long Russian headline is a bit smaller */
-  @media (max-width:600px){ html[lang=ru] .priv-head h1{font-size:min(26px,6.6vw)} }
+  /* phones: sized for the long Russian headline, same in EN */
+  @media (max-width:600px){ .priv-head h1{font-size:min(26px,6.6vw)} }
+  @media (min-width:601px) and (max-width:719px){ .top{gap:12px} .top .brand .eyebrow{font-size:11px;letter-spacing:.03em} }
 </style>
 </head>
 <body>

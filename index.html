@@ -161,14 +161,16 @@
   }
   /* Russian slogan has longer words: a smaller size so the longest word fits the narrow box */
   html[lang=ru] .slogan-stack{--ss:min(calc((var(--col-a) - 2 * var(--pad)) / 5.9), calc((75svh - 2 * var(--pad) - 6rem) / 6.2))}
-  @media (max-width:1024px){ html[lang=ru] .slogan-stack{font-size:clamp(1.6rem,5.2vw,2.8rem)} }
+
   /* Russian slogan on computers: poster style, each line fills the width (sizes set in the script) */
   /* line height 1.04 + a small gap: commas, Й and Я never touch the next line */
   @media (min-width:1025px){ html[lang=ru] .slogan-stack .ln{display:inline-block;line-height:1.04;margin-bottom:.05em} }
   /* Russian step names are longer: slightly tighter pills so they stay on one line */
   html[lang=ru] .steps li{letter-spacing:.06em;padding-inline:.65em}
-  @media (min-width:1025px){ html[lang=ru] .c5 .points a{font-size:min(.92vw,1.85vh)} }
-  @media (min-width:601px) and (max-width:1024px){ html[lang=ru] .c5 .points a{font-size:clamp(.8rem,2vw,1.2rem)} }
+  /* same size in EN and RU: the long Russian name takes two lines */
+  @media (min-width:1025px){ html[lang=ru] .c5 .points a{white-space:normal;line-height:1.2;text-wrap:balance} }
+  @media (min-width:601px) and (max-width:719px){ html[lang=ru] .c5 .points a{white-space:normal;line-height:1.2;text-wrap:balance} }
+
   @media (max-width:600px){
     html[lang=ru] .steps li{letter-spacing:0;padding-inline:.45em}
     html[lang=ru] .c5 .points a{font-size:min(1.4rem,calc((100vw - 90px) / 20.8))}
@@ -392,7 +394,7 @@
     .c2,.c5{min-height:240px}
     .c6,.c7{min-height:220px}
     .slogan-stack,.name,.swap .title{font-size:clamp(2.2rem,6vw,3.6rem)}
-    .c5 .points a{font-size:clamp(.9rem,2.5vw,1.4rem)}
+    .c5 .points a{font-size:clamp(.8rem,2vw,1.2rem)}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;transition-delay:0s !important}
@@ -475,8 +477,6 @@
     .points a{display:inline-block;padding-block:.35em}
   }
   @media (max-width:600px){ .copy{padding:9px 0;margin-block:-3px} }
-  /* narrow computers and sideways tablets: the long Russian service name may take two lines */
-  @media (min-width:1025px) and (max-width:1279px){ html[lang=ru] .c5 .points a{white-space:normal;font-size:11px;line-height:1.2} }
   /* phones: the privacy link is as quiet as the © line above it */
   @media (max-width:600px){ footer .priv{font-size:12px;font-weight:400;letter-spacing:.02em;text-transform:none} }
 </style>
@@ -633,7 +633,7 @@ function fitPoints(){
   if (!matchMedia('(max-width:600px)').matches || !links.length) return;
   const box = document.querySelector('.c5'), cs = getComputedStyle(box);
   const W = box.getBoundingClientRect().right - parseFloat(cs.paddingRight);
-  let fs = 22.4;
+  let fs = Math.min(22.4, (innerWidth - 52) / 22); // fits the longest name (Russian), so EN and RU are the same size
   const set = v => links.forEach(a => a.style.fontSize = v + 'px');
   set(fs);
   while (fs > 11 && Math.max(...links.map(a => a.getBoundingClientRect().right)) > W) { fs -= .25; set(fs); }
