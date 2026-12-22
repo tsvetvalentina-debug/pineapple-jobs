@@ -349,9 +349,10 @@
   .next:hover .arrow{transform:translateX(.35em)}
   footer span{text-wrap:balance}
   @media (max-width:600px){ .next{flex-direction:column;align-items:flex-start} .next .go{font-size:min(14px,3.7vw)} html[lang=ru] .next .go{font-size:min(14px,3.15vw);letter-spacing:.06em} }
-  /* phones: "worth meeting." stays on one line */
-  @media (max-width:600px){ html[lang=en] .hero h1{font-size:min(40px,9.3vw)} .cta h2{font-size:min(32px,7.4vw)} }
+  @media (max-width:600px){ .cta h2{font-size:min(32px,7.4vw)} }
   .role{text-wrap:balance}
+  /* the page headline has the same size on both service pages */
+  @media (max-width:600px){ .hero .hero-main h1,.hero .offer h2,html[lang] .hero .hero-main h1{font-size:min(32px,8.2vw)} html[lang=en] .hero :is(h1,h2){line-height:.94} }
   /* ---------- small soft pills: language switch + "to main page" (same look on every page) ---------- */
   .lang{border:1px solid rgba(18,48,58,.3) !important;padding:2px !important;background:#FFFCF6;border-radius:999px;gap:1px}
   .lang button{font:500 10px/1 Jost,system-ui,sans-serif !important;letter-spacing:.1em !important;padding:5px 9px !important;
@@ -603,10 +604,14 @@ function fitRoles(){
     el.style.fontSize = ''; el.style.whiteSpace = '';
     if (!matchMedia('(max-width:600px)').matches) return;
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    while (fs > 9 && el.scrollWidth > el.clientWidth + 1){ fs -= .25; el.style.fontSize = fs + 'px'; }
+    const floor = el.matches('.sec-head p') ? 11 : 9;
+    while (fs > floor && el.scrollWidth > el.clientWidth + 1){ fs -= .25; el.style.fontSize = fs + 'px'; }
     // too long to fit even small: keep the normal size and let it wrap
     if (el.scrollWidth > el.clientWidth + 1){ el.style.fontSize = ''; el.style.whiteSpace = 'normal'; }
   });
+  // the two section intros share one size (the smaller of the two)
+  const intros = [...document.querySelectorAll('#before-after .sec-head p, #work .sec-head p')];
+  if (matchMedia('(max-width:600px)').matches){ const m = Math.min(...intros.map(e=>parseFloat(getComputedStyle(e).fontSize))); intros.forEach(e=>e.style.fontSize = m + 'px'); }
 }
 addEventListener('resize', fitRoles);
 // Typography: keep short words (a, the, и, с, в, на...) on the same line as the next word,
