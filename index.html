@@ -449,7 +449,7 @@
   .c8 .mail{display:inline-block}
   @media (min-width:1200px){ .c8 .mail{white-space:nowrap;max-width:none;font-size:min(.93vw,16px);padding-inline:.7em} }
   footer .priv::after{content:none}
-  @media (max-width:600px){ footer{flex-direction:column;align-items:center;gap:0 !important} }
+  @media (max-width:600px){ .c8 h2 br{display:none} footer{flex-direction:column;align-items:center;gap:0 !important} }
   @media (max-width:1024px){ .c8 .mail{font-size:min(16px,4.2vw)} }
 </style>
 </head>
@@ -546,7 +546,7 @@
     </a>
   <!-- 08 email -->
   <section class="cell c8 dark" aria-label="Write to us" id="contact" style="--d:.54s">
-    <h2 data-i18n="c8H">Write<br><em>to us</em></h2>
+    <h2 data-i18n="c8H">Write <br><em>to us</em></h2>
     <div class="top"><a class="btn mail" href="mailto:pineapplejobs.hr@gmail.com">pineapplejobs.hr<wbr>@gmail.com</a>
       <button class="copy" type="button" data-i18n="copy">Copy address</button></div>
   </section>
@@ -583,7 +583,7 @@ const RU = {
  "c7S": "<li style=\"--i:0\">Знакомство</li><li style=\"--i:1\">Идея</li><li style=\"--i:2\">Перевод</li><li style=\"--i:3\">Дизайн</li>",
  "copy": "Скопировать адрес",
  "priv": "Конфиденциальность",
- "c8H": "Напишите<br><em>нам</em>"
+ "c8H": "Напишите <br><em>нам</em>"
 };
 const TITLES = {en:"Pineapple Jobs · Swipe right on a job that likes you back", ru:"Pineapple Jobs · Выбирайте работу, которая выбирает вас"};
 function setLang(lang){
