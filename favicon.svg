@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 114 114">
+<g class="z-near"><g class="z-deep">
+<g class="lg-leaves" fill="#2FA39A" stroke="#12303A" stroke-width="3" stroke-linejoin="round">
+<path d="M60 40C52 28 54 15 60 6C66 15 68 28 60 40Z"/>
+<path d="M57 40C45 34 37 24 34 13C45 17 53 27 57 40Z"/>
+<path d="M63 40C75 34 83 24 86 13C75 17 67 27 63 40Z"/>
+</g>
+<g class="lg-handle">
+<line x1="82" y1="88" x2="102" y2="108" stroke="#12303A" stroke-width="11" stroke-linecap="round"/>
+<line x1="85" y1="91" x2="101" y2="107" stroke="#2FA39A" stroke-width="5" stroke-linecap="round"/>
+</g>
+<circle cx="60" cy="68" r="29" fill="#F2B84B" stroke="#12303A" stroke-width="2.2"/>
+<path class="lg-tile" d="M60 60.25L67.75 68L60 75.75L52.25 68Z" fill="#2FA39A"/>
+<path class="lg-grid" d="M44.70 44.55L36.55 52.70 M36.55 83.30L44.70 91.45 M64.40 40.35L32.35 72.40 M32.35 63.60L64.40 95.65 M75.54 44.71L36.71 83.54 M36.71 52.46L75.54 91.29 M83.29 52.46L44.46 91.29 M44.46 44.71L83.29 83.54 M87.65 63.60L55.60 95.65 M55.60 40.35L87.65 72.40 M83.45 83.30L75.30 91.45 M75.30 44.55L83.45 52.70" stroke="#12303A" stroke-width="2.2"/>
+<circle class="lg-rim" cx="60" cy="68" r="29" fill="none" stroke="#12303A" stroke-width="5"/>
+</g></g>
+</svg>
