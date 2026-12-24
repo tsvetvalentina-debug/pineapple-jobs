@@ -37,7 +37,7 @@
     --t-section:clamp(32px,4vw,72px);       /* section titles */
     --t-hero:clamp(40px,5.4vw,100px);       /* page headline */
     --bg:#F6F1E7; --gap-c:#FFFFFF; --ink:#12303A; --ink-2:#3C5258; --muted:#5E7176;
-    --yellow:#F2B84B; --teal:#2FA39A; --teal-text:#1E7F77; --navy:#0C2229; --light:#F4F1EA;
+    --yellow:#F2B84B; --teal:#2FA39A; --teal-text:#1B756D; --navy:#0C2229; --light:#F4F1EA;
     --before:#ECE6DA; --after:#E3F1EE;
     --head:"Inter Tight", system-ui, sans-serif; --sans:Jost, system-ui, sans-serif;
     --gap:6px; --pad:clamp(20px,2.2vw,40px); --max:1720px;
@@ -318,7 +318,7 @@
   /* one-column gallery (phones / narrow tablets): show the whole tall CV, bigger box instead of a crop */
   @media (max-width:760px){
     .card-img.portrait{aspect-ratio:auto;align-items:center;padding:5%}
-    .card-img.portrait img{width:62%;height:auto}
+    .card-img.portrait img{width:62%;height:auto;aspect-ratio:760/1074} /* keeps the space before the picture loads */
   }
   @media (max-width:480px){
     html[lang=ru] .hero h1{font-size:min(34px,8.6vw)}
